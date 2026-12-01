@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"    
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+
+    <h:form id="detsolForm">
+        <p:dialog modal="true" resizable="false" draggable="false" id="popupErrorCreaSol"
+                  visible="#{not empty facesContext.messageList and facesContext.maximumSeverity.ordinal == 3}">
+            <p:messages for="detsolPanelContenedor"/>
+        </p:dialog>
+        <p:messages id="mensajeSolicitudCreada" for="mensajeSolicitudCreada"/>
+        <p:panel id="detsolPanelContenedor" style="border: none">
+            <!-- Pánel Operador -->
+            <p:panel header="#{msg.detsolPanelOperador}"
+                     id="panelDatosOperador" style="border: none">
+                <p:panelGrid columns="4" styleClass="cssPanelesPQR">
+                    <h:outputLabel value="#{msg.detsolPanelOperadorCodigo}"/>
+                    <p:inputText id="inputCodigoOperador" 
+                                 value="#{detalleSolicitudBean.datosTecnicoReceptor.codigoUsuario}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.detsolPanelOperadorCedula}"/>
+                    <p:inputText id="inputCedulaOperador" 
+                                 value="#{detalleSolicitudBean.datosTecnicoReceptor.cedula}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.detsolPanelOperadorRol}"/>
+                    <p:inputText id="inputRolOperador" size="40"
+                                 value="#{detalleSolicitudBean.datosTecnicoReceptor.nombreRol}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.detsolPanelOperadorNombre}"/>
+                    <p:inputText id="inputNombreOperador" 
+                                 value="#{detalleSolicitudBean.datosTecnicoReceptor.nombreUsuario}"
+                                 disabled="true" size="50"/>
+                    <h:outputLabel value="#{msg.detsolPanelOperadorEmail}"/>
+                    <p:inputText id="inputEmailOperador" 
+                                 value="#{detalleSolicitudBean.datosTecnicoReceptor.email}"
+                                 disabled="true"/>
+                </p:panelGrid>                
+            </p:panel>
+
+            <!-- Pánel Información general -->
+            <p:panel header="#{msg.detsolPanelInformacionGral}"
+                     id="panelInformacionGeneral" style="border: none">
+                <p:panelGrid columns="4" styleClass="cssPanelesPQR">
+                    <h:outputLabel value="#{msg.detsolPanelInfGralProcesoID}"/>
+                    <p:inputText id="inputProcId" disabled="true"
+                                 value="#{detalleSolicitudBean.pqrVerbalVO.procesoID}"/>
+                    <h:outputLabel value="#{msg.detsolPanelInfGralEstado}"/>
+                    <p:inputText id="inputNombreEstadoPQR" disabled="true"
+                                 value="#{detalleSolicitudBean.pqrVerbalVO.nombreEstado}"/>
+                    <h:outputLabel value="#{msg.detsolPanelInfGralFechaSolicitud}"/>
+                    <p:calendar id="inputFechaSolicitud"  
+                                showOn="button" locale="es"
+                                pattern="#{msg.patternFechas}" disabled="true"
+                                value="#{detalleSolicitudBean.pqrVerbalVO.fechaSolicitud}"/>
+                    <h:outputLabel value="#{msg.detsolPanelInfGralFechaVencimiento}"/>
+                    <p:calendar id="inputFechaVen" 
+                                showOn="button" locale="es"
+                                pattern="#{msg.patternFechas}" disabled="true"
+                                value="#{detalleSolicitudBean.pqrVerbalVO.fechaVencimiento}"/>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Pánel Clasificación -->
+            <p:panel header="#{msg.detsolPanelClasificacion}" 
+                     id="panelClasificacion" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelClasificacionGrupo}"/>
+                        </p:column>
+                        <p:column width="90%">
+                            <p:inputText id="selectGrupo" value="#{detalleSolicitudBean.codigoGrupo}"
+                                         disabled="true"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelClasificacionSubgrupo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="selectSubGrupo"  value="#{detalleSolicitudBean.codigoSubgrupo}"
+                                             disabled="true"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.detsolPanelClasificacionTipoSubgrupo}" 
+                                           rendered="#{detalleSolicitudBean.mostrarComboTipoSubGrupo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="selectNuevo" rendered="#{detalleSolicitudBean.mostrarComboTipoSubGrupo}"
+                                             disabled="true"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelClasificacionClase}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="selectClase" value="#{detalleSolicitudBean.codigo}"
+                                             disabled="true"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelCanalAtencionCanal}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="selectCanal" value="#{detalleSolicitudBean.codigoCanal}"
+                                             disabled="true"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>                    
+            </p:panel>
+
+            <!-- Pánel Suscriptor -->
+            <p:panel header="#{msg.detsolPanelSuscriptor}" 
+                     id="panelSuscriptor" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column colspan="4">
+                            <p:commandLink onclick="popupComercial.show();" styleClass="vinculoSinDiv"
+                                           style="width: 170px;" partialSubmit="true"
+                                           value="Obtener info de cuenta" immediate="true"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 1: Id Cuenta y Num Id del usuario propietario -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelSuscriptorIdCuenta}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputIdCuenta"
+                                         disabled="true"
+                                         value="#{detalleSolicitudBean.pqrVerbalVO.idCuenta}">
+                            </p:inputText>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelSuscriptorNumIdentificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroID" disabled="true"
+                                         value="#{detalleSolicitudBean.pqrVerbalVO.usuarioMaestro.identificacion}">
+                            </p:inputText>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 2: Nombre y Dirección del usuario propietario -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelSuscriptorNombre}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroNombre"
+                                         disabled="true" size="50"
+                                         value="#{detalleSolicitudBean.pqrVerbalVO.usuarioMaestro.nombreCompleto}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelSuscriptorDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroDireccion" 
+                                         size="50"
+                                         disabled="true"
+                                         value="#{detalleSolicitudBean.pqrVerbalVO.usuarioMaestro.direccion}"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Pánel Cliente -->
+            <p:panel header="#{msg.detsolPanelCliente}" id="panelCliente" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelClienteNumIdentificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteNumIdent"
+                                         disabled="true"
+                                         value="#{detalleSolicitudBean.pqrVerbalVO.solicitante.identificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelClienteNombre}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteNombre"
+                                         size="50"
+                                         disabled="true"
+                                         value="#{detalleSolicitudBean.pqrVerbalVO.solicitante.nombreCompleto}"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 5: Teléfono y Dirección de quien reporta -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelClienteTelefono}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteTelefono"
+                                         disabled="true"
+                                         value="#{detalleSolicitudBean.pqrVerbalVO.solicitante.telefono}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelClienteDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteDireccion"
+                                         size="50"
+                                         disabled="true"
+                                         value="#{detalleSolicitudBean.pqrVerbalVO.solicitante.direccion}"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 6: Campo para el reporte (antes pretensión) -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.detsolPanelClientePretensiones}"/> 
+                        </p:column>
+                        <p:column colspan="3">
+                            <p:inputTextarea id="inputClienteDescripcion"
+                                             style="width: 98%" autoResize="true"
+                                             disabled="true"
+                                             value="#{detalleSolicitudBean.pqrVerbalVO.pretension}"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column> 
+                            
+                            <p:selectBooleanCheckbox value="#{detalleSolicitudBean.pqrLeida}" 
+                                                     disabled="#{detalleSolicitudBean.habilitarPqrLeida}"
+                                                     valueChangeListener="#{detalleSolicitudBean.marcarPqrLeida}" 
+                                                     
+                                                     />
+                            
+                            
+                            
+                        </p:column>
+                    </p:row>
+                    
+                </p:panelGrid>
+            </p:panel>
+        </p:panel>
+    </h:form>
+
+
+</ui:composition>

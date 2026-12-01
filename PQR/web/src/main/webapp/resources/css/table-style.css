@@ -1,0 +1,626 @@
+
+.bodyPage
+{
+    background-image: url("#{resource['background/general.jpg']}");
+    background-repeat:repeat-y,repeat-x;
+    text-align: center;
+    color:#000000;
+} 
+
+.whiteBackground {
+    
+    background-color:#FFFFFF;
+    color:#000000;
+    
+}
+
+.bodyHeader
+{
+    background-image: url("#{resource['background/header.jpg']}");
+    border-style: none;
+    width:960px;
+    height:226px;
+    text-align: center;
+} 
+
+.bodyContent
+{
+    border-style: none;
+    width:960px;
+    text-align: center;
+} 
+
+.bodyFooter
+{
+    background-image: url("#{resource['background/footer.jpg']}");
+    border-style: none;
+    width:801px;
+    height:27px;
+    text-align: center;
+} 
+
+.witdthInternalInputText {
+    width:150px;
+}
+
+.widthLoginTextBox {
+    width:140px;
+}
+
+.widthLoginLabel {
+    width:100px;
+}
+
+.alignleft {
+    text-align: left;
+    vertical-align: text-top;
+}
+
+.inputData
+{
+    background-image: url("#{resource['background/inputdata.jpg']}");
+    border-style: none;
+    width:364px;
+    height:74px;
+    background-repeat: no-repeat;
+    text-align: left;
+} 
+
+.requiredLabelWidth {
+    width:100px;
+}
+
+.welcomeImage
+{
+    background-image: url("#{resource['background/welcome.jpg']}");
+    border-style: none;
+    width:564px;
+    height:103px;
+    background-repeat: no-repeat;
+} 
+
+.btnSend
+{
+    background-image: url("#{resource['icons/btnsend.jpg']}");
+    border-style: none;
+    width:181px;
+    height:91px;
+    background-repeat: no-repeat;
+} 
+
+.widthInputData
+{
+    width:794px;
+}
+
+.textLabelData
+{
+    text-align: left;
+    color: #FFFFFF;
+    font-family: Arial;
+    font-size: 12pt;
+    font-weight: bold;
+    width:120px;
+    
+} 
+
+.textBox {
+    
+    width:120px;
+    
+}
+
+.leftspaceInputData {
+    width: 50px;    
+}
+
+.order-table{   
+	border-collapse:collapse;
+}
+
+.order-table-header{
+	text-align:center;
+	background:none repeat scroll 0 0 #E5E5E5;
+	border-bottom:1px solid #BBBBBB;
+	padding:16px;
+}
+
+.order-table-odd-row{
+	text-align:center;
+	background:none repeat scroll 0 0 #FFFFFF;
+	border-top:1px solid #BBBBBB;
+}
+
+.order-table-even-row{
+	text-align:center;
+	background:none repeat scroll 0 0 #F9F9F9;
+	border-top:1px solid #BBBBBB;
+}
+
+.displayicon {
+	
+	width: 38px;
+	height:38px;	
+	border-style: none;
+	background-image: url("#{resource['icons/display.png']}");
+        border: none;
+}
+
+.detailicon {
+	
+	width: 38px;
+	height:38px;	
+	border-style: none;
+	background-image: url("#{resource['icons/detail.png']}");
+        border: none;
+}
+
+
+.editicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['icons/edit.png']}");
+        border: none;
+	
+}
+
+.closeicon {
+	width: 38px;
+	height:38px;
+	border-style: none;
+	background-image: url("#{resource['icons/close.png']}");		
+}
+
+.transactionStatus {
+    background-color: #FFFFFF;
+    color: #0000FF;
+    text-align: left;
+    font-family: arial;
+    font-size: 11pt;
+    font-weight: bold;    
+    text-align: right;
+    vertical-align: middle;
+    height:20px;
+}
+
+.lefttitles {
+    
+    text-align: center;
+    font-family: arial;
+    font-size: 16pt;
+    
+}
+
+.righttitles {
+    
+    text-align: center;
+    font-family: arial;
+    font-size: 16pt;
+    
+}
+
+.centertitles {
+    
+    text-align: center;
+    font-family: arial;
+    font-size: 16pt;
+    
+}
+
+.modifyicon {
+	width: 38px;
+	height:38px;
+	border-style: none;
+	background-image: url("#{resource['images/icons/edit_off.png']}");
+        border: none;	
+}
+
+.exportdocicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/expdocs_off.png']}");
+        border: none;	
+}
+
+.importicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/imp_off.png']}");
+        border: none;	
+}
+
+.desactivateicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/del_off.png']}");
+        border: none;
+}
+
+.excelicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/aexcel_off.png']}");
+        border: none;
+}
+
+.exceliconwh {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/aexcel_wh.png']}");
+        border: none;
+}
+
+.pdficon {
+	width: 38px;
+	height:38px;
+	border-style: none;
+	background-image: url("#{resource['images/icons/pdf_off.png']}");
+        border: none;
+}
+
+.pdficonwh {
+	width: 38px;
+	height:38px;
+	border-style: none;
+	background-image: url("#{resource['images/icons/pdf_wh.png']}");
+        border: none;
+}
+
+
+.quiticon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['icons/quit.jpg']}");
+        border: none;
+}
+
+.reporticon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/report_off.png']}");
+        border: none;
+}
+
+.reporticonwh {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/report_wh.png']}");
+        border: none;
+}
+
+.saveicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/save_off.png']}");
+        border: none;
+}
+
+.textlisticon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['icons/textlist.jpg']}");
+}
+
+.inserticon {
+	width: 38px;
+	height:38px;
+	border-style: none;
+	background-image: url("#{resource['images/icons/add_off.png']}");
+        border: none;
+}
+
+.inserticonwh {
+	width: 38px;
+	height:38px;
+	border-style: none;
+	background-image: url("#{resource['images/icons/add_wh.png']}");
+        border: none;
+}
+
+.inserticon_on {
+	width: 38px;
+	height:38px;
+	border-style: none;
+	background-image: url("#{resource['images/icons/add_on.png']}");
+        background:none;
+        border: none;
+}
+
+.searchicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/lupa_off.png']}");
+        border: none;
+}
+
+.searchiconwh {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/lupa_wh.png']}");
+        border: none;
+}
+
+.deliconwh {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['images/icons/del_wh.png']}");
+        border: none;
+}
+
+.homeicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['icons/home.png']}");
+        border: none;	
+}
+
+.backicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['icons/back.png']}");
+        border: none;	
+}
+
+.xmlicon {
+	width: 38px;
+	height:38px;
+	border-style: none;	
+	background-image: url("#{resource['icons/xml.png']}");
+        border: none;	
+}
+
+.menubutton {
+	width: 214px;
+	height:56px;
+	border-style: none;	
+	background-image: url("#{resource['background/menubutton.jpg']}");
+        border: none;
+        text-align: center;
+        vertical-align: middle;
+        color:#FFFFFF;
+        font-weight: normal;
+        font-size: 20pt;
+        text-decoration: none;
+}
+
+.navigationbuttons {
+	width: 214px;
+	height:56px;
+	border-style: none;	
+        border: none;
+        text-align: right;
+        vertical-align: middle;
+        color:#FFFFFF;
+        font-weight: normal;
+        font-size: 20pt;
+        text-decoration: none;
+}
+
+
+.menulink {
+	border-style: none;	
+        border: none;
+        text-align: center;
+        vertical-align: middle;
+        color:#FFFFFF;
+        font-weight: normal;
+        font-size: 20pt;
+        text-decoration: none;
+}
+
+.verticalmiddle {
+    vertical-align: middle;
+}
+
+.widthDataTable {
+    width:960px;    
+}
+
+.widthHeightDataTable {
+    width:960px;    
+    height:300px;
+}
+
+.widthHeightFormTable {
+    width:400px;    
+    height:300px;
+}
+
+.barLogin {
+    background-color:#6699FF;
+    color:#FFFFFF;
+    font-weight:bold;    
+    font-size: 11pt;    
+}
+
+.barTitle {
+    color:#000000;
+    background-color: #FFFFFF;
+    vertical-align: middle;
+    font-weight:bold;
+    font-size: 11pt;    
+    height:20px;
+    text-decoration: none;
+}
+
+.barTextEnterprise {
+    color:#0000FF;
+    font-weight:bold;
+    font-size: 12pt;
+    font-family: cursive;
+    font-style:italic;
+
+}
+
+.tgtabla {
+    width:58px;    
+}
+
+.tgdetalle {
+    width:190px;    
+}
+
+.tgmodulo {
+    width:64px;        
+}
+
+.tdexplica {
+    width:212px;    
+}
+
+.tgcodigochild {
+    width:100px;    
+}
+
+.tgdetallechild {
+    width:150px;
+}
+
+.tgexplicachild {
+    width:140px;
+}
+
+.tgref {
+    width:35px;
+}
+
+.tgrefHeader {
+    width:40px;
+}
+
+.labelinputtext {
+    
+}
+
+.inputtext {
+    text-align: left;
+}
+
+.requiredLabel {
+ 
+    color:#FF0000;
+    font-size: 10pt;
+    width:100%;
+    text-align: left;
+    
+}
+
+.requiredLabelAsterisk {
+ 
+    color:#FF0000;
+    font-size: 9pt;
+    display:none;
+    width:100%;
+    text-align: left;
+    margin:8px 7px;
+    
+}
+
+.separatorBar {    
+    width:639px;
+    height:9px;
+    border-style: none;	
+    background-image: url("#{resource['background/separatorbar.jpg']}");
+    border: none;    
+}
+
+.separatorHeight {
+    height:20px;
+}
+
+.hiddenButton {
+    display:none;
+}
+
+.noVisible {
+    visibility:hidden;
+}
+
+.readcolumn {
+    background-color: #999999;
+    color:#000000;    
+}
+
+.touppercase {
+    text-transform: uppercase;
+}
+
+.loading {
+    background-image: url("#{resource['icons/loading.gif']}");
+    border-style: none;
+    width:54px;
+    height:55px;
+    text-align: center;    
+}
+
+.barraestatica
+{
+    width:100%;
+    position: fixed;
+    float:inherit;
+    elevation:higher;
+    visibility:visible;	    
+    height:60px;
+    top:180px;
+    left:0px;
+    z-index: 9999999;
+}
+
+.topbarraestatica {
+    height:94px;
+}
+
+.doublebarraestatica
+{    
+    font-family: "Arial";
+    font-size: 12px;
+    color: #777777;
+    background-color: #FFFFFF;
+    border:solid 0px #000000;
+    width:99.5%;
+    position: fixed;
+    float:inherit;
+    elevation:higher;
+    border-left: solid 0px #777777;
+    border-bottom: solid 0px #777777;
+    border-right: solid 0px #777777;
+    visibility:visible;	    
+    height:330px;
+    top:0px;
+    left:4px;
+    z-index: 9999999;
+}
+
+.topdoublebarraestatica {
+    height:330px;
+}
+
+.tdleftinput {
+    text-align: left;
+}
+
+.textAreaWidth {
+    width:96%;
+    height:60px;
+}
+
+.menuPath {
+    text-decoration: none;
+    color:#000000;
+}

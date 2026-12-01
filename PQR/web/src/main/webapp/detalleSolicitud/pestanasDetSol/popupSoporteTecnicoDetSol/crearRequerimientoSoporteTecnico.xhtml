@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+    <body>
+        <h:form id="crearRequerimientoForm">
+            <!-- Se define que esta página se mostrará como un PopUp (Dialog > p:dialog) -->
+            <p:dialog header="#{msg.crearRequerimientoTituloPopup}" 
+                      id="crearRequerimientoPopup"
+                      modal="true" closable="false"
+                      widgetVar="wvPopupCrearRequerimiento"
+                      resizable="false">
+
+                <!-- Campo oculto en el que se informará si se creó, o no, el requerimiento -->
+                <h:inputHidden id="crearRequerimientoOcultoCreado" 
+                               value="#{crearRequerimientoTecnicoBean.requerimientoCreado}"/>
+
+                <p:panel id="crearRequerimientoPanelContenedor" collapsed="true"
+                         style="border: none; background: none;">
+                    <p:panelGrid styleClass="cssPanelesPQR">
+                        <!-- fila 1: Número del registro a crear -->
+                        <p:row>
+                            <p:column>
+                                <h:outputLabel value="#{msg.crearRequerimientoNumeroRegistro}"/>
+                            </p:column>
+                            <p:column colspan="3">
+                                <h:outputText value="#{detalleSolicitudSoportesBean.numeroSiguienteRegistro}"/>
+                            </p:column>
+                        </p:row>
+                        <!-- fila 2: fechas -->
+                        <p:row>
+                            <p:column>
+                                <h:outputLabel value="#{msg.crearRequerimientoFechaInicio}"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="crearRequerimientoFechaInicio"  
+                                            showOn="button" locale="es"
+                                            pattern="#{msg.patternFechas}" 
+                                            disabled="true"
+                                            value="#{crearRequerimientoTecnicoBean.fechaInicioReqTecnico}"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputLabel value="#{msg.crearRequerimientoFechaFin}"/>
+                            </p:column>
+                            <p:column>
+                                <p:calendar id="crearRequerimientoFechaFin"
+                                            showOn="button" locale="es"
+                                            pattern="#{msg.patternFechas}" 
+                                            disabled="true"
+                                            value="#{crearRequerimientoTecnicoBean.fechaVencimientoReqTecnico}"/>
+                            </p:column>
+                        </p:row>
+                        <!-- fila 3: los campos para el filtro de búsqueda -->
+                        <p:row>
+                            <p:column>
+                                <h:outputLabel value="#{msg.crearRequerimientoFiltroArea}"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="crearRequerimientoArea"
+                                                 value="#{crearRequerimientoTecnicoBean.codigoArea}"
+                                                 requiredMessage="#{msg.crearRequerimientoFiltroAreaRequerido}"
+                                                 valueChangeListener="#{crearRequerimientoTecnicoBean.cambioArea}">
+                                    <f:selectItem itemValue="#{null}" itemLabel="Seleccione"/>
+                                    <f:selectItems value="#{crearRequerimientoTecnicoBean.selectArea}"/>
+                                    <p:ajax event="change" process="@form"
+                                            update="crearRequerimientoPanelContenedor"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+
+                    <!-- Se crea la tabla donde se pondrán los técnicos disponibles para su selección -->
+                    <p:dataTable id="tablaTecnicosRequerimiento"
+                                 var="tecnicoRequerimientoST"
+                                 value="#{crearRequerimientoTecnicoBean.listaTecnicosST}"
+                                 rendered="#{crearRequerimientoTecnicoBean.mostrarTecnicos}"
+
+                                 rowKey="#{tecnicoRequerimientoST.codigoDetausu}"
+                                 selection="#{crearRequerimientoTecnicoBean.tecnicoSeleccionado}"
+                                 selectionMode="single"
+
+                                 paginator="true" rows="5"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15"
+                                 
+                                 emptyMessage="#{msg.crearRequerimientoListaVacia}"
+                                 >
+
+                        <!-- Se crean los componentes AJAX para llamar al controlador cuando
+                             se selecciona una fila o se des-selecciona (CTRL + Click) -->
+                        <p:ajax event="rowSelect" process="@this"
+                                listener="#{crearRequerimientoTecnicoBean.filaTecnicosSeleccionada}"/>
+                        <p:ajax event="rowUnselect" process="@this"
+                                listener="#{crearRequerimientoTecnicoBean.filaTecnicosDesSeleccionada}"/> 
+
+                        <!-- Se definen las columnas de la tabla y sus respectivos valores -->
+                        <p:column headerText="#{msg.crearRequerimientoListaTecnicosColumnaCodigo}">
+                            <h:outputText value="#{tecnicoRequerimientoST.codigoDetausu}"/>
+                        </p:column>
+                        <p:column headerText="#{msg.crearRequerimientoListaTecnicosColumnaNombre}">
+                            <h:outputText value="#{tecnicoRequerimientoST.usuarios.nombre}"/>
+                        </p:column>
+                        <p:column id="columnaGrupoTecnico" 
+                                  headerText="#{msg.crearRequerimientoListaTecnicosGrupoTecnico}"
+                                  filterBy="#{tecnicoRequerimientoST.nombreGrupoTecnico}"
+                                  filterOptions="#{crearRequerimientoTecnicoBean.selectGrupoTecnico}"
+                                  filterMatchMode="exact"
+                                  style="vertical-align: middle; white-space: normal;"
+                                  rendered="#{tecnicoRequerimientoST.nombreGrupoTecnico != null}">
+                            <h:outputText value="#{tecnicoRequerimientoST.nombreGrupoTecnico}"/>
+                        </p:column>
+                    </p:dataTable>
+
+
+                    <!-- Se crea el área de texto donde se escribirán las observaciones para el requerimiento -->
+                    <p:panel id="panelObservacionesRequerimientoST" style="border: none">
+                        <p:inputTextarea id="areaTextoObservacionesST" rows="10" cols="150"
+                                         value="#{crearRequerimientoTecnicoBean.observacionesRequerimiento}"/>
+                        <p:watermark for="areaTextoObservacionesST" value="#{msg.crearRequerimientoMarcaAguaObservaciones}" />
+                    </p:panel>
+
+                    <p:commandLink id="botonAnexosRequerimientoST"
+                                   styleClass="vinculoSinDiv"
+                                   value="boton"
+                                   onclick="JsApplet.escanear();" 
+                                   />
+
+
+                </p:panel>
+
+
+
+                <p:separator style="border: none; background: none; height: 20px;"/>
+
+                <!-- Se crean los botones para asignar el requerimiento o cerrar el popup -->
+                <div class="boton_container" id="contenedorBotonesCrearReqTecnico">
+                    <!--
+                    Este botón llama al método que creará el requerimiento. Si falta algún campo
+                    se mostrarán los mensajes y no se cerrará el popup. De lo contrario se
+                    cerrará el popup y se actualizará la tabla de requerimientos en el padre
+                    -->
+                    <p:commandLink id="botonCrearReqTecnico" value="Crear"
+                                   update="crearRequerimientoPanelContenedor,mensajesErrorCrearRequerimientoST" process="@form"
+                                   actionListener="#{crearRequerimientoTecnicoBean.crearRequerimientoTecnico}"                                   
+                                   style="float: left !important;"
+                                   oncomplete="if(JsCrearRequerimientoST.requerimientoCreado()){actualizarTablaTecnicosPadreST();wvPopupCrearRequerimiento.hide()}">
+                    </p:commandLink>
+
+                    <!-- 
+                    Se crea el componente que arma la función JavaScript para llamar a un método
+                    del controler y pasar un valor del bean CrearRequerimientoTecnicoBean
+                    al bean PQRVebalSoporteTecnicoBean
+                    -->
+                    <p:remoteCommand name="actualizarTablaTecnicosPadreST" 
+                                     action="#{detalleSolicitudSoportesBean.actualizarHistorialVersiones}" 
+                                     update="@([id$=panelST])" process="@form">
+                        <f:setPropertyActionListener value="#{crearRequerimientoTecnicoBean.lstpQRSoporteTecnicoVO}"
+                                                     target="#{detalleSolicitudSoportesBean.lstpQRSoporteTecnicoVO}" />
+                    </p:remoteCommand>
+
+                    <!-- Este botón cierra el popup y limpia los campos (atributos) y mensajes de error -->
+                    <p:commandLink id="botonCancelarReqTecnico" value="#{msg.crearRequerimientoBotonCerrar}"
+                                   process="@this" update="crearRequerimientoPanelContenedor,mensajesErrorCrearRequerimientoST"
+                                   action="#{crearRequerimientoTecnicoBean.cerrarPopup}"
+                                   oncomplete="wvPopupCrearRequerimiento.hide();"
+                                   style="float: left !important;">
+                    </p:commandLink>
+                </div>
+                <!-- Componente para mostrar los mensajes de campos growlRequeridoSTs -->
+                <p:messages id="mensajesErrorCrearRequerimientoST" closable="true"/>
+
+            </p:dialog>
+        </h:form>
+        <ui:include src="popupEscanear.xhtml"></ui:include>
+    </body>
+</html>

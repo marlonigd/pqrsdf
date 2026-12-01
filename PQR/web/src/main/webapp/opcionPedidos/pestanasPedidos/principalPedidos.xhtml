@@ -1,0 +1,497 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"    
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+
+    <h:form id="pedidosForm" >
+        <p:dialog modal="true" resizable="false" draggable="false" id="popupErrorCreaSol"
+                  visible="#{not empty facesContext.messageList and facesContext.maximumSeverity.ordinal == 3}">
+            <p:messages for="pedidosPanelContenedor"/>
+        </p:dialog>
+        <p:messages id="mensajeSolicitudCreada" for="mensajeSolicitudCreada"/>
+        <p:panel id="pedidosPanelContenedor" style="border: none">
+            <!-- Panel Operador -->
+            <p:panel header="#{msg.pedidosPanelOperador}"
+                     id="panelDatosOperador" style="border: none">
+                <p:panelGrid columns="4" styleClass="cssPanelesPQR">
+                    <h:outputLabel value="#{msg.pedidosPanelOperadorCodigo}"/>
+                    <p:inputText id="inputCodigoOperador" 
+                                 value="#{pedidosBean.datosTecnicoReceptor.codigoUsuario}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.pedidosPanelOperadorCedula}"/>
+                    <p:inputText id="inputCedulaOperador"
+                                 value="#{pedidosBean.datosTecnicoReceptor.cedula}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.pedidosPanelOperadorRol}"/>
+                    <p:inputText id="inputRolOperador" size="40"
+                                 value="#{pedidosBean.datosTecnicoReceptor.nombreRol}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.pedidosPanelOperadorNombre}"/>
+                    <p:inputText id="inputNombreOperador" 
+                                 value="#{pedidosBean.datosTecnicoReceptor.nombreUsuario}"
+                                 disabled="true" size="50"/>
+                    <h:outputLabel value="#{msg.pedidosPanelOperadorEmail}"/>
+                    <p:inputText id="inputEmailOperador" 
+                                 value="#{pedidosBean.datosTecnicoReceptor.email}"
+                                 disabled="true"/>
+                </p:panelGrid>                
+            </p:panel>
+
+
+            <!-- Panel Información general -->
+            <p:panel header="#{msg.pedidosPanelInformacionGral}"
+                     id="panelInformacionGeneral" style="border: none">
+                <p:panelGrid columns="4" styleClass="cssPanelesPQR">
+                    <h:outputLabel value="#{msg.pedidosPanelInfGralProcesoID}"/>
+                    <p:inputText id="inputProcId" disabled="true"
+                                 value="#{pedidosBean.pqrVerbalVO.procesoID}"/>
+                    <h:outputLabel value="#{msg.pedidosPanelInfGralEstado}"/>
+                    <p:inputText id="inputNombreEstadoPQR" disabled="true"
+                                 value="#{pedidosBean.pqrVerbalVO.nombreEstado}"/>
+                    <h:outputLabel value="#{msg.pedidosPanelInfGralFechaSolicitud}"/>
+                    <p:calendar id="inputFechaSolicitud"  
+                                showOn="button" locale="es"
+                                pattern="#{msg.patternFechas}" disabled="true"
+                                value="#{pedidosBean.pqrVerbalVO.fechaSolicitud}"/>
+                    <h:outputLabel value="#{msg.pedidosPanelInfGralFechaVencimiento}"/>
+                    <p:calendar id="inputFechaVen" 
+                                showOn="button" locale="es"
+                                pattern="#{msg.patternFechas}" disabled="true"
+                                value="#{pedidosBean.pqrVerbalVO.fechaVencimiento}"/>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Panel Canal de atención -->
+            <p:panel header="#{msg.pedidosPanelCanalAtencion}"
+                     id="panelCanalAtencion" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelCanalAtencionCanal}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="selectCanal"
+                                         value="#{pedidosBean.nombreCanalAtencion}"
+                                         disabled="true"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+            <!-- Panel Clasificación -->
+            <p:panel header="#{msg.pedidosPanelClasificacion}" 
+                     id="panelClasificacion" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClasificacionGrupo}"/>
+                        </p:column>
+                        <p:column width="90%">
+                            <p:inputText id="selectGrupo"
+                                         value="#{pedidosBean.nombreGrupo}"
+                                         disabled="true"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClasificacionSubgrupo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectSubGrupo" 
+                                             value="#{pedidosBean.codigoSubgrupo}"
+                                             disabled="#{pedidosBean.deshabPanelClasificacion}"
+                                             valueChangeListener="#{pedidosBean.cambioSubgrupo}"
+                                             requiredMessage="#{msg.clasificacionSubGrupoRequerido}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{pedidosBean.selectSubGrupos}"/>
+                                <p:ajax event="change" update="panelClasificacion,selectNuevo,selectClase"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectSubGrupo"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Tipo de servicio"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectTipoSer" 
+                                             value="#{pedidosBean.codigoTipoSer}"
+                                             requiredMessage="#{msg.clasificacionTipoSerRequerido}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" noSelectionOption="true" />
+                                <f:selectItems value="#{pedidosBean.selectTipoServicio}"/>
+                                 <p:ajax event="change" update="panelClasificacion,selectNuevo,selectClase"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectTipoSer"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.pedidosPanelClasificacionTipoSubgrupo}" 
+                                           rendered="#{pedidosBean.mostrarComboTipoSubGrupo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectNuevo" rendered="#{pedidosBean.mostrarComboTipoSubGrupo}"
+                                             value="#{pedidosBean.codigoTipoSubgrupo}"
+                                             disabled="#{pedidosBean.deshabPanelClasificacion}"
+                                             required="#{pedidosBean.mostrarComboTipoSubGrupo}"
+                                             requiredMessage="#{msg.clasificacionTipoSubGrupoRequerido}"
+                                             validatorMessage="#{msg.tipoSubGrupoRequerido}"
+                                             valueChangeListener="#{pedidosBean.cambioTipoSubgrupo}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{pedidosBean.selectTipoSubGrupos}"/>
+                                <p:ajax event="change" update="selectClase"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectNuevo"/>
+                        </p:column>
+                    </p:row>
+                    <p:row id="rowClase">
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClasificacionClase}" />
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectClase" 
+                                             value="#{pedidosBean.codigoClase}"
+
+                                             valueChangeListener="#{pedidosBean.cambioClase}"
+                                             disabled="#{pedidosBean.deshabPanelClasificacion}"
+                                             requiredMessage="#{msg.clasificacionClaseRequerido}"
+                                             validatorMessage="#{msg.claseRequerido}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{pedidosBean.selectClases}"/>
+                                <p:ajax event="change" 
+                                        update="panelCliente"/>
+                            </p:selectOneMenu>
+
+                            <p:messages for="selectClase"/>
+
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="Tipo de Tramite"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectTipotram" 
+                                             value="#{pedidosBean.codigoTipoTramite}"
+                                             requiredMessage="#{msg.TipoTramRequerido}">
+                                             <f:selectItem itemValue="-1" itemLabel="Seleccione" noSelectionOption="true" />
+                                <f:selectItems value="#{pedidosBean.selectTipoTramite}"/>
+                                <p:ajax event="change" update="panelClasificacion,selectNuevo,selectClase"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectTipotram"/>
+                        </p:column>
+                    </p:row>
+
+
+                </p:panelGrid>                    
+            </p:panel>
+
+            <p:panel style="border: none" id="panelOtro"></p:panel>
+
+            <!-- Panel Suscriptor -->
+            <p:panel header="#{msg.pedidosPanelSuscriptor}" 
+                     id="panelSuscriptor" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column colspan="4">
+                            <p:commandLink onclick="popupComercial.show();" styleClass="vinculoSinDiv"
+                                           style="width: 170px;" partialSubmit="true"
+                                           value="Obtener info de cuenta" immediate="true"
+                                           id="linkInfoCtaPed"/>
+                            <p:tooltip value="Obtiene la información de la cuenta del cliente" for="linkInfoCtaPed"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelSuscriptorIdCuenta}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputIdCuenta"  
+                                         disabled="#{pedidosBean.deshabPanelDatosUsuario}"
+                                         requiredMessage="#{msg.pedidosSuscriptorIdCuentaRequerido}"
+                                         value="#{pedidosBean.pqrVerbalVO.idCuenta}"
+                                         onblur="padding_zero(this.value, 5)">
+
+                                <!-- Componente AJAX que busca los datos de un usuario
+                               a partir de la cuenta del contrato -->
+                                <p:ajax event="change"
+                                        update="panelSuscriptor,panelCliente,@([id$=panelInfo],[id$=panelCampoIdBotones])"
+                                        listener="#{pedidosBean.actualizarDatosUsuarioMaestroPorCuenta}"/>
+                            </p:inputText>
+                            <p:messages for="inputIdCuenta"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelSuscriptorNumIdentificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroID" disabled="true"
+                                         value="#{pedidosBean.pqrVerbalVO.usuarioMaestro.identificacion}"
+                                         onkeypress="return validarSolorNumeros(event);">
+                                <!-- Componente AJAX que busca los datos de un usuario
+                                a partir de su cédula -->
+                                <p:ajax event="change" 
+                                        update="panelSuscriptor,panelCliente"
+                                        listener="#{pedidosBean.actualizarDatosUsuarioMaestro}"/>
+                            </p:inputText>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 2: Nombre y Dirección del usuario propietario -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelSuscriptorNombre}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroNombre"
+                                         disabled="true" size="50"
+                                         value="#{pedidosBean.pqrVerbalVO.usuarioMaestro.nombreCompleto}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelSuscriptorDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroDireccion" 
+                                         size="50"
+                                         disabled="true"
+                                         value="#{pedidosBean.pqrVerbalVO.usuarioMaestro.direccion}"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Panel Cliente -->
+            <p:panel header="#{msg.pedidosPanelCliente}" 
+                     id="panelCliente" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClienteNumIdentificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteNumIdent"
+                                         disabled="#{pedidosBean.deshabPanelDatosUsuario}"
+                                         onkeypress="return validarSolorNumeros(event);"
+
+                                         requiredMessage="#{msg.pedidosClienteIdentificacionRequerido}"
+                                         value="#{pedidosBean.pqrVerbalVO.solicitante.identificacion}"/>
+                            <p:messages for="inputClienteNumIdent"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClienteNombre}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteNombre"
+                                         size="50"
+                                         disabled="#{pedidosBean.deshabPanelDatosUsuario}"
+
+                                         requiredMessage="#{msg.pedidosClienteNombreRequerido}"
+                                         value="#{pedidosBean.pqrVerbalVO.solicitante.nombreCompleto}"/>
+                            <p:messages for="inputClienteNombre"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 5: Teléfono y Dirección de quien reporta -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClienteTelefono}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteTelefono"
+
+                                         disabled="#{pedidosBean.deshabPanelDatosUsuario}"
+                                         requiredMessage="#{msg.pedidosClienteTelefonoRequerido}"
+                                         validatorMessage="#{msg.telefonoUsuarioReportaRequerido}"
+                                         onkeypress="return validarSolorNumeros(event);"
+                                         value="#{pedidosBean.pqrVerbalVO.solicitante.telefono}"/>
+                            <p:messages for="inputClienteTelefono"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClienteDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteDireccion"
+                                         size="50"
+                                         disabled="#{pedidosBean.deshabPanelDatosUsuario}"
+
+                                         requiredMessage="#{msg.pedidosClienteDireccionRequerido}"
+                                         validatorMessage="#{msg.direccionUsuarioReportaRequerida}"
+                                         value="#{pedidosBean.pqrVerbalVO.solicitante.direccion}"/>
+                            <p:messages for="inputClienteDireccion"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClienteEmail}" />
+                        </p:column>
+                        <p:column colspan="3">
+                            <p:inputText id="inputEmailCliente"
+                                         size="50"
+                                         value="#{pedidosBean.pqrVerbalVO.solicitante.correoElectronico}"
+                                         validatorMessage="#{msg.emailNoValido}">
+                                <f:validateRegex
+                                    pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+                            </p:inputText>
+                            <p:message for="inputEmailCliente"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 6: Campo para el motivo de atención (antes pretensión) -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelClientePretensiones}"/> 
+                        </p:column>
+                        <p:column colspan="3">
+                            <p:inputTextarea   id="inputClienteDescripcion"
+                                               style="width: 98%" autoResize="true"
+
+                                               disabled="#{pedidosBean.deshabPanelDatosUsuario}"
+                                               requiredMessage="#{msg.textoPretensionesRequerido}"
+                                               value="#{pedidosBean.pqrVerbalVO.pretension}"/>
+                            <p:messages for="inputClienteDescripcion"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel id="labelAcciones" value="#{msg.pedidosPanelAccionesAcciones}"
+                                           rendered="#{pedidosBean.mostrarPanelAcciones}"/>
+                        </p:column>
+                        <p:column colspan="5">
+                            <p:inputTextarea  rendered="#{pedidosBean.mostrarPanelAcciones}"
+                                              id="inputAcciones" 
+                                              autoResize="true" 
+                                              style="width: 98%"
+                                              required="#{pedidosBean.mostrarPanelAcciones}"
+                                              cols="60" requiredMessage="#{msg.TextoAccionesRequerido}"
+                                              value="#{pedidosBean.pqrVerbalVO.accionesOrden}"/>
+                            <p:watermark value="#{msg.pedidosPanelResponsableAccionesMarcaAgua}" 
+                                         for="inputAcciones" />
+                            <p:messages for="inputAcciones"/>
+                        </p:column>
+                    </p:row>
+
+
+                </p:panelGrid>
+
+            </p:panel>
+
+
+            <!-- Panel Traslado a responsable -->
+            <p:panel header="#{msg.pedidosPanelResponsable}" 
+                     id="panelResponsable" rendered="#{pedidosBean.mostrarPanelTrasAResponsable}"
+                     style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <!-- Fila 1: Código del responsable, Fecha inicio y vencimiento -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelResponsableCodigo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputCodigoResponsable" disabled="true"
+                                         value="#{pedidosBean.pqrVerbalVO.responsable}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelResponsableFechaInicio}"/>
+                        </p:column>
+                        <p:column>
+                            <p:calendar id="inputFechaInicio" showOn="button" 
+                                        pattern="#{msg.patternFechas}" locale="es"
+                                        value="#{pedidosBean.pqrVerbalVO.fechaSolicitud}">
+                                <p:ajax event="change" 
+                                        update="@([id$=pedidosPanelContenedor])"
+                                        listener="#{pedidosBean.actualizarFechaInicioSolicitud}"/>
+                                <p:ajax event="dateSelect" 
+                                        update="@([id$=pedidosPanelContenedor])"
+                                        listener="#{pedidosBean.actualizarFechaInicioSolicitud}"/>
+                            </p:calendar>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelResponsableFechaVencimiento}"/>
+                        </p:column>
+                        <p:column>
+                            <p:calendar id="inputFechaVencimiento" showOn="button" pattern="#{msg.patternFechas}"
+                                        value="#{pedidosBean.pqrVerbalVO.fechaVencimiento}"
+                                        disabled="true"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 2: Estado del responsable, Selección de acción y Técnico de grupo -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelResponsableEstado}" 
+                                           style="text-align: center"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputEstado" disabled="true"
+                                         value="#{pedidosBean.pqrVerbalVO.nombreEstadoResponsable}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelResponsableAccion}" style="text-align: center"
+                                           rendered="#{pedidosBean.mostrarListasAccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="seleccionAccion" 
+                                             value="#{pedidosBean.codigoAccion}"
+                                             rendered="#{pedidosBean.mostrarListasAccion}"
+                                             valueChangeListener="#{pedidosBean.cambioAccionResponsable}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{pedidosBean.selectAccionesResponsable}"/>
+                                <p:ajax event="change"
+                                        update="panelResponsable"/>
+                            </p:selectOneMenu>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelResponsableNombre}" style="text-align: center"
+                                           rendered="#{pedidosBean.mostrarListasAccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="seleccionNombreTecnico"
+                                             value="#{pedidosBean.codigoTecnicoAccion}"
+                                             rendered="#{pedidosBean.mostrarListasAccion}"
+                                             valueChangeListener="#{pedidosBean.cambioTecnicoAccionResponsable}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{pedidosBean.selectTecnicosAccionResponsable}"/>
+                                <p:ajax event="change"
+                                        update="panelResponsable"/>
+                            </p:selectOneMenu>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 3: Observaciones para el responsable -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.pedidosPanelResponsableObservaciones}"/>
+                        </p:column>
+                        <p:column colspan="7">
+                            <p:inputTextarea id="inputObservaciones" 
+                                             autoResize="true" 
+                                             style="width: 98%"
+                                             cols="30"
+                                             value="#{pedidosBean.pqrVerbalVO.observaciones}"/>
+                            <p:watermark value="#{msg.pedidosPanelResponsableObservacionesMarcaAgua}" 
+                                         for="inputObservaciones" />
+                        </p:column>
+                    </p:row>
+
+                </p:panelGrid>
+            </p:panel >
+
+            <!-- Botones parte inferior (Cancelar - Registrar) -->
+            <div class="boton_container" id="contenedorBotonesPedidos">
+                <p:commandLink ajax="true" id="btnGenerarProceso" style="width: 150px;"
+                               value="#{msg.generarProceso}" process="@form"
+                               action="#{pedidosBean.generarProceeso}"
+
+                               disabled="true"
+                               styleClass="vinculoSinDiv"
+
+                               onclick="JsAbrirAplicacionEscritorio.abrirApp();"
+                               update="pedidosPanelContenedor"/>
+                <p:commandLink ajax="true" id="btnGuardar"
+                               value="#{msg.registrar}" process="@form"
+                               action="#{pedidosBean.guardarSolicitud}" 
+                               update="pedidosPanelContenedor @([id$=popupErrorCreaSol]) mensajeSolicitudCreada"/>
+                <p:commandLink id="btnCancelar" process="@this"
+                               value="#{msg.cancelar}"
+                               update="pedidosPanelContenedor"
+                               action="#{pedidosBean.cancelar}"/>
+            </div>
+        </p:panel>
+    </h:form>
+
+
+
+</ui:composition>

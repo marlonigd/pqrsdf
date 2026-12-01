@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html">
+
+    <ui:define name="content">
+
+	
+        <h:form id="formCrearUsuario">
+            <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+            <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                      style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                      draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+                <p:graphicImage value="/resources/images/ajaxLoad.gif"/>
+            </p:dialog>
+
+            <p:panel id="panelCrearUsuario" header="#{msg.crearUsuarioTitulo}" >
+                <p:messages for="mensajeUsuarioCreado"/>
+                <p:panelGrid id="grillaPanelCrearUsuario"
+                             style="border: none; width: 100%;" 
+                             styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioNombresUsuario}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputNombres"
+                                         value="#{crearUsuarioBean.nuevoUsuario.nombres}"/>
+                            <p:messages for="inputNombres"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioApellidosUsuario}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputApellidos"
+                                         value="#{crearUsuarioBean.nuevoUsuario.apellidos}"/>
+                            <p:messages for="inputApellidos"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioCedulaUsuario}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputCedula" 
+                                         value="#{crearUsuarioBean.nuevoUsuario.cedula}"
+                                         onkeypress="return validarSolorNumeros(event);"/>
+                            <p:messages for="inputCedula"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputDireccion" size="40"
+                                         value="#{crearUsuarioBean.nuevoUsuario.direccion}"/>
+                            <p:messages for="inputDireccion"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioTelefono}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputTelefono" 
+                                         value="#{crearUsuarioBean.nuevoUsuario.telefono}"
+                                         onkeypress="return validarSolorNumeros(event);"/>
+                            <p:messages for="inputTelefono"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioCelular}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputCelular" 
+                                         value="#{crearUsuarioBean.nuevoUsuario.celular}"
+                                         onkeypress="return validarSolorNumeros(event);"/>
+                            <p:messages for="inputCelular"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioEmail}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="email" label="email" 
+                                         size="30"
+                                         validatorMessage="#{msg.emailNoValido}"
+                                         value="#{crearUsuarioBean.nuevoUsuario.email}">
+                                <f:validateRegex
+                                    pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+                            </p:inputText>
+                            <p:messages for="email"/>
+                        </p:column>
+                    </p:row>
+
+
+                    <p:row>  
+                        <p:column colspan="4">
+                            <p:spacer height="10"/>
+                        </p:column>  
+                    </p:row>
+
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioRol}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="inputRol"
+                                             value="#{crearUsuarioBean.nuevoUsuario.rol}"
+                                             valueChangeListener="#{crearUsuarioBean.cambioRol}">
+                                <f:selectItem itemValue="#{null}" itemLabel="Seleccione"/>
+                                <f:selectItems value="#{crearUsuarioBean.selectRoles}"/>
+                                <p:ajax event="change" process="@form"
+                                        update="@([id$=panelCrearUsuario])"/>
+                            </p:selectOneMenu>
+                            <p:messages for="inputRol"/>
+                        </p:column>
+                        
+                        
+                        
+                        <p:column rendered="#{crearUsuarioBean.mostrarListaCanalAtencion}">
+                            <p:outputLabel value="#{msg.crearUsuarioCanalAtencion}"/>
+                        </p:column>
+                        <p:column rendered="#{crearUsuarioBean.mostrarListaCanalAtencion}">
+                            <p:selectOneMenu id="inputCanal"
+                                             value="#{crearUsuarioBean.nuevoUsuario.canal}">
+                                <f:selectItem itemValue="#{null}" itemLabel="Seleccione"/>
+                                <f:selectItems value="#{crearUsuarioBean.selectCanal}"/>
+                            </p:selectOneMenu>
+                            <p:messages for="inputCanal"/>
+                        </p:column>
+                        
+                        
+                        <p:column rendered="#{crearUsuarioBean.mostrarListaGruposTecnicos}">
+                            <p:outputLabel value="#{msg.crearUsuarioGrupoTecnico}"/>
+                        </p:column>
+                        <p:column rendered="#{crearUsuarioBean.mostrarListaGruposTecnicos}">
+                            <p:selectOneMenu value="#{crearUsuarioBean.nuevoUsuario.grupoTecnicos}"
+                                             id="GrupoTecnico">
+                                <f:selectItem itemValue="#{null}" itemLabel="Seleccione"/>
+                                <f:selectItems value="#{crearUsuarioBean.selectGruposTecnicos}" />  
+                            </p:selectOneMenu>
+                            <p:messages for="GrupoTecnico"/>
+                        </p:column>
+                    </p:row>
+                    
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioCodigoUsuario}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputCodigoUsuario" 
+                                         value="#{crearUsuarioBean.nuevoUsuario.codigoUsuario}"
+                                         maxlength="2" size="3"
+                                         onkeypress="return convertirAMayusculas(event);"/>
+                            <p:messages for="inputCodigoUsuario"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioContrasenaUsuario}"/>
+                        </p:column>
+                        <p:column>
+                            <p:password id="inputContrasenaUsuario" 
+                                        value="#{crearUsuarioBean.nuevoUsuario.contrasenaUsuario}"
+                                        maxlength="4" size="3"/>
+                            <p:messages for="inputContrasenaUsuario"/>
+                        </p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioVacaciones}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectBooleanCheckbox id="selectVacaciones" 
+                                                     value="#{crearUsuarioBean.nuevoUsuario.vacaciones}"/>
+                            <p:messages for="selectVacaciones"/>
+                        </p:column>
+                        <p:column colspan="2" rowspan="2">
+                            <p:selectOneButton  id="opciones"
+                                                value="#{crearUsuarioBean.activo}"
+                                                valueChangeListener="#{crearUsuarioBean.cambioActivo}">
+                                <f:selectItem itemLabel="#{msg.crearUsuarioActivo}" itemValue="1"  />
+                                <f:selectItem itemLabel="#{msg.crearUsuarioInactivo}" itemValue="2" />
+                                <p:ajax process="@this" update="mensajeErrorOpcionActivo,opciones"/>
+                            </p:selectOneButton>
+                            <p:messages for="opciones" id="mensajeErrorOpcionActivo"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.crearUsuarioIncapacitado}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectBooleanCheckbox id="selectIncapacitado" 
+                                                     value="#{crearUsuarioBean.usuarioVO.incapacitado}"/>
+                            <p:messages for="selectIncapacitado"/>
+                        </p:column>
+                    </p:row>                    
+                </p:panelGrid>
+            </p:panel>    
+
+            <div class="boton_container">
+                <h:panelGrid columns="2">
+                    <p:commandLink id="btnSiguiente" 
+                                   value="#{msg.crearUsuarioBotonGuardar}" 
+                                   action="#{crearUsuarioBean.crearUsuario}" 
+                                   update="@([id$=panelCrearUsuario])"/>
+                    <p:commandLink id="btnCancelar" 
+                                   value="#{msg.crearUsuarioBotonCancelar}" 
+                                   immediate="true"
+                                   action="#{crearUsuarioBean.limpiarFormulario}"/>
+                </h:panelGrid>
+            </div>
+
+
+        </h:form>
+    </ui:define>
+</ui:composition>

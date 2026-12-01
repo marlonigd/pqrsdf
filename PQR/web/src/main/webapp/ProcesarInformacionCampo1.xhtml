@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"    
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="content">
+
+        <center>
+            <h:form id="formProcesarInformacionCampo1" style="border:none">
+                <p:panel id="panelProcesarInformacionCampo1" header="#{msg.pic1Titulo}">
+                    <p:panelGrid columns="2" style="border: none">
+                        <p:outputLabel value="#{msg.pic1NroRadSolicitud}"/>
+                        <p:inputText id="txtNroRadSolicitud" 
+                                     value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.nroRadiSolicitud}"/>
+
+                        <p:outputLabel value="#{msg.pic1DescrpSolicitud}"/>
+                        <p:inputText id="txtDescripSolicitud" 
+                                     value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.descripcionSolicitud}"/>
+
+                        <p:outputLabel value="#{msg.pic1NroCtaContrato}"/>
+                        <p:inputText id="txtNroCtaContrato" 
+                                     value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.nroCtaContrato}"/>
+
+                        <p:outputLabel value="#{msg.pic1DirPredio}"/>
+                        <p:inputText id="txtDirPredio" 
+                                     value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.direccionPredio}"/>                    
+
+                        <p:outputLabel value="#{msg.pic1FechSolicitud}"/>
+                        <p:calendar id="calendarFechaSolic" 
+                                    value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.fechaSolicitud}" showOn="button"/>
+
+                        <p:outputLabel value="#{msg.pic1FechInReq}"/>
+                        <p:calendar id="calendarFechaInReq" 
+                                    value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.fechaInRequerimiento}" showOn="button"/>
+
+                        <p:outputLabel value="#{msg.pic1FechFinReq}"/>
+                        <p:calendar id="calendarFechaFinReq" 
+                                    value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.fechaFinRequerimiento}" showOn="button"/>
+
+                        <p:outputLabel value="#{msg.pic1TecEjecutor}"/>
+                        <p:inputText id="txtpic1TecEjecutor" 
+                                     value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.tecnicoEjecutorResponsable}"/>
+
+                        <p:outputLabel value="#{msg.pic1DescReqInf}"/>
+                        <p:inputText id="txtpic1DescReqInf" 
+                                     value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.descripcionRequerimientoInformacion}"/>
+
+                        <p:outputLabel value="#{msg.pic1Obs}"/>
+                        <p:inputText id="txtpic1Obs" 
+                                     value="#{procesarInformacionCampo1Bean.procesarInformacionCampo1VO.observaciones}"/>
+                    </p:panelGrid>
+                    <p:panelGrid columns="3">
+                        <p:commandButton onclick="popupProcesarInfoCampoCargarAnexos.show();"
+                                         partialSubmit="true"
+                                         value="Anexos" immediate="true"
+                                         id="procInfoCampoCargarAnexos">
+                            <p:tooltip value="Carga los archivos que se anexan a la información" for="procInfoCampoCargarAnexos"/>
+                        </p:commandButton>
+
+                        <p:commandButton value="#{msg.pic1btnGuardar}"/>
+                        <p:commandButton value="#{msg.pic1btnCancelar}"/>
+                    </p:panelGrid>
+                </p:panel>
+            </h:form>
+            <ui:include src="ProcesarInformacionCampoAnexosPopup.xhtml"/>
+        </center>
+    </ui:define>
+
+</ui:composition>

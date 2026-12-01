@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./../plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns="http://www.w3.org/1999/xhtml">
+
+    <ui:define name="content">
+        <p:growl id="requerido" showDetail="false" sticky="false" />
+        <!--Componente que muestra un gif mientras se procesa una llamada AJAX-->
+        <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+        <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                  style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                  draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+            <p:graphicImage value="../../resources/images/ajaxLoad.gif" />  
+        </p:dialog>
+
+        <h:form id="detsolContenedorPestanas">
+            <p:commandButton style="display:none" ajax="false"
+                             styleClass="botonDescargaAnexoSeleccionado">
+                <p:fileDownload value="#{detalleSolicitudSoportesBean.archivoAnexo}"
+                                contentDisposition="attachment"/>
+            </p:commandButton>
+            <div class="boton_container" id="contenedorBotonVolverAAlertas">
+                <p:commandLink id="botonVolverAAlertas" value="#{msg.detsolBotonVolverAAlertas}"
+                               action="#{detalleSolicitudBean.volverAAlertas}" style="width: 220px;"/>
+            </div>
+            <p:tabView id="tabDetSol" activeIndex="#{detalleSolicitudBean.pestanaInicial}"
+                       rendered="#{!detalleSolicitudBean.errorObtenerSolicitud}">
+                <p:tab  title="#{msg.detsolPestPrincipal}" id="prPestPrincipal">
+                    <ui:include src="pestanasDetSol/principalDetSol.xhtml"/>
+                </p:tab>
+                <p:tab  title="#{msg.detsolPestSoporteTecnico}" id="prPestST"
+                        rendered="true">
+                    <ui:include src="pestanasDetSol/soporteTecnicoDetSol.xhtml"/>
+                </p:tab>
+                <p:tab  title="#{msg.detsolPestRespuesta}" id="prPestRespuesta"
+                        rendered="true">
+                    <ui:include src="pestanasDetSol/respuestaDetSol.xhtml"/>
+                </p:tab>
+            </p:tabView>
+
+            <p:panel id="errorConsultaSolicitud" rendered="#{detalleSolicitudBean.errorObtenerSolicitud}">
+                <p:messages for="botonVolverAAlertas"/>
+            </p:panel>
+
+        </h:form>
+        <ui:include src="pestanasDetSol/popupPrincipalDetSol/obtenerInfoComercialPopUp.xhtml"/>
+    </ui:define>
+
+</ui:composition>

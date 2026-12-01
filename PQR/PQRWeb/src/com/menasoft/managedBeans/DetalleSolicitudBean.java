@@ -1,0 +1,1158 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package co.com.microshif.managedBeans;
+
+
+import co.com.microshif.VO.PQRVerbalVO;
+import co.com.microshif.negocio.PQRBO;
+import co.com.microshif.VO.DatosAdicionalesUsuariosVO;
+import co.com.microshif.VO.DatosCuentaVO;
+import co.com.microshif.VO.EstadoOperacionVO;
+import co.com.microshif.VO.GruposTecnicosVO;
+import co.com.microshif.VO.PQRSoporteTecnicoVO;
+import co.com.microshif.VO.PasoActualVO;
+import co.com.microshif.VO.PqrPqrVO;
+import co.com.microshif.VO.SolicitanteVO;
+import co.com.microshif.VO.TecnicoAsignableVO;
+import co.com.microshif.VO.UsuarioVO;
+import co.com.microshif.VO.UsuariosVO;
+import co.com.microshif.VO.VersionPqrVO;
+import java.awt.Event;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import javax.faces.application.FacesMessage;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.SessionScoped;
+import javax.faces.context.FacesContext;
+import javax.faces.event.ValueChangeEvent;
+import javax.faces.model.SelectItem;
+import javax.servlet.http.HttpSession;
+import org.apache.log4j.Logger;
+import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
+
+/**
+ *
+ * @author Salvador Limones
+ */
+@ManagedBean
+@SessionScoped
+public class DetalleSolicitudBean extends BaseBean {
+
+    static Logger log = Logger.getLogger(DetalleSolicitudBean.class);
+    //Constantes
+    private static final String CODIGO_GRUPO_ATENCIONES = "1";
+    private static final String CODIGO_GRUPO_QUEJAS = "3";
+    private static final String CODIGO_GRUPO_DANO_TERCEROS = "5";
+    private PQRBO objetoPqrbo;
+    private PQRVerbalVO pqrVerbalVO;
+    private int rolUsuario;//Rol del usuario
+    private String idProceso;
+    private PqrPqrVO pqrObtenida;
+    private UsuarioVO datosTecnicoReceptor;
+    private UsuarioVO datosTecnicoEjecutor;
+    //Atributo que indica si la PQR fue respondida inmediatamente o si se
+    //asignó a un técnico (aplica sólo para Atenciones, Quejas y Daños a terceros)
+    private boolean respondeTecnicoReceptor;
+    //Atributos que indican los estados de guardado de la PQR
+    private boolean yaCreoPqr;
+    private boolean yaUsuarioInicialAsignado;
+    private boolean yaCreoVersionPqr;
+    //Atributos para habilitar y deshabilitar campos y pestañas dependiendo de
+    //las acciones en el formulario y el rol del usuario que inicia sesión
+    //Atributos para los campos y pestañas de PQRVerbal
+    private boolean mostrarPanelPopupST;
+    private boolean mostrarPanelRespTecReceptor;
+    private boolean mostrarPanelRespTecEjecutor;
+    private String codigoGrupo;
+    private String codigoSubgrupo;
+    private String codigo;
+    private String codigoCanal;
+    private boolean mostrarComboTipoSubGrupo;
+    //Atributo que indica qué pestaña se mostrará inicialmente
+    private int pestanaInicial;
+    //Atributo que indica si se presentó un error al obtener una Solicitud
+    private boolean errorObtenerSolicitud;
+    //Atributos para la generación de archivos
+    private DefaultStreamedContent archivoTicket;
+    private String idCuenta;
+    private DatosCuentaVO datosCuentaVO;
+    private String idCuentaServicio;
+    private PQRSoporteTecnicoVO soporteTecnicoVO;
+    private String textoFechaPanelRespuesta;
+    //Atributos del pánel Responsable
+    private String codigoAccion;
+    private List<GruposTecnicosVO> accionesResponsable;
+    private List<SelectItem> selectAccionesResponsable;
+    private String codigoTecnicoAccion;
+    private List<TecnicoAsignableVO> tecnicosAccionResponsable;
+    private List<SelectItem> selectTecnicosAccionResponsable;
+    private boolean mostrarListasAccion;
+    //Atributo para notificar la lectura de los hechos de la pqr
+    private boolean pqrLeida;
+    private boolean habilitarPqrLeida;
+    private PasoActualVO pasoActualVO;
+
+    //-------------------------------------------------------O
+    //Método constructor
+    //-------------------------------------------------------O
+    public DetalleSolicitudBean() {
+        //--------------
+        //Se inician algunos atributos de la clase:
+        //Esta operación es común a todos los roles.
+        //--------------
+
+        //Se indica que no se mostrará el combo de tipo de sub-grupo
+        mostrarComboTipoSubGrupo = false;
+
+        //Se crea el objeto BO para poder usar los métodos del Bean PQR
+        objetoPqrbo = new PQRBO();
+        //Se crea el VO donde se guardarán los datos del formulario
+        pqrVerbalVO = new PQRVerbalVO();
+        //Se crea el solicitante (quien reporta) de la PQRVerbal        
+        pqrVerbalVO.setUsuarioMaestro(new SolicitanteVO());
+        pqrVerbalVO.setSolicitante(new SolicitanteVO());
+        //Se inicia el objeto que contendrá los datos del operador
+        datosTecnicoReceptor = new UsuarioVO();
+
+        //Se obtiene el rol del usuario
+        rolUsuario = -1;
+        obtenerRolUsuario();
+        //Se inician los indicadores de creación
+        yaCreoPqr = false;
+        yaCreoVersionPqr = false;
+        yaUsuarioInicialAsignado = false;
+        pestanaInicial = 0;
+        errorObtenerSolicitud = false;
+
+        accionesResponsable = new ArrayList<GruposTecnicosVO>();
+        selectAccionesResponsable = new ArrayList<SelectItem>();
+        tecnicosAccionResponsable = new ArrayList();
+        selectTecnicosAccionResponsable = new ArrayList<SelectItem>();
+        //Se crea el VO de soporte técnico donde se guardarán los datos de la 
+        //pestaña soporte técnico
+        soporteTecnicoVO = new PQRSoporteTecnicoVO();
+
+        //--------------
+        //Se deshabilitan campos y se muestran pestañas dependiendo del rol
+        //del usuario que inició la sesión
+        //--------------
+        definirPermisosRolPQRVerbal();
+        //--------------
+        //Se llama al método que carga los datos en pantalla dependiendo del
+        //usuario
+        cargarDatosPantalla();
+        //--------------
+
+        //Se establece el atributo en sesión con el nombre de este bean para que
+        //sea eliminado al navegar a otra opción del menú
+        registrarBean("detalleSolicitudBean");
+    }
+
+    //-------------------------------------------------------O
+    //Métodos privados
+    //-------------------------------------------------------O
+    /**
+     * Método privado que a partir del rol del usuario que inició sesión carga
+     * los datos en pantalla
+     */
+    private String cargarDatosPantalla() {
+        String respuesta = "";
+
+        try {
+            //TÉCNICO EJECUTOR: Atiende PQRs
+            datosTecnicoEjecutor = new UsuarioVO();
+            obtenerDatosUsuarioSesion(datosTecnicoEjecutor);
+            //Se obtiene la información de la PQR recibida.
+            idProceso = (String) getSesion().getAttribute("idPQRSeleccionada");
+            if (null != idProceso) {
+                pestanaInicial = 1;
+
+                //A diferencia de las pantallas de creación de solicitud, en esta,
+                //los datos de la PQR se obtendrán del bean DetalleSolicitudSoportesBean
+                DetalleSolicitudSoportesBean beanDetSolSoportes = (DetalleSolicitudSoportesBean) obtenerBean("detalleSolicitudSoportesBean");
+                if (beanDetSolSoportes == null || beanDetSolSoportes.getPqrObtenida() == null) {
+                    //Se presentó un error al intentar obtener los datos para una solicitud
+                    errorObtenerSolicitud = true;
+                    String mensajeError = "No se ha podido obtener información para la solicitud seleccionada";
+                    FacesContext.getCurrentInstance().addMessage("botonVolverAAlertas",
+                            new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+                    getSesion().setAttribute("errorSolicitudSeleccionada", mensajeError);
+                    return respuesta;
+                }
+
+                pqrObtenida = beanDetSolSoportes.getPqrObtenida();
+                List<VersionPqrVO> versionesPQRObtenida = pqrObtenida.getPqrVersionPqrList();
+                int cantidadVersiones = versionesPQRObtenida.size();
+                VersionPqrVO ultimaVersionPQR = versionesPQRObtenida.get(cantidadVersiones - 1);
+                SolicitanteVO solicitantePQRObtenida = pqrObtenida.getIdSolicitante();
+
+                if (null != pqrObtenida && null != ultimaVersionPQR && null != solicitantePQRObtenida) {
+                    //Pánel: OPERADOR
+                    //TODO
+                    //Pánel: INFORMACIÓN GENERAL
+                    pqrVerbalVO.setProcesoID(idProceso);
+                    llenarEstadoPQR();
+                    pqrVerbalVO.setFechaSolicitud(pqrObtenida.getFechaSolicitudPqr());
+                    pqrVerbalVO.setFechaVencimiento(pqrObtenida.getFechaFinalizacion());
+                    pqrVerbalVO.setNombreEstado("En trámite");
+                    //Pánel INFORMACIÓN USUARIO:
+                    pqrVerbalVO.setIdCuenta(pqrObtenida.getCodigoCuenta());
+                    actualizarDatosUsuarioMaestroPorCuenta();
+                    pqrVerbalVO.setSolicitante(solicitantePQRObtenida);
+                    pqrVerbalVO.setPretension(pqrObtenida.getPretensionPqr());
+                    //Pánel: CLASIFICACIÓN
+                    codigoGrupo = "" + pqrObtenida.getIdGrupo().getGrupo();
+                    codigoSubgrupo = "" + pqrObtenida.getIdSubgrupo().getSubgrupo();
+                    codigo = "" + pqrObtenida.getCodigoClase().getClase();
+                    codigoCanal = "" + pqrObtenida.getCanalAtencion().getNombreCanal();
+                    //TODO: Lo del tipo de subgrupo
+
+                    //Pánel: RESPUESTA
+                    textoFechaPanelRespuesta = "Fecha notificación";
+                    if (CODIGO_GRUPO_ATENCIONES.equalsIgnoreCase(codigoGrupo)) {
+                        textoFechaPanelRespuesta = "Fecha respuesta";
+                    }
+                    //----pqrVerbalVO.setRespuesta(versionesPQRObtenida.get(cantidadVersiones - 1).getObservacionesVerpqr());
+                    //Pánel: RESPONSABLE
+                    mostrarListasAccion = false;
+                    if (CODIGO_GRUPO_ATENCIONES.equalsIgnoreCase(codigoGrupo)
+                            || CODIGO_GRUPO_QUEJAS.equalsIgnoreCase(codigoGrupo)
+                            || CODIGO_GRUPO_DANO_TERCEROS.equalsIgnoreCase(codigoGrupo)) {
+                        mostrarListasAccion = true;
+                        //TODO: Lo de la lista de acciones
+                    }
+                    //pqrVerbalVO.setResponsable();
+                    pqrVerbalVO.setNombreEstadoResponsable("Activo");
+                    pqrVerbalVO.setObservaciones(ultimaVersionPQR.getObservacionesVerpqr());
+
+                    //PopUp del información de cuenta
+                    ObtenerInfoComercialBean beanInfoComercial = (ObtenerInfoComercialBean) obtenerBean("obtenerInfoComercialBean");
+                    if (beanInfoComercial != null) {
+                        beanInfoComercial.setIdCuenta(pqrVerbalVO.getIdCuenta());
+                        beanInfoComercial.obtenerDatosCuenta();
+                    }
+                    
+                    //segmento para permitir marcar la opcion de pqr leida
+                    this.obtenerPasoActualPQR();
+                    if(pasoActualVO.getIdPasoActual().equals("32")){
+                     habilitarPqrLeida=true;
+                    }else if(pasoActualVO.getIdPasoActual().equals("33")){
+                        habilitarPqrLeida=false;
+                    }
+                    
+                }
+            }
+        } catch (Exception e) {
+            //Se presentó un error al intentar obtener los datos para una solicitud
+            errorObtenerSolicitud = true;
+            String mensajeError = "No se ha podido obtener información para la solicitud seleccionada";
+            FacesContext.getCurrentInstance().addMessage("botonVolverAAlertas",
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+            getSesion().setAttribute("errorSolicitudSeleccionada", mensajeError);
+        }
+
+        return respuesta;
+    }
+
+    /**
+     * Método que obtiene los datos del usuario que inició la sesión
+     */
+    private void obtenerDatosUsuarioSesion(UsuarioVO usuarioSesion) {
+        UsuarioVO usuarioVO;
+        usuarioVO = (UsuarioVO) getSesion().getAttribute("usuario");
+        if (usuarioVO != null) {
+            pqrVerbalVO.setCodigoUsuario(usuarioVO.getCodigoUsuario());
+            //Se asignan los datos del usuario a mostrar en pantalla
+            usuarioSesion.setCodigoUsuario(usuarioVO.getCodigoUsuario());
+
+            //Se obtienen los datos adicionale del usuario para llenar los
+            //demás campos del formulario
+            DatosAdicionalesUsuariosVO detalleUsuario = objetoPqrbo.obtenerInfoUsuarioActulizacion(usuarioSesion.getCodigoUsuario());
+            if (null != detalleUsuario) {
+                if (null != detalleUsuario.getUsuarios()) {
+                    UsuariosVO datosDetalleUsuario = detalleUsuario.getUsuarios();
+                    usuarioSesion.setCedula(datosDetalleUsuario.getCedula());
+                    usuarioSesion.setNombreUsuario(datosDetalleUsuario.getNombre());
+                    usuarioSesion.setEmail(detalleUsuario.getEmailDetausu());
+                }
+                if (null != detalleUsuario.getRolesVOList()
+                        && !(detalleUsuario.getRolesVOList().isEmpty())) {
+                    usuarioSesion.setRol(detalleUsuario.getRolDetausu());
+                    usuarioSesion.setNombreRol(detalleUsuario.getNombreRolDetausu());
+                }
+            }
+            usuarioSesion.setCanal(usuarioVO.getCanal());
+            //se pasa a la pantalla el usuario de la sesion
+            // en los datos del operador se debe mostrar el usuairo activo 
+            datosTecnicoReceptor = usuarioSesion;
+        }
+    }
+
+    /**
+     * Método que octiene y asigna el código y nombre del estado inicial de la
+     * PQR
+     */
+    private void llenarEstadoPQR() {
+        pqrVerbalVO.setEstado("1");//Estos valores deberán obtenerse de base de datos
+        pqrVerbalVO.setNombreEstado("En trámite");
+    }
+
+    /**
+     * Método que obtiene el estado a asignar a la PQR de acuerdo a la acción
+     * seleccionada
+     *
+     * @param codigoGrupo
+     */
+    private void llenarEstadoPQRPorCodigoGrupo(String codigoGrupo) {
+        pqrVerbalVO.setEstado("2");//Estos valores deberán obtenerse de base de datos
+        pqrVerbalVO.setNombreEstado("Pendiente");
+    }
+
+    /**
+     * Método privado que llena la lista de acciones a mostrar en pantalla
+     */
+    private void llenarListaAccionesResponsable() {
+        accionesResponsable = objetoPqrbo.obtenerCatalogoGrupoTecnico();
+        if (null != accionesResponsable) {
+            selectAccionesResponsable = new ArrayList<SelectItem>();
+            for (GruposTecnicosVO accion : accionesResponsable) {
+                selectAccionesResponsable.add(new SelectItem(accion.getGrupoTecnico(), accion.getNombreGrupoTecnico()));
+            }
+        }
+    }
+
+    /**
+     * Método privado que llena la lista de técnicos del pánel Responsable
+     * (selectTecnicosAccionResponsable)
+     *
+     */
+    private void llenarListaTecnicosAccion() {
+        selectTecnicosAccionResponsable = new ArrayList<SelectItem>();
+        for (TecnicoAsignableVO tecnicoAsignable : tecnicosAccionResponsable) {
+            if (null != tecnicoAsignable.getUsuarios()) {
+                selectTecnicosAccionResponsable.add(new SelectItem(tecnicoAsignable.getCodigoDetausu(), tecnicoAsignable.getUsuarios().getNombre()));
+            }
+        }
+    }
+
+    /**
+     * Método que obtiene el rol del usuario que inició sesión y lo asigna al
+     * atributo de la clase
+     */
+    private void obtenerRolUsuario() {
+        HttpSession session = getSesion();
+        if (session != null && session.getAttribute("rol") != null) {
+            this.rolUsuario = (Integer) session.getAttribute("rol");
+        }
+    }
+
+    /**
+     * Método que dependiendo del rol del usuario que inició sesión determina
+     * qué pestañas y campos podrá ver y editar para PQRVerbal
+     */
+    private void definirPermisosRolPQRVerbal() {
+        //Por defecto se deshabilitan todos los campos y pestañas
+        mostrarPanelRespTecEjecutor = false;
+        mostrarPanelPopupST = false;
+
+        //TÉCNICO EJECUTOR: Atiende PQRs
+        //Lo primero que verá serán las alertas
+        mostrarPanelPopupST = true;
+        mostrarPanelRespTecEjecutor = true;
+
+        mostrarPanelRespTecReceptor = true;
+    }
+
+    /**
+     * Método privado que actualiza la fecha de vencimiento de la solicitud de
+     * acuerdo al grupo seleccionado
+     *
+     * @param codigoGrup
+     */
+    private void actualizarFechaVencimientoSolicitud(String codigoGrupo) {
+        Calendar fechaInicio = Calendar.getInstance();
+        fechaInicio.setTime(pqrVerbalVO.getFechaSolicitud());
+        pqrVerbalVO.setFechaVencimiento(objetoPqrbo.calcularFechaVencimientoPorCodigoGrupo(fechaInicio, codigoGrupo));
+    }
+
+    /**
+     * Método privado que asigna los datos del usuario obtenido al objeto
+     * PQRVebalVO para llenar los campos en pantalla
+     */
+    private void llenarDatosUsuarioMaestro(SolicitanteVO solicitante) {
+        if (null != solicitante) {
+            //Se arma el nombre del solicitante
+            String nombreUsuarioMaestro = (null != solicitante.getNombre() && !"".equals(solicitante.getNombre())) ? solicitante.getNombre() : "";
+            nombreUsuarioMaestro += (!"".equals(nombreUsuarioMaestro)) ? " " : "";
+            nombreUsuarioMaestro += (null != solicitante.getApellido() && !"".equals(solicitante.getApellido())) ? solicitante.getApellido() : "";
+
+            //Se llenan los datos del usuario dueño de la cuenta (maestro)
+            pqrVerbalVO.getUsuarioMaestro().setIdentificacion(solicitante.getIdentificacion());
+            pqrVerbalVO.getUsuarioMaestro().setNombreCompleto(nombreUsuarioMaestro);
+            pqrVerbalVO.getUsuarioMaestro().setDireccion(solicitante.getDireccion());
+            pqrVerbalVO.getUsuarioMaestro().setTelefono(solicitante.getTelefono());
+
+            //Se llenan los datos del usuario que reporta con los
+            //datos obtenidos del maestro pues en caso de que éste sea quien reporta
+            //no será necesario volver a llenar la dirección, teléfono y nombre
+            //El número de identificación de quien reporta se deja vacío pues siempre
+            //se llenará de forma manual
+            pqrVerbalVO.getSolicitante().setNombreCompleto(nombreUsuarioMaestro);
+            pqrVerbalVO.getSolicitante().setDireccion(solicitante.getDireccion());
+            pqrVerbalVO.getSolicitante().setTelefono(solicitante.getTelefono());
+        }
+    }
+
+    /**
+     * Método que crea la PQR
+     */
+    private void crearPQR() {
+        pqrVerbalVO.setGrupoCodigo("" + codigoGrupo);
+        pqrVerbalVO.setSubGrupoCodigo("" + codigoSubgrupo);
+        pqrVerbalVO.setClaseCodigo("" + codigo);
+        pqrVerbalVO.setTipoCanal(codigoCanal);
+        SolicitanteVO solicitanteVO = new SolicitanteVO();
+        solicitanteVO.setNombre(pqrVerbalVO.getSolicitante().getNombreCompleto());
+        solicitanteVO.setDireccion(pqrVerbalVO.getSolicitante().getDireccion());
+        solicitanteVO.setCedula(Integer.parseInt(pqrVerbalVO.getSolicitante().getIdentificacion()));
+        solicitanteVO.setTelefono(pqrVerbalVO.getSolicitante().getTelefono());
+        solicitanteVO.setApellido("");
+        pqrVerbalVO.setSolicitante(solicitanteVO);
+        idProceso = objetoPqrbo.guardarPqrVerbal(pqrVerbalVO);
+        this.pqrVerbalVO.setProcesoID(idProceso);
+    }
+
+    /**
+     * Método que asigna a la PQR un responsable de su solución
+     *
+     * @return El objeto creado
+     */
+    private DatosAdicionalesUsuariosVO asignarUsuarioInicialPqr() {
+        //Se evalúa el tipo de grupo seleccionado para determinar si
+        //la PQR creada se asignará en primera instancia al usuario
+        //en ventanilla
+        if (CODIGO_GRUPO_ATENCIONES.equals(codigoGrupo)
+                || CODIGO_GRUPO_QUEJAS.equals(codigoGrupo)
+                || CODIGO_GRUPO_DANO_TERCEROS.equals(codigoGrupo)) {
+            //Si el grupo seleccionado es Atenciones o Quejas o Daño a terceros:
+            //1. Se asigna la PQR al usuario de ventanilla
+            return objetoPqrbo.asignarUsuarioAtencion(idProceso, datosTecnicoReceptor.getCodigoUsuario());
+        } else {
+            //Si el grupo seleccionado es Reclamaciones o Peticiones:
+            //1. Se asigna la PQR a un técnico seleccionado por el sistema
+            return objetoPqrbo.asignarTecnicoEjecutor(idProceso);
+        }
+    }
+
+    /**
+     * Método que se ejecuta cuando se ha creado con éxito una PQR y que se
+     * encarga de reestablecer el formulario a su estado inicial para que se
+     * cree una nueva PQR.
+     */
+    private void terminarCreacionPQR() {
+        //Antes de finalizar la creación se determina si debe o no generarse
+        //el ticket
+        archivoTicket = generarReporteTicket();
+        if (null != archivoTicket) {
+            RequestContext context = RequestContext.getCurrentInstance();
+            context.addCallbackParam("ticketGenerado", true);
+        }
+        //Se limpian los campos del formulario para permitir la creación de una nueva PQR:
+        limpiarFormulario();
+        //Se informa al usuario que la PQR ha sido creada
+        FacesContext.getCurrentInstance().addMessage("mensajeSolicitudCreada", new FacesMessage(FacesMessage.SEVERITY_INFO, "Operación realizada con éxito", null));
+    }
+
+    /**
+     * Método que se ejecuta cuando una PQR a sido respondida y por lo tanto
+     * finalizada.
+     */
+    private void pqrVerbalRespondida() {
+        //Se limpian los campos del formulario para permitir la creación de una nueva PQR:
+        limpiarFormulario();
+        //Se informa al usuario que la PQR ha sido resuelta
+        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Respuesta generada", null));
+    }
+
+    /**
+     * Método que crea la primera versión de una PQR (cuando el técnico receptor
+     * la registra).
+     *
+     * @return
+     */
+    private void generarVersionInicialPQR() {
+        //Se verifica el contenido de las pestañas de soporte técnico y respuesta
+        if (realizarCreacionVersionPQR()) {
+            //Tanto para guardar una respuesta como para asignar un técnico seleccionado
+            //se debe crear una versión de la PQR:
+            VersionPqrVO versionPQR = new VersionPqrVO();
+            versionPQR.setIdproceso(idProceso);
+            versionPQR.setFechaRegistroVerpqr(Calendar.getInstance().getTime());
+
+            if (!respondeTecnicoReceptor) {
+                //En el caso de asignar un técnico, se pone la fecha final como
+                //la de vencimiento de la PQR y las observaciones
+                versionPQR.setFechaFinalVerpqr(pqrVerbalVO.getFechaVencimiento());
+                versionPQR.setObservacionesVerpqr(pqrVerbalVO.getObservaciones());
+            } else {
+                //En el caso de asignar una respuesta a la PQR, se pone la fecha
+                //del día y se pone en las observaciones la respuesta dada
+                versionPQR.setFechaFinalVerpqr(Calendar.getInstance().getTime());
+                versionPQR.setObservacionesVerpqr(pqrVerbalVO.getRespuesta());
+            }
+
+            //2. Se crea la versión de la PQR.
+            EstadoOperacionVO versionCreada = objetoPqrbo.guardarVersionPQR(versionPQR);
+
+            if (versionCreada != null
+                    && versionCreada.getCodigoResultado() == 1) {
+                //Se pone en true el indicador de creación de versión de la PQR
+                yaCreoVersionPqr = true;
+                //Se llama al método que determina si la versión creada se asigna
+                //a un técnico o si se usa para guardar la respuesta a la PQR.
+                usarVersionInicialCreada(versionPQR, versionCreada);
+            } else {
+                //No se pudo crear la versión
+                String mensajeError = "Se presentó un error al registrar la solicitud";
+                FacesContext.getCurrentInstance().addMessage("prPanelContenedor", new FacesMessage(FacesMessage.SEVERITY_FATAL, mensajeError, null));
+            }
+        } else {
+            //Si el técnico receptor no ha seleccionado un técnico de soporte y
+            //tampoco ha escrito una respuesta, se da por terminado el registro de
+            //la PQR
+            terminarCreacionPQR();
+        }
+    }
+
+    /**
+     * Función que evalúa si los campos de las pestañas soporte técnico y
+     * respuesta en los casos de ATENCIONES, QUEJAS y DAÑOS A TERCEROS han sido
+     * diligenciados.
+     *
+     * @return
+     */
+    private boolean realizarCreacionVersionPQR() {
+        //Por defecto se asume que el técnico receptor no seleccionó ningún técnico
+        //para soporte y no escribió respuesta a la PQR:
+        boolean respuesta = false;
+
+        if (campoStringValido(pqrVerbalVO.getRespuesta())) {
+            //Si el técnico receptor ha escrito una respuesta para la PQR entonces se ignoran
+            //los cambios realizados en la pestaña de soporte técnico
+            respuesta = true;
+            respondeTecnicoReceptor = true;
+        }
+
+        if (null != codigoAccion && Integer.parseInt(codigoAccion) > 0
+                && !respondeTecnicoReceptor) {
+            //Si el usuario a seleccionado una acción entonces es obligatorio
+            //que seleccione uno de los técnicos disponibles para dicha acción.
+            //Por lo tanto el código del responsable no puede ser el código del
+            //usuario que crea la PQR.
+            if (pqrVerbalVO.getResponsable().equals(datosTecnicoReceptor.getCodigoUsuario())) {
+                String mensajeError = "Debe asignar un técnico a la PQR";
+                FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+            } else {
+                //Se indica que el usuario a seleccionado un técnico para que
+                //de respuesta a la solicitud
+                respuesta = true;
+                respondeTecnicoReceptor = false;
+            }
+        }
+
+        return respuesta;
+    }
+
+    /**
+     * Método que determina qué hara con la versión creada de la PQR a partir de
+     * las acciones del usuario. Si éste escribió una respuesta para la PQR
+     * entonces se cerrará. Si no escribió una respuesta pero sí seleccionó a un
+     * técnico, la versión se asigna a dicho técnico.
+     *
+     * @param versionPQR
+     */
+    private void usarVersionInicialCreada(VersionPqrVO versionPQR, EstadoOperacionVO versionCreada) {
+        //2.1. Se obtiene el ID de la versión creada y se asigna al objeto
+        //que se enviará para al método que asignará al técnico o creará la última
+        //versión (finalización) de la PQR
+        versionPQR.setIdVersionPqr(Integer.parseInt(versionCreada.getMensaje()));
+        if (!respondeTecnicoReceptor) {
+            //En caso de que el técnico receptor haya seleccionado un
+            //técnico y no haya escrito una respuesta:
+            //2.1.1. Se asigna la versión creada al técnico seleccionado
+            DatosAdicionalesUsuariosVO datosUsuarioAsignado = objetoPqrbo.asignarTecnicoPruebas(versionPQR, pqrVerbalVO.getResponsable());
+            if (null != datosUsuarioAsignado && null != datosUsuarioAsignado.getEstadoOperacionVO()
+                    && datosUsuarioAsignado.getEstadoOperacionVO().getCodigoResultado() == 1) {
+                terminarCreacionPQR();
+            } else {
+                String mensajeError = datosUsuarioAsignado.getEstadoOperacionVO().getMensaje();
+                FacesContext.getCurrentInstance().addMessage("prPanelContenedor", new FacesMessage(FacesMessage.SEVERITY_FATAL, mensajeError, null));
+            }
+        } else {
+            //2.2. En caso de que el técnico receptor haya ingresado una respuesta
+            //ésta se guarda en BD y se cierra la PQR.
+            EstadoOperacionVO resultadoOperacion = objetoPqrbo.guardarRespuestaVerbal(versionPQR);
+            if (null != resultadoOperacion && null != resultadoOperacion.getCodigoResultado()
+                    && resultadoOperacion.getCodigoResultado() == 1) {
+                //Se finalizó la PQR.
+                pqrVerbalRespondida();
+            } else {
+                //Se produjo un error al finalizar la PQR.
+                String mensajeError = "No se pudo registrar la respuesta";
+                FacesContext.getCurrentInstance().addMessage("prPanelContenedor", new FacesMessage(FacesMessage.SEVERITY_FATAL, mensajeError, null));
+            }
+        }
+    }
+
+    /**
+     * Método que limpia los campos del formulario
+     */
+    @Override
+    public void limpiarFormulario() {
+        //--Se limpia el pánel del USUARIO:
+        pqrVerbalVO = new PQRVerbalVO();
+        pqrVerbalVO.setUsuarioMaestro(new SolicitanteVO());
+        pqrVerbalVO.setSolicitante(new SolicitanteVO());
+        //--Se limpia el pánel de CLASIFICACIÓN:
+        codigoGrupo = "-1";
+        mostrarComboTipoSubGrupo = false;
+        codigoSubgrupo = null;
+        codigo = null;
+        //codigoCanal = null;
+        //selectCanales.clear();
+        //--Se limpia el pánel de RESPUESTA
+        textoFechaPanelRespuesta = "Fecha notificación";
+        //--Se limpia el pánel de RESPONSABLE
+        mostrarListasAccion = false;
+        codigoAccion = "-1";
+        selectTecnicosAccionResponsable.clear();
+        //-- Otros
+        errorObtenerSolicitud = false;
+
+        yaCreoPqr = false;
+        yaCreoVersionPqr = false;
+        yaUsuarioInicialAsignado = false;
+
+        definirPermisosRolPQRVerbal();
+    }
+
+    /**
+     * Método que determina si los campos requeridos para guardar la PQR han
+     * sido diligenciados
+     *
+     * @return
+     */
+    private boolean camposObligatoriosCompletosGuardar() {
+        boolean respuesta = true;
+        String mensajeError = "";
+
+        //----Verificación de Clasificación
+        if (!campoStringValido(codigoGrupo) || Integer.parseInt(codigoGrupo) <= 0) {
+            respuesta = false;
+            codigoGrupo = null;
+            mensajeError = "Debe seleccionar un grupo de la lista";
+            FacesContext.getCurrentInstance().addMessage("selectGrupo", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+        if (!campoStringValido(codigoSubgrupo) || Integer.parseInt(codigoSubgrupo) <= 0) {
+            respuesta = false;
+            codigoSubgrupo = null;
+            mensajeError = "Debe seleccionar un sub-grupo de la lista";
+            FacesContext.getCurrentInstance().addMessage("selectSubGrupo", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+        /*
+         * Falta incluir validación de tipo sub-grupo
+         if(!campoStringValido(codigo)){
+         respuesta = false;
+         codigo = null;
+         mensajeError = "Debe seleccionar una clase de la lista";
+         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,mensajeError, null));
+         }*/
+        if (!campoStringValido(codigo) || Integer.parseInt(codigo) <= 0) {
+            respuesta = false;
+            codigo = null;
+            mensajeError = "Debe seleccionar una clase de la lista";
+            FacesContext.getCurrentInstance().addMessage("selectClase", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+        if (!campoStringValido(codigoCanal) || Integer.parseInt(codigoCanal) <= 0) {
+            respuesta = false;
+            codigoCanal = null;
+            mensajeError = "Debe seleccionar un canal de la lista";
+            FacesContext.getCurrentInstance().addMessage("selectCanal", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+
+        //----Verificación de Suscriptor
+        if (!campoStringValido(pqrVerbalVO.getIdCuenta())) {
+            respuesta = false;
+            pqrVerbalVO.setIdCuenta(null);
+            mensajeError = "El ID de la cuenta es obligatorio";
+            FacesContext.getCurrentInstance().addMessage("inputIdCuenta", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+
+
+        //----Verificación de Cliente
+        if (!campoStringValido(pqrVerbalVO.getSolicitante().getIdentificacion())) {
+            respuesta = false;
+            pqrVerbalVO.getSolicitante().setIdentificacion(null);
+            mensajeError = "El número de identificación del cliente es obligatorio";
+            FacesContext.getCurrentInstance().addMessage("inputClienteNumIdent", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+        if (!campoStringValido(pqrVerbalVO.getSolicitante().getNombreCompleto())) {
+            respuesta = false;
+            pqrVerbalVO.getSolicitante().setNombreCompleto(null);
+            mensajeError = "El nombre del cliente es obligatorio";
+            FacesContext.getCurrentInstance().addMessage("inputClienteNombre", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+        if (!campoStringValido(pqrVerbalVO.getSolicitante().getDireccion())) {
+            respuesta = false;
+            pqrVerbalVO.getSolicitante().setDireccion(null);
+            mensajeError = "La dirección del cliente es obligatoria";
+            FacesContext.getCurrentInstance().addMessage("inputClienteDireccion", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+        if (!campoStringValido(pqrVerbalVO.getSolicitante().getTelefono())) {
+            respuesta = false;
+            pqrVerbalVO.getSolicitante().setTelefono(null);
+            mensajeError = "El teléfono del cliente es obligatorio";
+            FacesContext.getCurrentInstance().addMessage("inputClienteTelefono", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+
+        if (!campoStringValido(pqrVerbalVO.getPretension())) {
+            respuesta = false;
+            pqrVerbalVO.setPretension(null);
+            mensajeError = "Es obligatorio introducir una petición o reclamación";
+            FacesContext.getCurrentInstance().addMessage("inputClienteDescripcion", new FacesMessage(FacesMessage.SEVERITY_ERROR, mensajeError, null));
+        }
+
+        return respuesta;
+    }
+
+    /**
+     * Este método se encargará de calcular los quince días hábiles en los que
+     * se deberá dar solución al requerimiento
+     */
+    private void asignarFechasSolicitud(Calendar fechaInicio) {
+        //La fecha de inicio del requerimiento será la actual
+        pqrVerbalVO.setFechaSolicitud(fechaInicio.getTime());
+        //La fecha de vencimiento del requerimiento se calculará a partir de
+        //la fecha actual. Se pasará como parámetro también el número de días a
+        //calcular.
+        if (null != codigoGrupo && !"".equals(codigoGrupo) && Integer.parseInt(codigoGrupo) > 0) {
+            pqrVerbalVO.setFechaVencimiento(objetoPqrbo.calcularFechaVencimientoPorCodigoGrupo(fechaInicio, codigoGrupo));
+        } else {
+            pqrVerbalVO.setFechaVencimiento(objetoPqrbo.calcularFechaVencimientoReq(fechaInicio, 10));
+        }
+    }
+
+    //-------------------------------------------------------O
+    //Métodos públicos
+    //-------------------------------------------------------O
+    /**
+     * Método que se ejecuta cuando hay un cambio en la selección de la Acción
+     * en el pánel del Responsable. Obtiene el listado de técnicos disponibles
+     * para el grupo seleccionado ordenados por numero de procesos asociados.
+     */
+    public void cambioAccionResponsable(ValueChangeEvent e) {
+        //Se limpia la lista de técnicos actual para reemplazarla por la nueva o
+        //mantenerla vacía en caso de que el código seleccionado sea menor que 0 (opción Seleccione)
+        selectTecnicosAccionResponsable.clear();
+        //Se restauran los valores por defecto para el campo de Id del responsable y su estado
+        pqrVerbalVO.setResponsable(datosTecnicoReceptor.getCodigoUsuario());
+        pqrVerbalVO.setNombreEstadoResponsable("Activo");
+
+        if (e != null && e.getNewValue() != null) {
+            int codigoGrupoTecnico = Integer.parseInt(e.getNewValue().toString());
+            if (codigoGrupoTecnico > 0) {
+                tecnicosAccionResponsable = objetoPqrbo.obtenerTecnicoPorGrupoArea(codigoGrupoTecnico);
+                if (null != tecnicosAccionResponsable && !tecnicosAccionResponsable.isEmpty()) {
+                    llenarListaTecnicosAccion();
+                }
+            }
+        }
+    }
+
+    /**
+     * Método que actualiza el código del técnico responsable basándose en la
+     * selección hecha en la lista de técnicos obtenidos por grupo
+     *
+     * @param e
+     */
+    public void cambioTecnicoAccionResponsable(ValueChangeEvent e) {
+        if (e != null && e.getNewValue() != null
+                && !e.getNewValue().toString().equals("-1")) {
+            pqrVerbalVO.setResponsable(e.getNewValue().toString());
+        } else {
+            pqrVerbalVO.setResponsable(datosTecnicoReceptor.getCodigoUsuario());
+        }
+        pqrVerbalVO.setNombreEstadoResponsable("Activo");
+    }
+
+    public void actualizarFechaInicioSolicitud() {
+        Calendar nuevaFechaInicio = Calendar.getInstance();
+        nuevaFechaInicio.setTime(this.pqrVerbalVO.getFechaSolicitud());
+        asignarFechasSolicitud(nuevaFechaInicio);
+    }
+
+    public void obtenerIdCuentaServicio() {
+        idCuentaServicio = (String) getSesion().getAttribute("idCuenta");
+    }
+
+    /**
+     * Método que se encarga de obtener los datos del usuario asociado al número
+     * de cuenta introducido en el formulario.
+     */
+    public void actualizarDatosUsuarioMaestroPorCuenta() {
+        SolicitanteVO datosSolicitante = objetoPqrbo.obtenerMaestroUsuario(pqrVerbalVO.getIdCuenta());
+        llenarDatosUsuarioMaestro(datosSolicitante);
+    }
+
+    public void obtenerDatosCuenta() {
+        String codigoCuenta = this.idCuenta;
+        if (null != this.idCuenta && !("".equals(this.idCuenta))) {
+            DatosCuentaVO datosCuenta = objetoPqrbo.buscarCuentaServicio(codigoCuenta);
+            if (null != datosCuenta) {
+                pqrVerbalVO.setIdCuenta(datosCuenta.getNumeroCuenta());
+            }
+        }
+    }
+
+    public void guardarRespuestaSolicitud() {
+        archivoTicket = null;
+        if (!yaCreoPqr) {
+            if (camposObligatoriosCompletosGuardar()) {
+                crearPQR();
+                if (null != idProceso && !"".equals(idProceso)) {
+                    //Se creó la PQR:
+                    yaCreoPqr = true;
+                    yaUsuarioInicialAsignado = false;
+                } else {
+                    String mensajeError = "No se pudo registrar la solicitud";
+                    FacesContext.getCurrentInstance().addMessage("prPanelContenedor", new FacesMessage(FacesMessage.SEVERITY_FATAL, "No se pudo registrar la solicitud", null));
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+
+        DatosAdicionalesUsuariosVO datosUsuarioAsignado = null;
+
+        if (!yaUsuarioInicialAsignado) {
+            //2. Se asigna el usuario responsable de solucionar la PQR
+            datosUsuarioAsignado = asignarUsuarioInicialPqr();
+            //2.1. Se verifica el resultado de la operación de asignación realizada.
+            if (null != datosUsuarioAsignado
+                    && null != datosUsuarioAsignado.getEstadoOperacionVO()
+                    && datosUsuarioAsignado.getEstadoOperacionVO().getCodigoResultado() == 1) {
+                //Si se completó la asignación inicial
+                yaUsuarioInicialAsignado = true;
+                //3. Se determina si se creará otra asignación a la PQR o si
+                //se termina el proceso
+                if (CODIGO_GRUPO_ATENCIONES.equals(codigoGrupo)
+                        || CODIGO_GRUPO_QUEJAS.equals(codigoGrupo)
+                        || CODIGO_GRUPO_DANO_TERCEROS.equals(codigoGrupo)) {
+                } else {
+                    terminarCreacionPQR();
+                    return;
+                }
+            } else {
+                //Se muestra el mensaje de error
+                String mensajeError = datosUsuarioAsignado.getEstadoOperacionVO().getMensaje();
+                FacesContext.getCurrentInstance().addMessage("prPanelContenedor", new FacesMessage(FacesMessage.SEVERITY_FATAL, mensajeError, null));
+                return;
+            }
+        }
+
+        if (!yaCreoVersionPqr) {
+            generarVersionInicialPQR();
+        }
+    }
+
+    public void obtenerDatosCuentaSer() {
+        log.info("OBTNETCUENTA");
+        datosCuentaVO = objetoPqrbo.buscarCuentaServicio(idCuenta);
+    }
+
+    /**
+     * limpia la pantalla de PQRVerbal y permite regresar a la pantalla inicial,
+     * dependiento del rol, + la pantalla incial cambia
+     *
+     * @return
+     */
+    public String cancelar() {
+        limpiarFormulario();
+        String retorno = new String();
+
+        return retorno;
+    }
+
+    public void volverAAlertas() {
+        try {
+            DetalleSolicitudSoportesBean beanDetalleSoporte = (DetalleSolicitudSoportesBean) obtenerBean("detalleSolicitudSoportesBean");
+
+            if (null != beanDetalleSoporte) {
+                if (beanDetalleSoporte.isVersionCreada()) {
+                    //Si se creó una versión se debe actualizar la lista de Alertas
+                    FacesContext.getCurrentInstance().getExternalContext().getSessionMap().remove("alertasManagedBean");
+                }
+
+                beanDetalleSoporte.limpiarFormulario();
+            }
+
+            String urlAlertas = (String) getSesion().getAttribute("urlAbsoluta") + "Alertas.xhtml";
+            FacesContext.getCurrentInstance().getExternalContext().redirect(urlAlertas);
+        } catch (Exception e) {
+        }
+    }
+    
+     public void marcarPqrLeida(ValueChangeEvent e){
+          if (e != null && e.getNewValue() != null
+                && !e.getNewValue().toString().equals("-1")) {
+              String valor = e.getNewValue().toString();
+              System.out.println("eeee" +valor);
+          }
+     }
+    
+    private void obtenerPasoActualPQR(){
+        this.pasoActualVO = objetoPqrbo.obtenerPasoActualPQR(idProceso);
+    }
+
+    //-------------------------------------------------------O
+    //Métodos GET y SET para los atributos de la clase
+    //-------------------------------------------------------O
+    public PQRBO getObjetoPqrbo() {
+        return objetoPqrbo;
+    }
+
+    public void setObjetoPqrbo(PQRBO objetoPqrbo) {
+        this.objetoPqrbo = objetoPqrbo;
+    }
+
+    public PQRVerbalVO getPqrVerbalVO() {
+        return pqrVerbalVO;
+    }
+
+    public void setPqrVerbalVO(PQRVerbalVO pqrVerbalVO) {
+        this.pqrVerbalVO = pqrVerbalVO;
+    }
+
+    public PQRSoporteTecnicoVO getSoporteTecnicoVO() {
+        return soporteTecnicoVO;
+    }
+
+    public void setSoporteTecnicoVO(PQRSoporteTecnicoVO soporteTecnicoVO) {
+        this.soporteTecnicoVO = soporteTecnicoVO;
+    }
+
+    public String getCodigoGrupo() {
+        return codigoGrupo;
+    }
+
+    public void setCodigoGrupo(String codigoGrupo) {
+        this.codigoGrupo = codigoGrupo;
+    }
+
+    public String getCodigoSubgrupo() {
+        return codigoSubgrupo;
+    }
+
+    public void setCodigoSubgrupo(String codigoSubgrupo) {
+        this.codigoSubgrupo = codigoSubgrupo;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
+    public String getIdProceso() {
+        return idProceso;
+    }
+
+    public void setIdProceso(String idProceso) {
+        this.idProceso = idProceso;
+    }
+
+    public DatosCuentaVO getDatosCuentaVO() {
+        return datosCuentaVO;
+    }
+
+    public void setDatosCuentaVO(DatosCuentaVO datosCuentaVO) {
+        this.datosCuentaVO = datosCuentaVO;
+    }
+
+    public String getIdCuenta() {
+        return idCuenta;
+    }
+
+    public void setIdCuenta(String idCuenta) {
+        this.idCuenta = idCuenta;
+    }
+
+    public String getIdCuentaServicio() {
+        return idCuentaServicio;
+    }
+
+    public void setIdCuentaServicio(String idCuentaServicio) {
+        this.idCuentaServicio = idCuentaServicio;
+    }
+
+    public boolean isMostrarComboTipoSubGrupo() {
+        return mostrarComboTipoSubGrupo;
+    }
+
+    public void setMostrarComboTipoSubGrupo(boolean mostrarComboTipoSubGrupo) {
+        this.mostrarComboTipoSubGrupo = mostrarComboTipoSubGrupo;
+    }
+
+    public UsuarioVO getDatosTecnicoReceptor() {
+        return datosTecnicoReceptor;
+    }
+
+    public void setDatosTecnicoReceptor(UsuarioVO datosTecnicoReceptor) {
+        this.datosTecnicoReceptor = datosTecnicoReceptor;
+    }
+
+    public List<GruposTecnicosVO> getAccionesResponsable() {
+        return accionesResponsable;
+    }
+
+    public void setAccionesResponsable(List<GruposTecnicosVO> accionesResponsable) {
+        this.accionesResponsable = accionesResponsable;
+    }
+
+    public List<SelectItem> getSelectAccionesResponsable() {
+        return selectAccionesResponsable;
+    }
+
+    public void setSelectAccionesResponsable(List<SelectItem> selectAccionesResponsable) {
+        this.selectAccionesResponsable = selectAccionesResponsable;
+    }
+
+    public String getCodigoAccion() {
+        return codigoAccion;
+    }
+
+    public void setCodigoAccion(String codigoAccion) {
+        this.codigoAccion = codigoAccion;
+    }
+
+    public String getTextoFechaPanelRespuesta() {
+        return textoFechaPanelRespuesta;
+    }
+
+    public void setTextoFechaPanelRespuesta(String textoFechaPanelRespuesta) {
+        this.textoFechaPanelRespuesta = textoFechaPanelRespuesta;
+    }
+
+    public String getCodigoTecnicoAccion() {
+        return codigoTecnicoAccion;
+    }
+
+    public void setCodigoTecnicoAccion(String codigoTecnicoAccion) {
+        this.codigoTecnicoAccion = codigoTecnicoAccion;
+    }
+
+    public List<SelectItem> getSelectTecnicosAccionResponsable() {
+        return selectTecnicosAccionResponsable;
+    }
+
+    public void setSelectTecnicosAccionResponsable(List<SelectItem> selectTecnicosAccionResponsable) {
+        this.selectTecnicosAccionResponsable = selectTecnicosAccionResponsable;
+    }
+
+    public boolean isMostrarListasAccion() {
+        return mostrarListasAccion;
+    }
+
+    public void setMostrarListasAccion(boolean mostrarListasAccion) {
+        this.mostrarListasAccion = mostrarListasAccion;
+    }
+
+    public boolean isMostrarPanelPopupST() {
+        return mostrarPanelPopupST;
+    }
+
+    public void setMostrarPanelPopupST(boolean mostrarPanelPopupST) {
+        this.mostrarPanelPopupST = mostrarPanelPopupST;
+    }
+
+    public boolean isMostrarPanelRespTecEjecutor() {
+        return mostrarPanelRespTecEjecutor;
+    }
+
+    public void setMostrarPanelRespTecEjecutor(boolean mostrarPanelRespTecEjecutor) {
+        this.mostrarPanelRespTecEjecutor = mostrarPanelRespTecEjecutor;
+    }
+
+    public String getCodigoCanal() {
+        return codigoCanal;
+    }
+
+    public void setCodigoCanal(String codigoCanal) {
+        this.codigoCanal = codigoCanal;
+    }
+
+    public int getPestanaInicial() {
+        return pestanaInicial;
+    }
+
+    public void setPestanaInicial(int pestanaInicial) {
+        this.pestanaInicial = pestanaInicial;
+    }
+
+    public boolean isErrorObtenerSolicitud() {
+        return errorObtenerSolicitud;
+    }
+
+    public void setErrorObtenerSolicitud(boolean errorObtenerSolicitud) {
+        this.errorObtenerSolicitud = errorObtenerSolicitud;
+    }
+
+    public DefaultStreamedContent getArchivoTicket() {
+        return archivoTicket;
+    }
+
+    public void setArchivoTicket(DefaultStreamedContent archivoTicket) {
+        this.archivoTicket = archivoTicket;
+    }
+
+    public boolean isMostrarPanelRespTecReceptor() {
+        return mostrarPanelRespTecReceptor;
+    }
+
+    public void setMostrarPanelRespTecReceptor(boolean mostrarPanelRespTecReceptor) {
+        this.mostrarPanelRespTecReceptor = mostrarPanelRespTecReceptor;
+    }
+
+    public PqrPqrVO getPqrObtenida() {
+        return pqrObtenida;
+    }
+
+    public void setPqrObtenida(PqrPqrVO pqrObtenida) {
+        this.pqrObtenida = pqrObtenida;
+    }
+
+    public boolean getPqrLeida() {
+        return pqrLeida;
+    }
+
+    public void setPqrLeida(boolean pqrLeida) {
+        this.pqrLeida = pqrLeida;
+    }
+
+    public boolean isHabilitarPqrLeida() {
+        return habilitarPqrLeida;
+    }
+
+    public void setHabilitarPqrLeida(boolean habilitarPqrLeida) {
+        this.habilitarPqrLeida = habilitarPqrLeida;
+    }
+    
+    
+}

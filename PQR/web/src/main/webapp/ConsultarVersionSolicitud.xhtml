@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="content">
+          <h:form id="formConsultarVersionSol">
+            
+            <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+            <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                      style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                      draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+                <p:graphicImage value="/resources/images/ajaxLoad.gif"/>
+            </p:dialog>
+            
+            <p:messages for="panelAlertasUsuario"/>
+            <p:panel id="panelAlertasUsuario" header="Solicitudes">
+                <p:dataTable id="tableVerficiarAlertas" var="verificarAlertas" value="#{alertasManagedBean.listaVerificarAlertas}" >
+                    
+                    <p:ajax event="rowToggle"
+                            listener="#{alertasManagedBean.cambioFilaSeleccionada}" 
+                            update="tableVerficiarAlertas" process="@this" />
+                    
+                    <p:column style="width:2%;vertical-align: middle;">  
+                        <p:rowToggler />  
+                    </p:column>  
+                    <p:column style="width:49%;vertical-align: middle;">  
+                        <h:outputText value="#{verificarAlertas.tituloTipo}" />  
+                    </p:column>
+                    <p:column style="width:49%;vertical-align: middle;">  
+                        <h:outputText value="#{verificarAlertas.cantidad}" />  
+                    </p:column>
+                    <p:column style="width: 10%;vertical-align: middle;">
+                        <p:graphicImage value="/resources/images/icons/#{verificarAlertas.nombreImagen}.png"/>  
+                    </p:column>                   
+                    <p:rowExpansion>
+                        <p:dataTable id="tablaAlertas" var="alertasNivelSeleccionado" value="#{alertasManagedBean.listaAlertasActual}">
+                            <p:column headerText="ID proceso">
+                                <h:outputText value="#{alertasNivelSeleccionado.idProceso}"/>
+                            </p:column>
+                            <p:column headerText="Fecha límite">
+                                <h:outputText value="#{alertasNivelSeleccionado.fecha}"/>
+                            </p:column>
+                            <p:column headerText="Días faltantes">
+                                <h:outputText value="#{alertasNivelSeleccionado.diasFaltantes}"/>
+                            </p:column>
+                            <p:column headerText="Descripción Solicitud">
+                                <h:outputText value="#{alertasNivelSeleccionado.descripcion}"/>
+                            </p:column>
+                            <p:column>
+                                <p:commandButton value="Detalle" process="@form"
+                                                 action="#{alertasManagedBean.clicEnBotonDetalle}"
+                                                 update=":formAlertas">
+                                    <f:setPropertyActionListener value="#{alertasNivelSeleccionado.idProceso}"
+                                                                 target="#{alertasManagedBean.idPQRAEditar}" /> 
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+                    </p:rowExpansion>
+                </p:dataTable>
+
+            </p:panel>
+    </ui:define>
+
+</ui:composition>

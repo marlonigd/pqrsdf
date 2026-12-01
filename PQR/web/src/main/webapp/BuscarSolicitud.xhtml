@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns="http://www.w3.org/1999/xhtml"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="http://java.sun.com/jsf/html">
+
+    <ui:define name="content">
+        <h:form id="formBuscarSolicitud">
+            <center>
+                <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+                <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                          style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                          draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+                    <p:graphicImage value="/resources/images/ajaxLoad.gif"/>
+                </p:dialog>
+                <p:panel id="panelContenedorBuscarSolicitud" style="border: none;">
+                    <!-- Pánel de campos para filtrar la búsqueda -->
+                    <p:panel id="panelFiltroBuscarSolicitud" style="border: none" header="#{msg.buscarSolicitudPanelFiltro}">
+                        <p:panelGrid styleClass="cssPanelesPQR">
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="#{msg.buscarSolicitudFiltroNumeroRadicado}"/>
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="inputNroRad" 
+                                                 onkeypress="return validarSolorNumeros(event);"
+                                                 onchange="JsFuncionesCampos.completarCerosNumeroCuenta(this)"
+                                                 value="#{buscarSolicitudBean.buscarSolicitudVO.nroRad}"
+                                                 maxlength="6">
+                                    </p:inputText>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{msg.buscarSolicitudFiltroCuentaCobro}"/>
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="inputCtaContrato"
+                                                 onkeypress="return validarSolorNumeros(event);"
+                                                 value="#{buscarSolicitudBean.buscarSolicitudVO.ctaContrato}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="#{msg.buscarSolicitudFiltroNumIdentCliente}"/>
+                                </p:column>
+                                <p:column>
+                                    <p:inputText id="inputCedPeticionario"
+                                                 onkeypress="return validarSolorNumeros(event);"
+                                                 value="#{buscarSolicitudBean.buscarSolicitudVO.cedPeticionario}"/>
+                                </p:column>
+                                <p:column>
+                                    <p:outputLabel value="#{msg.buscarSolicitudFiltroFechaSolicitud}"/>
+                                </p:column>
+                                <p:column>
+                                    <p:calendar id="calendarFechaSolicitud"
+                                                showOn="button" locale="es"
+                                                value="#{buscarSolicitudBean.buscarSolicitudVO.fechaSolicitud}"
+                                                pattern="#{msg.patternFechas}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column colspan="2">
+                                    <p:commandLink value="#{msg.buscarSolicitudFiltroBotonBuscar}"
+                                                   styleClass="vinculoSinDiv" process="@form" style="float: right"
+                                                   update="panelContenedorBuscarSolicitud"
+                                                   action="#{buscarSolicitudBean.buscarSolicitudes}"/>
+                                </p:column>
+                                <p:column colspan="2">
+                                    <p:commandLink value="#{msg.buscarSolicitudFiltroBotonLimpiar}"
+                                                   process="@this" update="panelContenedorBuscarSolicitud"
+                                                   styleClass="vinculoSinDiv" style="float: left"
+                                                   action="#{buscarSolicitudBean.limpiarFormulario}"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+
+                    <p:messages for="panelTablaBuscarSolicitud"/>
+                    <p:panel id="panelTablaBuscarSolicitud" 
+                             style="border: none" rendered="#{buscarSolicitudBean.mostrarListaSolicitudes}"
+                             header="#{msg.buscarSolicitudPanelTablaSolicitudes}">
+                        <p:dataTable id="tablaBuscarSolicitud"
+                                     value="#{buscarSolicitudBean.listaSolicitudes}"
+                                     var="solicitud"
+
+                                     paginator="true" rows="10"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,15"
+
+                                     emptyMessage="#{msg.buscarSolicitudTablaVacia}"
+                                     >
+                            <p:column headerText="#{msg.buscarSolicitudColumnaNumRadicado}"
+                                      style="vertical-align: middle;">
+                                <h:outputText value="#{solicitud.solicitud.idproceso}"/>
+                            </p:column>
+                            <p:column headerText="#{msg.buscarSolicitudColumnaCuentaContrato}"
+                                      style="vertical-align: middle; white-space: normal;">
+                                <h:outputText value="#{solicitud.solicitud.codigoCuenta}"/>
+                            </p:column>
+                            <p:column headerText="#{msg.buscarSolicitudColumnaNumIdentCliente}"
+                                      style="vertical-align: middle; white-space: normal;">
+                                <h:outputText value="#{solicitud.solicitud.idSolicitante.identificacion}"/>
+                            </p:column>
+                            <p:column headerText="#{msg.buscarSolicitudColumnaFechaSolicitud}"
+                                      style="vertical-align: middle; white-space: normal;">
+                                <h:outputText value="#{solicitud.solicitud.fechaSolicitudPqr}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            <p:column headerText="#{msg.buscarSolicitudColumnaTecnicoAsociado}"
+                                      style="vertical-align: middle; white-space: normal;">
+                                <!-- TODO: de dónde se tomará el dato del técnico asociado -->
+                                <h:outputText value="#{solicitud.ultimaVersion.nombreTecnico}"/>
+                            </p:column>
+                            <p:column headerText="#{msg.buscarSolicitudColumnaTipoSolicitud}"
+                                      id="columnaGrupo" filterBy="#{solicitud.solicitud.idGrupo.grupo}"
+                                      filterOptions="#{buscarSolicitudBean.selectGrupos}"
+                                      filterMatchMode="exact"
+                                      style="vertical-align: middle; white-space: normal;">
+                                <h:outputText value="#{solicitud.solicitud.idGrupo.grupo}"/>
+                            </p:column>
+                            <p:column headerText="#{msg.buscarSolicitudColumnaCanalAtencion}"
+                                      id="columnaCanal" filterBy="#{solicitud.solicitud.canalAtencion.nombreCanal}"
+                                      filterOptions="#{buscarSolicitudBean.selectCanalesAtencion}"
+                                      filterMatchMode="exact"
+                                      style="vertical-align: middle; white-space: normal;">
+                                <h:outputText value="#{solicitud.solicitud.canalAtencion.nombreCanal}"/>
+                            </p:column>
+
+                            <p:column>
+                                <p:commandButton value="Detalle" disabled="true">
+                                </p:commandButton>
+                            </p:column>
+
+                        </p:dataTable>
+                    </p:panel>
+                </p:panel>
+            </center>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

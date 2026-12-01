@@ -1,0 +1,367 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"    
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+
+
+    <h:form id="prForm" >
+        <p:dialog modal="true" resizable="false" draggable="false" id="popupErrorCreaSol"
+                  visible="#{not empty facesContext.messageList and facesContext.maximumSeverity.ordinal == 3}">
+            <p:messages for="prPanelContenedor"/>
+        </p:dialog>
+        <p:messages id="mensajeSolicitudCreada" for="mensajeSolicitudCreada"/>
+        <p:panel id="prPanelContenedor" style="border: none">
+            <!-- Pánel Operador -->
+            <p:panel header="#{msg.prPanelOperador}"
+                     id="panelDatosOperador" style="border: none">
+                <p:panelGrid columns="4" styleClass="cssPanelesPQR">
+                    <h:outputLabel value="#{msg.prPanelOperadorCodigo}"/>
+                    <p:inputText id="inputCodigoOperador" 
+                                 value="#{prBean.datosTecnicoReceptor.codigoUsuario}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.prPanelOperadorCedula}"/>
+                    <p:inputText id="inputCedulaOperador" 
+                                 value="#{prBean.datosTecnicoReceptor.cedula}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.prPanelOperadorRol}"/>
+                    <p:inputText id="inputRolOperador" size="40"
+                                 value="#{prBean.datosTecnicoReceptor.nombreRol}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.prPanelOperadorNombre}"/>
+                    <p:inputText id="inputNombreOperador" 
+                                 value="#{prBean.datosTecnicoReceptor.nombreUsuario}"
+                                 disabled="true" size="50"/>
+                    <h:outputLabel value="#{msg.prPanelOperadorEmail}"/>
+                    <p:inputText id="inputEmailOperador" 
+                                 value="#{prBean.datosTecnicoReceptor.email}"
+                                 disabled="true"/>
+                </p:panelGrid>                
+            </p:panel>
+
+            <!-- Pánel Información general -->
+            <p:panel header="#{msg.prPanelInformacionGral}"
+                     id="panelInformacionGeneral" style="border: none">
+                <p:panelGrid columns="4" styleClass="cssPanelesPQR">
+                    <h:outputLabel value="#{msg.prPanelInfGralProcesoID}"/>
+                    <p:inputText id="inputProcId" disabled="true"
+                                 value="#{prBean.pqrVerbalVO.procesoID}"/>
+                    <h:outputLabel value="#{msg.prPanelInfGralEstado}"/>
+                    <p:inputText id="inputNombreEstadoPQR" disabled="true"
+                                 value="#{prBean.pqrVerbalVO.nombreEstado}"/>
+                    <h:outputLabel value="#{msg.prPanelInfGralFechaSolicitud}"/>
+                    <p:calendar id="inputFechaSolicitud"  
+                                showOn="button" locale="es"
+                                pattern="#{msg.patternFechas}" disabled="true"
+                                value="#{prBean.pqrVerbalVO.fechaSolicitud}"/>
+                    <h:outputLabel value="#{msg.prPanelInfGralFechaVencimiento}"/>
+                    <p:calendar id="inputFechaVen" 
+                                showOn="button" locale="es"
+                                pattern="#{msg.patternFechas}" disabled="true"
+                                value="#{prBean.pqrVerbalVO.fechaVencimiento}"/>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Pánel Clasificación -->
+            <p:panel header="#{msg.prPanelClasificacion}" 
+                     id="panelClasificacion" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClasificacionGrupo}"/>
+                        </p:column>
+                        <p:column width="90%">
+                            <p:selectOneMenu id="selectGrupo"
+                                             value="#{prBean.codigoGrupo}"
+                                             disabled="#{prBean.deshabPanelClasificacion}"
+                                             requiredMessage="#{msg.clasificacionGrupoRequerido}"
+                                             valueChangeListener="#{prBean.cambioGrupo}" 
+                                             >
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione"/>
+                                <f:selectItems value="#{prBean.selectGrupos}"/>
+                                <p:ajax event="change" process="@form"
+                                        update="prPanelContenedor"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectGrupo"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClasificacionSubgrupo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectSubGrupo" 
+                                             value="#{prBean.codigoSubgrupo}"
+                                             disabled="#{prBean.deshabPanelClasificacion}"
+                                             valueChangeListener="#{prBean.cambioSubgrupo}"
+                                             requiredMessage="#{msg.clasificacionSubGrupoRequerido}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{prBean.selectSubGrupos}"/>
+                                <p:ajax event="change" update="panelClasificacion,selectNuevo,selectClase"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectSubGrupo"/>
+                        </p:column>
+                        <p:column>
+                            <p:outputLabel value="tipo de servicio"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectTipoSer" 
+                                             value="#{prBean.codigoTipoSer}"
+                                             requiredMessage="#{msg.clasificacionTipoSerRequerido}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{prBean.selectTipoServicio}"/>
+
+                            </p:selectOneMenu>
+                            <p:messages for="selectTipoSer"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.prPanelClasificacionTipoSubgrupo}" 
+                                           rendered="#{prBean.mostrarComboTipoSubGrupo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectNuevo" rendered="#{prBean.mostrarComboTipoSubGrupo}"
+                                             disabled="#{prBean.deshabPanelClasificacion}"
+                                             required="#{prBean.mostrarComboTipoSubGrupo}"
+                                             requiredMessage="#{msg.clasificacionTipoSubGrupoRequerido}"
+                                             validatorMessage="#{msg.tipoSubGrupoRequerido}"
+                                             valueChangeListener="#{prBean.cambioTipoSubgrupo}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{prBean.selectTipoSubGrupos}"/>
+                                <p:ajax event="change" update="selectClase"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectNuevo"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClasificacionClase}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectClase" 
+                                             value="#{prBean.codigo}"
+                                             valueChangeListener="#{prBean.cambioClase}"
+
+                                             disabled="#{prBean.deshabPanelClasificacion}"
+                                             requiredMessage="#{msg.clasificacionClaseRequerido}"
+                                             validatorMessage="#{msg.claseRequerido}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{prBean.selectClases}"/>
+                                <p:ajax event="change" update="panelCliente"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectClase"/>
+                        </p:column>
+
+
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelCanalAtencionCanal}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="selectCanal"
+                                         value="#{prBean.nombreCanal}"
+                                         disabled="true"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>                    
+            </p:panel>
+
+            <!-- Pánel Suscriptor -->
+            <p:panel header="#{msg.prPanelSuscriptor}" 
+                     id="panelSuscriptor" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column colspan="4">
+                            <p:commandLink onclick="popupComercial.show();" styleClass="vinculoSinDiv"
+                                           style="width: 170px;" partialSubmit="true"
+                                           value="Obtener info de cuenta" immediate="true"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 1: Id Cuenta y Num Id del usuario propietario -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelSuscriptorIdCuenta}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputIdCuenta"
+                                         disabled="#{prBean.deshabPanelDatosUsuario}"
+                                         requiredMessage="#{msg.prSuscriptorIdCuentaRequerido}"
+                                         value="#{prBean.pqrVerbalVO.idCuenta}" maxlength="6"
+
+                                         >
+                                <!-- Componente AJAX que busca los datos de un usuario
+                               a partir de la cuenta del contrato -->
+                                <p:ajax event="change"
+                                        update="panelSuscriptor,panelCliente,@([id$=panelInfo],[id$=panelCampoIdBotones])"
+                                        listener="#{prBean.actualizarDatosUsuarioMaestroPorCuenta}"/>
+                            </p:inputText>
+                            <p:messages for="inputIdCuenta"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelSuscriptorNumIdentificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroID" disabled="true"
+                                         value="#{prBean.pqrVerbalVO.usuarioMaestro.identificacion}"
+                                         onkeypress="return validarSolorNumeros(event);">
+                                <!-- Componente AJAX que busca los datos de un usuario
+                                a partir de su cédula -->
+                                <p:ajax event="change" 
+                                        update="panelSuscriptor,panelCliente"
+                                        listener="#{prBean.actualizarDatosUsuarioMaestro}"/>
+                            </p:inputText>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 2: Nombre y Dirección del usuario propietario -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelSuscriptorNombre}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroNombre"
+                                         disabled="true" size="50"
+                                         value="#{prBean.pqrVerbalVO.usuarioMaestro.nombreCompleto}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelSuscriptorDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroDireccion" 
+                                         size="50"
+                                         disabled="true"
+                                         value="#{prBean.pqrVerbalVO.usuarioMaestro.direccion}"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Pánel Cliente -->
+            <p:panel header="#{msg.prPanelCliente}" id="panelCliente" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClienteNumIdentificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteNumIdent"
+                                         disabled="#{prBean.deshabPanelDatosUsuario}"
+                                         onkeypress="return validarSolorNumeros(event);"
+                                         requiredMessage="#{msg.prClienteIdentificacionRequerido}"
+                                         value="#{prBean.pqrVerbalVO.solicitante.identificacion}"/>
+                            <p:messages for="inputClienteNumIdent"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClienteNombre}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteNombre"
+                                         size="50"
+                                         disabled="#{prBean.deshabPanelDatosUsuario}"
+                                         requiredMessage="#{msg.prClienteNombreRequerido}"
+                                         value="#{prBean.pqrVerbalVO.solicitante.nombreCompleto}"/>
+                            <p:messages for="inputClienteNombre"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 5: Teléfono y Dirección de quien reporta -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClienteTelefono}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteTelefono"
+                                         disabled="#{prBean.deshabPanelDatosUsuario}"
+                                         requiredMessage="#{msg.prClienteTelefonoRequerido}"
+                                         validatorMessage="#{msg.prClienteTelefonoRequerido}"
+                                         onkeypress="return validarSolorNumeros(event);"
+                                         value="#{prBean.pqrVerbalVO.solicitante.telefono}"/>
+                            <p:messages for="inputClienteTelefono"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClienteDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteDireccion"
+                                         size="50"
+                                         disabled="#{prBean.deshabPanelDatosUsuario}"
+
+                                         requiredMessage="#{msg.prClienteDireccionRequerido}"
+                                         validatorMessage="#{msg.prClienteDireccionRequerido}"
+                                         value="#{prBean.pqrVerbalVO.solicitante.direccion}"/>
+                            <p:messages for="inputClienteDireccion"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClienteEmail}" />
+                        </p:column>
+                        <p:column colspan="3">
+                            <p:inputText id="inputEmailCliente"
+                                         size="50"
+                                         value="#{prBean.pqrVerbalVO.solicitante.correoElectronico}"
+                                         validatorMessage="#{msg.emailNoValido}">
+                                <f:validateRegex
+                                    pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+                            </p:inputText>
+                            <p:message for="inputEmailCliente"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 6: Campo para el reporte (antes pretensión) -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.prPanelClientePretensiones}"/> 
+                        </p:column>
+                        <p:column colspan="3">
+                            <p:inputTextarea id="inputClienteDescripcion"
+                                             style="width: 98%" autoResize="true"
+
+                                             disabled="#{prBean.deshabPanelDatosUsuario}"
+                                             requiredMessage="#{msg.prClienteMotivoRequerido}"
+                                             value="#{prBean.pqrVerbalVO.pretension}"/>
+                            <p:messages for="inputClienteDescripcion"/>
+                        </p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel id="labelAcciones" value="#{msg.pedidosPanelAccionesAcciones}"
+                                           rendered="#{pedidosBean.mostrarPanelAcciones}"/>
+                        </p:column>
+                        <p:column colspan="5">
+                            <p:inputTextarea  rendered="#{prBean.mostrarPanelAcciones}"
+                                              id="inputAcciones" 
+                                              autoResize="true" 
+                                              style="width: 98%"
+                                              required="#{prBean.mostrarPanelAcciones}"
+                                              cols="60" requiredMessage="#{msg.TextoAccionesRequerido}"
+                                              value="#{prBean.pqrVerbalVO.accionesOrden}"/>
+                            <p:watermark value="#{msg.pedidosPanelResponsableAccionesMarcaAgua}" 
+                                         for="inputAcciones" />
+                            <p:messages for="inputAcciones"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Botones parte inferior (Cancelar - Registrar) -->
+            <div class="boton_container" id="contenedorBotonesPQRVerbal">
+                <p:commandLink ajax="true" id="btnGuardar" async="true"
+                               value="#{msg.registrar}" process="@form"
+                               action="#{prBean.guardarSolicitud}"
+                               update="prPanelContenedor @([id$=popupErrorCreaSol]) mensajeSolicitudCreada"
+                               oncomplete="JsDescargaArchivoReporte.descargarArchivoReporte(xhr, status, args);"/>
+
+                <p:commandLink id="btnCancelar" 
+                               value="#{msg.cancelar}" 
+                               action="#{prBean.cancelar}"
+                               update="prPanelContenedor"/>
+            </div>
+        </p:panel>
+    </h:form>
+
+
+</ui:composition>

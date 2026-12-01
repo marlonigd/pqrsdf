@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns="http://www.w3.org/1999/xhtml">
+
+    <h:form id="formPqrVerbalRespuesta">
+
+
+
+        <!-- Panel Respuesta usuario ventanilla -->
+        <p:panel header="#{msg.tabRespuesta}"
+                 id="panelRespuestaTecReceptor" style="border: none"
+                 rendered="#{prBean.mostrarPanelRespTecReceptor}">
+            <p:panelGrid styleClass="cssPanelesPQR" style="width: 100%;">
+                <p:row>
+                    <p:column>
+                        <h:outputLabel value="#{msg.respuesta}"/>
+                    </p:column>
+                    <p:column style="width: 100%;">
+                        <p:inputTextarea id="inputRespuesta" 
+                                         autoResize="true"
+                                         style="width: 98%"
+                                         cols="30"
+                                         value="#{prBean.pqrVerbalVO.respuesta}">
+                            <p:ajax event="change"
+                                    update="panelRespuestaTecReceptor"
+                                    listener="#{prBean.actualizarRespuestaTecnicoReceptor}"/>
+                        </p:inputTextarea>
+                    </p:column>
+                </p:row>
+                <p:row>
+                    <p:column>
+                        <h:outputLabel value="#{prBean.textoFechaPanelRespuesta}"/>
+                    </p:column>
+                    <p:column>
+                        <p:calendar id="inputFechaNotificacion" disabled="true"
+                                    showOn="button" locale="es"
+                                    pattern="#{msg.patternFechas}" size="10"
+                                    value="#{prBean.pqrVerbalVO.fechaNoti}"
+                                    />
+                    </p:column>
+
+                </p:row>
+                <p:row>
+                    <p:column>
+                        <h:outputLabel value="Tipo de Respuesta" />
+                    </p:column>
+                    <p:column>
+                        <p:selectOneMenu id="selectTipoRes" 
+                                         value="#{prBean.codTipoRespuesta}"
+                                         requiredMessage="#{msg.tipoRespuestaRequerido}">
+                            <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                            <f:selectItems value="#{prBean.selectTipoRespuesta}"/>
+
+                        </p:selectOneMenu>
+                    </p:column>
+                </p:row>
+            </p:panelGrid>
+        </p:panel>
+
+        <!-- Botones parte inferior (Cancelar - Registrar) -->
+        <div class="boton_container" id="contenedorBotonesPQRVerbalResp">
+            <p:commandLink ajax="true" id="btnGuardarResp"
+                           value="#{msg.registrar}" process="@form"
+                           action="#{prBean.guardarPqrVerbal}"
+                           update="@([id$=tabPR])"/>
+
+            <p:commandLink id="btnCancelarResp"
+                           value="#{msg.cancelar}" 
+                           action="#{prBean.cancelar}"  
+                           />
+        </div>
+
+    </h:form>
+</ui:composition>

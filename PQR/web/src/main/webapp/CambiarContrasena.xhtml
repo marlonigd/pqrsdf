@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html">
+
+    <ui:define name="content">
+             <h:form id="formCambiarContrasena">
+                 <p:messages id="erroresCambiarContrasena" closable="true"/>
+                 <p:panel id="panelCambiarContrasena">
+                     <center>
+                         <p:panelGrid columns="2" styleClass="cssPanelesPQR">
+                             <p:outputLabel value="#{msg.contrasenaActual}"/>
+                             <p:password value="#{cambiarContrasenaBean.contrasenaAnterior}"
+                                         required="true" maxlength="4"
+                                         requiredMessage="#{msg.contrasenaRequerida}"/>
+                             <p:outputLabel value="#{msg.contrasenaNueva}"/>
+                             <p:password value="#{cambiarContrasenaBean.contrasenaNueva}"
+                                         required="true" maxlength="4"
+                                         requiredMessage="#{msg.nuevaContrasenaRequerida}"/>
+                             <p:outputLabel value="#{msg.repiteContrasena}"/>
+                             <p:password value="#{cambiarContrasenaBean.contrasenaNuevaRepetida}"
+                                         required="true" maxlength="4"
+                                         requiredMessage="#{msg.confirmacionContrasenaRequerida}"/>
+                         </p:panelGrid>
+                         <table>
+                             <tr>
+                                 <td align="right">
+                                     <div class="boton_container" align="right">
+                                         <p:commandLink id="btnCambiar" value="#{msg.cambiar}"
+                                           ajax="true" process="@form"
+                                           action="#{cambiarContrasenaBean.cambiarContrasena}"
+                                           update="erroresCambiarContrasena,panelCambiarContrasena"/>
+                                        <!--<p:commandLink value="#{msg.olvidoContrasena}" onclick="dialogCorreo.show();" />-->
+                                     </div>
+                                 </td>
+                             </tr>
+                         </table>
+                     </center>
+                 </p:panel>
+                 <!--Componente que muestra un gif mientras se procesa una llamada AJAX-->
+                <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+                <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                          style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                          draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+                    <p:graphicImage value="/resources/images/ajaxLoad.gif" />
+                </p:dialog>
+             </h:form>
+    </ui:define>
+</ui:composition>

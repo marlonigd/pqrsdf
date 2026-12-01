@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+    <h:body>
+        <h:form id="popUpInformacionDetalladaSoporteTecnico">
+            <p:dialog header="Detalle Requerimiento" id="idpopupinfodetalladasoportetecnico" 
+                      modal="true" 
+                      widgetVar="popUpInformacionDetalladaTecnico"  
+                      resizable="false">
+                <h:panelGrid columns="1">
+                    <p:outputLabel value="# Req"/>
+                    <p:inputText id="nroReq" required="true" label="nroReq" size="40"
+                                 value=""
+                                 disabled="true"/>
+                    <p:outputLabel value="Descripción"/>
+                    <p:inputTextarea id="inputTextDescripcion"
+                                     disabled="true"
+                                     style="width: 500px; height: 200px"
+                                     
+                                     />
+                    <p:outputLabel value="Fecha Creación"/>
+                    <p:inputText disabled="true" id="inputFechaCreacion"/>
+                    <p:outputLabel value="Fecha límite"/>
+                    <p:inputText disabled="true" id="inputFechaLimite"/>
+                    <p:outputLabel value="Técnico Asignado"/>
+                    <p:inputText disabled="true" id="inputTecnicoAsignado"/>                    
+                </h:panelGrid>               
+            </p:dialog>
+        </h:form>
+    </h:body>
+</html>

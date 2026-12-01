@@ -1,0 +1,18 @@
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui">
+        <h:form enctype="multipart/form-data">  
+            <p:fileUpload fileUploadListener="#{fileUploadController.handleFileUpload}"  
+                          mode="advanced"   
+                          update="messages"
+                          immediate="true"
+                          uploadLabel="Subir"
+                          cancelLabel="Cancelar"
+                          sizeLimit="10000000"   
+                          allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx)$/"
+                          label="Seleccionar"
+                          />  
+
+            <p:growl id="messages" showDetail="true"/>  
+        </h:form>  
+</ui:composition>

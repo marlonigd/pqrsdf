@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="content">
+        <h:form id="formReasignarSolicitud" >
+            <p:panel id="panelformReasignarSolicitud" header="#{msg.reasignarSolicitudTitulo}">
+                <p:dataTable id="tablaformReasignarSolicitud" var="tecnicosConSolicitud" value="#{reasignarSolicitudBean.listatecnicosConSolicitud}" editable="true">
+
+                    <p:column headerText="#{msg.nombresReasigSol}">
+                        <h:outputText value="#{tecnicosConSolicitud.nombres}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.apellReasigSol}">
+                        <h:outputText value="#{tecnicosConSolicitud.apellidos}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.cedReasigSol}" >
+                        <h:outputText value="#{tecnicosConSolicitud.cedula}"/>
+                    </p:column>
+                    <p:column  style="width:6%">  
+                        <p:button value="#{msg.btnVerSolicitud}"
+                                  id="btnVerSolicitud">
+                            <p:tooltip value="Podrá ver la solicitud asignada al técnico." for="btnVerSolicitud"/>
+                        </p:button>
+                    </p:column> 
+
+                </p:dataTable>
+            </p:panel>           
+        </h:form>
+    </ui:define>
+
+</ui:composition>

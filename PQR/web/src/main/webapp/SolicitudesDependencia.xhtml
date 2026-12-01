@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="content">
+        <h:form>
+            <p:panel id="panelSolicitudesDependencias" header="#{msg.solDepTitulo}">
+                <p:dataTable id="tablaSolicitudDependencia" var="solicitudDependencia" value="#{solicitudesDependenciasBean.listSolicitudesDependencia}" >
+                    
+                    <p:ajax event="rowToggle"
+                            
+                            update="tablaSolicitudDependencia" process="@this" />
+                    
+                    <p:column style="width:2%;vertical-align: middle;">  
+                        <p:rowToggler />  
+                    </p:column>  
+                    <p:column style="width:49%;vertical-align: middle;">  
+                        <h:outputText value="#{solicitudDependencia.dependencia}" />  
+                    </p:column>
+                    <p:column style="width:49%;vertical-align: middle;">  
+                        <h:outputText value="#{solicitudDependencia.descripcion}" />  
+                    </p:column>
+                    <!--<p:column style="width: 10%;vertical-align: middle;">
+                        <p:graphicImage value="/resources/images/icons/#{verificarAlertas.nombreImagen}.png"/>  
+                    </p:column>                   -->
+                    <p:rowExpansion>
+                        <p:dataTable id="tablaSolicitudesDep" var="solicitudDependenciaDetalle" value="#{solicitudesDependenciasBean.listSolicitudesDependenciaDetalleVO}">
+                            <p:column headerText="#{msg.solDepIdProceso}">
+                                <h:outputText value="#{solicitudDependenciaDetalle.idproceso}"/>
+                            </p:column>
+                            <p:column headerText="#{msg.solDepEstado}">
+                                <h:outputText value="#{solicitudDependenciaDetalle.estado}"/>
+                            </p:column>
+                            <p:column headerText="#{msg.solDepDescripcion}">
+                                <h:outputText value="#{solicitudDependenciaDetalle.descripcion}"/>
+                            </p:column>
+                            <p:column headerText="#{msg.solDepResponsable}">
+                                <h:outputText value="#{solicitudDependenciaDetalle.responsable}"/>
+                            </p:column>                            
+                            <p:column headerText="#{msg.solDepFechaIn}">
+                                <p:calendar showOn="button" locale="es" value="#{solicitudDependenciaDetalle.fechaIn}"/>
+                            </p:column>
+                            <p:column headerText="#{solDepFechaFin}">
+                                <p:calendar showOn="button" locale="es" value="#{solicitudDependenciaDetalle.fechaFin}"/>
+                            </p:column>
+                            <p:column>
+                                <p:commandButton value="#{msg.solDepBtnVer}"/>
+                            </p:column>
+                            <p:column>
+                                <p:commandButton value="#{msg.solDepBtnReas}"/>
+                            </p:column>
+                        </p:dataTable>
+                    </p:rowExpansion>
+                </p:dataTable>
+
+            </p:panel>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,338 @@
+
+
+<!-- =========== FULL CONFIGURATION FILE ================================== -->
+
+<faces-config version="2.1"
+              xmlns="http://java.sun.com/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-facesconfig_2_1.xsd">
+    
+    <managed-bean>
+        <managed-bean-name>loginBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.LoginBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <managed-bean-name>baseBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.BaseBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>    
+    <managed-bean>
+        <managed-bean-name>crearUsuarioBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.CrearUsuarioBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <managed-bean-name>alertasManagedBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.AlertasManagedBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que se encarga controlar el formulario de la pestaña de Soporte Técnico en PQR Verbal</description>
+        <managed-bean-name>detalleSolicitudSoportesBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.DetalleSolicitudSoportesBean</managed-bean-class>
+    
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <managed-bean-name>prBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.PRBean</managed-bean-class>
+    
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <managed-bean-name>obtenerInfoComercialBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.ObtenerInfoComercialBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Este Bean se encarga de mostrar una lista de técnicos disponibles para su asignación a un PQR y permite crear dicha asignación enviando los datos a la base de datos.</description>
+        <managed-bean-name>crearRequerimientoTecnicoBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.CrearRequerimientoTecnicoBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>File Upload</description>
+        <managed-bean-name>fileUploadController</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.FileUploadController</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que mostrará la lista de usuarios y permitirá modificar su estado</description>
+        <managed-bean-name>gestionarUsuarioBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.GestionarUsuarioBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que permite la edición de datos de un usuario</description>
+        <managed-bean-name>editarUsuarioBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.EditarUsuarioBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que controla los eventos del formulario de Atenciones</description>
+        <managed-bean-name>atencionesBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.AtencionBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean encargado de controlar los eventos de la pantalla Pedidos</description>
+        <managed-bean-name>pedidosBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.PedidoBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que controla los eventos de la pantalla Quejas</description>
+        <managed-bean-name>quejasBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.QuejaBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que controla los eventos del formulario de Daño a terceros</description>
+        <managed-bean-name>danoTercerosBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.DanoTercerosBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que controla los eventos del formulario de búsqueda de solicitudes</description>
+        <managed-bean-name>buscarSolicitudBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.BuscarSolicitudBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>ManagedBean para la ventana de ver las solicitudes del usuario PIII</description>
+        <managed-bean-name>verSolicitudesBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.VerSolicitudesBean</managed-bean-class>
+        <managed-bean-scope>request</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean para el control de la pantalla donde los técnicos tratan y dan respuesta a una solicitud</description>
+        <managed-bean-name>detalleSolicitudBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.DetalleSolicitudBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que controla el comportamiento de la pantalla que lista las solicitudes de un grupo técnico para un usuario P3</description>
+        <managed-bean-name>solicitudesGrupoTecnicoBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.SolicitudesGrupoTecnicoBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    <managed-bean>
+        <description>Bean que controla la pantalla para escanear documentos</description>
+        <managed-bean-name>escanerBean</managed-bean-name>
+        <managed-bean-class>co.com.microshif.managedBeans.EscanerBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <navigation-rule>
+        <from-view-id>/index.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>login</from-outcome>
+            <to-view-id>index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>principalView</from-outcome>
+            <to-view-id>Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>alertasView</from-outcome>
+            <to-view-id>/Alertas.xhtml</to-view-id>
+            [B]<redirect/>[/B]
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/Principal.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/CambiarContrasena.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/CrearUsuario.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/GestionarUsuario.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/solicitudesGrupoTecnico.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/Alertas.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>detallePQR</from-outcome>
+            <to-view-id>/detalleSolicitud/contenedorPestDetSol.xhtml</to-view-id>
+            [B]<redirect/>[/B]
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/opcionPR/contenedorPestPR.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/opcionPedidos/contenedorPestPedidos.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/opcionAtenciones/contenedorPestAtenciones.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/opcionQuejas/contenedorPestQuejas.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/opcionDanoTerceros/contenedorPestDanoTerceros.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/detalleSolicitud/contenedorPestDetSol.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>/BuscarSolicitud.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>salir</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+         <navigation-case>
+            <from-outcome>inicio</from-outcome>
+            <to-view-id>/Principal.xhtml</to-view-id>
+            [B]<redirect/>[/B]  
+        </navigation-case>
+    </navigation-rule>
+    
+</faces-config>

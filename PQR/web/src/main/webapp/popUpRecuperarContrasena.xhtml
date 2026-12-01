@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this template, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html 
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    template="./plantilla/plantilla.xhtml"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:h="http://java.sun.com/jsf/html">
+   
+    <body>
+          <h:form>
+             <p:growl id="requerido" showDetail="false" sticky="false" /> 
+                <p:dialog header="#{msg.recuperarContrasena}" id="recuperaContra" 
+                          modal="true" 
+                          widgetVar="dialogCorreo"  
+                           resizable="false">
+                    <p:message id="emailMsg" for="email" />
+                    <p:outputLabel value="#{msg.ingreseCorreoElectronico}"/><br/><br/>
+                    <p:inputText id="email" required="true" label="email" size="40"
+                                 requiredMessage="#{msg.ingreseCorreoElectronico}"
+                                 validatorMessage="#{msg.emailNoValido}"
+                                 value="#{loginBean.usuarioVO.email}">
+                                 
+                        <f:validateRegex
+                            pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+
+                    </p:inputText>
+                    <p:watermark for="email" value="#{msg.ingreseCorreoElectronico}" />
+                    
+                    <div class="boton_container">
+                        <p:commandLink id="btnEnviarCorreo" value="#{msg.enviar}" action="#{loginBean.recuperarContrasena}" update="requerido">
+                            <p:tooltip value="Se envía correo con la contraseña." for="btnEnviarCorreo"/>
+                        </p:commandLink>
+                    </div>
+                </p:dialog>
+            </h:form>
+    </body>
+</html>

@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+
+    <body>
+        <h:form id="formEditarUsuarioPopup">
+            <!-- Se define que esta página se mostrará como un PopUp (Dialog > p:dialog) -->
+            <p:dialog header="Editar usuario" id="popupEditarUsuarioPopup"
+                      modal="true" closable="false"
+                      widgetVar="wvPopupEditarUsuarioPopup"
+                      resizable="false">
+                <p:outputPanel id="panelEditarUsuarioPopup">
+                    <!-- Se definen los componentes para mostrar mensajes -->
+                    <p:growl id="requeridoEditarUsuarioPopup" showDetail="false" sticky="false" rendered="false"/>
+                    <p:messages id="mensajesErrorEditarUsuarioPopup" closable="true"/>
+
+                    <!-- Campo oculto en el que se informará si se realizó, o no, la modificación -->
+                    <h:inputHidden id="ocultoUsuarioModificado"
+                                   value="#{editarUsuarioBean.modificacionRealizada}"/>
+
+                    <p:panelGrid columns="4" style="border: none">
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoCedula}"/>
+                        <p:inputText id="inputEditarUsuarioCedula" 
+                                     value="#{editarUsuarioBean.usuarioSeleccionado.cedula}"
+                                     onkeypress="return validarSolorNumeros(event);"/>
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoNombreCompleto}"/>
+                        <p:inputText id="inputEditarUsuarioNombreCompleto" 
+                                     value="#{editarUsuarioBean.usuarioSeleccionado.nombres}"/>
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoDireccion}"/>
+                        <p:inputText id="inputEditarUsuarioDireccion" 
+                                     value="#{editarUsuarioBean.usuarioSeleccionado.direccion}"/>
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoTelefono}"/>
+                        <p:inputText id="inputEditarUsuarioTelefono" 
+                                     value="#{editarUsuarioBean.usuarioSeleccionado.telefono}"
+                                     onkeypress="return validarSolorNumeros(event);"
+                                     />
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoCelular}"/>
+                        <p:inputText id="inputEditarUsuarioCelular" 
+                                     value="#{editarUsuarioBean.usuarioSeleccionado.celular}"
+                                     onkeypress="return validarSolorNumeros(event);"
+                                     />
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoEmail}"/>
+                        <p:inputText id="inputEditarUsuarioEmail" label="#{msg.editarUsuarioPopupCampoEmail}" 
+                                     size="40"
+                                     validatorMessage="#{msg.emailNoValido}"
+                                     value="#{editarUsuarioBean.usuarioSeleccionado.email}">
+                            <f:validateRegex
+                                pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+                        </p:inputText>
+                    </p:panelGrid>
+
+                    <p:panelGrid columns="6" style="border: none">
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoNombreUsuario}"/>
+                        <p:inputText id="inputNombreUsuario" 
+                                     value="#{editarUsuarioBean.usuarioSeleccionado.nombreUsuario}"/>
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoContrasena}"/>
+                        <p:password id="inputEditarUsuarioContrasenaUsuario"
+                                    value="#{editarUsuarioBean.usuarioSeleccionado.contrasenaUsuario}"
+                                    maxlength="4"/>
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoRol}"/>
+                        <p:selectOneMenu id="inputEditarUsuarioRol" 
+                                         value="#{editarUsuarioBean.usuarioSeleccionado.rol}">
+                            <f:selectItem itemValue="-1" itemLabel="Seleccione" noSelectionOption="true"/>
+                            <f:selectItems value="#{editarUsuarioBean.selectRoles}"/>
+                        </p:selectOneMenu>
+                        <p:outputLabel value="Es operador?"/>
+                        <p:selectBooleanCheckbox id="checkEditarUsuarioEsOperador" 
+                                                 value="#{editarUsuarioBean.esOperador}"
+                                                 valueChangeListener ="#{editarUsuarioBean.actualizaCombo}"
+                                                 required="false">
+                            <p:ajax event="change" 
+                                    update="@([id$=panelEtiquetaEditarUsuario],
+                                    [id$=panelSelectEditarUsuario],
+                                    [id$=panelEtiquetaGrupoTecnico],
+                                    [id$=panelSelectGrupoTecnico])"/>
+                        </p:selectBooleanCheckbox>
+
+                        <p:outputPanel id="panelEtiquetaEditarUsuario">
+                            <p:outputLabel value="Canal de Atención"
+                                           rendered="#{editarUsuarioBean.esOperador}"/>
+                        </p:outputPanel>
+
+                        <p:outputPanel id="panelSelectEditarUsuario">
+                            <p:selectOneMenu id="selectEditarUsuarioCanal" 
+                                             value="#{editarUsuarioBean.usuarioSeleccionado.canal}"
+                                             required="false"
+                                             rendered="#{editarUsuarioBean.esOperador}"
+                                             >
+                                <f:selectItem itemValue="#{null}" itemLabel="Seleccione"/>
+                                <f:selectItems value="#{editarUsuarioBean.selectCanal}"/>
+                            </p:selectOneMenu>
+                        </p:outputPanel>
+
+                        <p:outputPanel id="panelEtiquetaGrupoTecnico">
+                            <p:outputLabel value="#{msg.editarUsuarioPopupCampoGrupoTecnico}"
+                                           rendered="#{!editarUsuarioBean.esOperador}"/>
+                        </p:outputPanel>
+
+                        <p:outputPanel id="panelSelectGrupoTecnico">
+                            <p:selectOneMenu id="selectEditarUsuarioGrupoTecnico"
+                                             value="#{editarUsuarioBean.usuarioSeleccionado.grupoTecnicos}"
+                                             rendered="#{!editarUsuarioBean.esOperador}">  
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" noSelectionOption="true"/>
+                                <f:selectItems value="#{editarUsuarioBean.selectGruposTecnicos}"/>
+                            </p:selectOneMenu>
+                        </p:outputPanel>
+                        
+                    </p:panelGrid>
+
+                    <p:panelGrid columns="7" style="border: none" >
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoVacaciones}"/>
+                        <p:selectBooleanCheckbox id="selectEditarUsuarioVacaciones" 
+                                                 value="#{editarUsuarioBean.usuarioSeleccionado.vacaciones}"/>
+                        <p:outputLabel value="#{msg.editarUsuarioPopupCampoIncapacitado}"/>
+                        <p:selectBooleanCheckbox id="selectEditarUsuarioIncapacitado" 
+                                                 value="#{editarUsuarioBean.usuarioSeleccionado.incapacitado}"/>
+
+                    </p:panelGrid>
+                </p:outputPanel>                
+
+                <div class="boton_container" id="contBotonesEditarUsuarioPopup">
+                    <p:commandLink id="botonEditarUsuarioPopup" value="Editar"
+                                   update="@([id$=panelEditarUsuario],[id$=btnEditarEditarUsuario])" 
+                                   process="@form"
+                                   actionListener="#{editarUsuarioBean.editarUsuarioSeleccionado}"
+                                   style="float: left !important;"
+                                   oncomplete="wvPopupEditarUsuarioPopup.hide()">
+                        <p:tooltip value="Se modifica la información del usuario con la ingresada." for="botonEditarUsuarioPopup"/>
+                    </p:commandLink>
+                    <p:commandLink id="botonCerrarEditarUsuarioPopup" 
+                                   value="#{msg.editarUsuarioBotonCancelar}"
+                                   process="@form" 
+                                   update="@([id$=panelEditarUsuario],[id$=btnEditarEditarUsuario])" 
+                                   immediate="true"
+                                   action="#{editarUsuarioBean.cancelarEdicion}"
+                                   oncomplete="wvPopupEditarUsuarioPopup.hide();"
+                                   style="float: left !important;">
+                        <p:tooltip value="Cancela la modificación de la información." for="botonCerrarEditarUsuarioPopup"/>
+                    </p:commandLink>
+                </div>
+
+            </p:dialog>
+        </h:form>
+    </body>
+</html>

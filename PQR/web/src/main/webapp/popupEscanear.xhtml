@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <body>
+        
+        <!--
+        Para usar esta pantalla:
+        
+        Incluirla en la página donde se quiere habilitar la opción de escanear:
+            <ui:include src="popupEscanear.xhtml"></ui:include>
+        En esa misma pantalla poner el botón para llamar a la función que inicia
+        la inclusión del applet
+            <p:commandLink value="Anexos" onclick="JsApplet.escanear();" styleClass="vinculoSinDiv"/>
+        
+        -->
+        
+        <h:form id="escanearForm">
+            <!-- Se define que esta página se mostrará como un PopUp (Dialog > p:dialog) -->
+            <p:dialog header="#{msg.escanearTitulo}" 
+                      id="escanearPopup"
+                      modal="true" closable="false"
+                      widgetVar="wvPopupEscanear"
+                      resizable="false">
+                <!-- Campo oculto en el que se guardará la parte del PDF dividido -->
+                <h:inputHidden id="escanearImagenEscaneada" 
+                               value="#{escanerBean.datosImagen}"/>
+                <!-- DIV en el que se cargará el Applet para escanear -->
+                <div id="applet"></div>
+                <!-- Botón para descargar el PDF -->
+                <p:commandButton style="display:none" ajax="false"
+                                 styleClass="botonDescargaPdfEscaner">
+                    <p:fileDownload value="#{escanerBean.archivoPdfImagen}"
+                                    contentDisposition="attachment"/>
+                </p:commandButton>
+                <!-- 
+                Botón que llama al método que guarda los datos de la parte recibida y al
+                terminar llama al método JavaScript que solicita más partes o termina el
+                proceso para que se vuelva a armar el PDF.
+                -->
+                <p:commandButton id="botonEnviarDatosImagen"
+                                 action="#{escanerBean.guardarParte}"
+                                 oncomplete="enviarSiguienteParteArchivo(xhr, status, args);"
+                                 process="escanearForm"
+                                 style="display: none;"/>
+                <!--
+                Botón que llama al método que vuelve a armar el PDF con las partes guardadas
+                y al terminar llama al método JavaScript que permite al usuario descargar
+                el PDF creado.
+                -->
+                <p:commandButton id="botonTerminaEscaneo"
+                                 action="#{escanerBean.terminaEscaneo}"
+                                 oncomplete="JsApplet.descargarPdfEscaneado(xhr, status, args);"
+                                 process="escanearForm"
+                                 style="display: none;"/>
+            </p:dialog>
+        </h:form>
+    </body>
+</html>

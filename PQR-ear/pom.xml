@@ -1,0 +1,15 @@
+<project>
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.menasoft</groupId>
+  <artifactId>PQR-ear</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>ClasesPQR</module>
+    <module>ComercialEJB</module>
+    <module>PQRWeb</module>
+    <module>PQR-ear-ear</module>
+  </modules>
+</project>

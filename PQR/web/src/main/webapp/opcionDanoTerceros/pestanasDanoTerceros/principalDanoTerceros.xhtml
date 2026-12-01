@@ -1,0 +1,473 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"    
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+
+				
+    <h:form id="danotercerosForm" >
+        <p:dialog modal="true" resizable="false" draggable="false" id="popupErrorCreaSol"
+                   visible="#{not empty facesContext.messageList and facesContext.maximumSeverity.ordinal == 3}">
+            <p:messages for="danoTercerosPanelContenedor"/>
+        </p:dialog>
+        <p:messages id="mensajeSolicitudCreada" for="mensajeSolicitudCreada"/>
+        <p:panel  id="danoTercerosPanelContenedor" style="border: none">
+            <!-- Panel Operador -->
+            <p:panel header="#{msg.danoTercerosPanelOperador}"
+                     id="panelDatosOperador" style="border: none">
+                <p:panelGrid columns="4" styleClass="cssPanelesPQR">
+                    <h:outputLabel value="#{msg.danoTercerosPanelOperadorCodigo}"/>
+                    <p:inputText id="inputCodigoOperador" 
+                                 value="#{danoTercerosBean.datosTecnicoReceptor.codigoUsuario}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.danoTercerosPanelOperadorCedula}"/>
+                    <p:inputText id="inputCedulaOperador"
+                                 value="#{danoTercerosBean.datosTecnicoReceptor.cedula}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.danoTercerosPanelOperadorRol}"/>
+                    <p:inputText id="inputRolOperador" size="40"
+                                 value="#{danoTercerosBean.datosTecnicoReceptor.nombreRol}"
+                                 disabled="true"/>
+                    <h:outputLabel value="#{msg.danoTercerosPanelOperadorNombre}"/>
+                    <p:inputText id="inputNombreOperador" 
+                                 value="#{danoTercerosBean.datosTecnicoReceptor.nombreUsuario}"
+                                 disabled="true" size="50"/>
+                    <h:outputLabel value="#{msg.danoTercerosPanelOperadorEmail}"/>
+                    <p:inputText id="inputEmailOperador" 
+                                 value="#{danoTercerosBean.datosTecnicoReceptor.email}"
+                                 disabled="true"/>
+                </p:panelGrid>                
+            </p:panel>
+
+            <!-- Panel Información general -->
+            <p:panel header="#{msg.danoTercerosPanelInformacionGral}"
+                     id="panelInformacionGeneral" style="border: none">
+                <p:panelGrid columns="4" styleClass="cssPanelesPQR">
+                    <h:outputLabel value="#{msg.danoTercerosPanelInfGralProcesoID}"/>
+                    <p:inputText id="inputProcId" disabled="true"
+                                 value="#{danoTercerosBean.pqrVerbalVO.procesoID}"/>
+                    <h:outputLabel value="#{msg.danoTercerosPanelInfGralEstado}"/>
+                    <p:inputText id="inputNombreEstadoPQR" disabled="true"
+                                 value="#{danoTercerosBean.pqrVerbalVO.nombreEstado}"/>
+                    <h:outputLabel value="#{msg.danoTercerosPanelInfGralFechaSolicitud}"/>
+                    <p:calendar id="inputFechaSolicitud"  
+                                showOn="button" locale="es"
+                                pattern="#{msg.patternFechas}" disabled="true"
+                                value="#{danoTercerosBean.pqrVerbalVO.fechaSolicitud}"/>
+                    <h:outputLabel value="#{msg.danoTercerosPanelInfGralFechaVencimiento}"/>
+                    <p:calendar id="inputFechaVen" rendered="false"
+                                showOn="button" locale="es"
+                                pattern="#{msg.patternFechas}" disabled="true"
+                                value="#{danoTercerosBean.pqrVerbalVO.fechaVencimiento}"/>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Panel Canal de atención -->
+            <p:panel header="#{msg.danoTercerosPanelCanalAtencion}"
+                     id="panelCanalAtencion" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelCanalAtencionCanal}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="selectCanal"
+                                         value="#{danoTercerosBean.nombreCanalAtencion}"
+                                         disabled="true"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Panel Clasificación -->
+            <p:panel header="#{msg.danoTercerosPanelClasificacion}" 
+                     id="panelClasificacion" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClasificacionGrupo}"/>
+                        </p:column>
+                        <p:column width="90%">
+                            <p:inputText id="selectGrupo"
+                                         value="#{danoTercerosBean.nombreGrupo}"
+                                         disabled="true"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClasificacionSubgrupo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectSubGrupo" 
+                                             value="#{danoTercerosBean.codigoSubgrupo}"
+                                             disabled="#{danoTercerosBean.deshabPanelClasificacion}"
+                                             valueChangeListener="#{danoTercerosBean.cambioSubgrupo}"
+                                             requiredMessage="#{msg.clasificacionSubGrupoRequerido}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{danoTercerosBean.selectSubGrupos}"/>
+                                <p:ajax event="change" update="danoTercerosPanelContenedor"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectSubGrupo"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="#{msg.danoTercerosPanelClasificacionTipoSubgrupo}" 
+                                           rendered="#{danoTercerosBean.mostrarComboTipoSubGrupo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectNuevo" rendered="#{danoTercerosBean.mostrarComboTipoSubGrupo}"
+                                             value="#{danoTercerosBean.codigoTipoSubgrupo}"
+                                             disabled="#{danoTercerosBean.deshabPanelClasificacion}"
+                                             required="#{danoTercerosBean.mostrarComboTipoSubGrupo}"
+                                             requiredMessage="#{msg.clasificacionTipoSubGrupoRequerido}"
+                                             validatorMessage="#{msg.tipoSubGrupoRequerido}"
+                                             valueChangeListener="#{danoTercerosBean.cambioTipoSubgrupo}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{danoTercerosBean.selectTipoSubGrupos}"/>
+                                <p:ajax event="change" update="selectClase"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectNuevo"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClasificacionClase}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="selectClase" 
+                                             value="#{danoTercerosBean.codigoClase}"
+                                             valueChangeListener="#{danoTercerosBean.cambioClase}"
+
+                                             disabled="#{danoTercerosBean.deshabPanelClasificacion}"
+                                             requiredMessage="#{msg.clasificacionClaseRequerido}"
+                                             validatorMessage="#{msg.claseRequerido}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{danoTercerosBean.selectClases}"/>
+                                <p:ajax event="change" update="panelClasificacion"/>
+                            </p:selectOneMenu>
+                            <p:messages for="selectClase"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>                    
+            </p:panel>
+
+            <!-- Panel Suscriptor -->
+            <p:panel header="#{msg.danoTercerosPanelSuscriptor}" 
+                     id="panelSuscriptor" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column colspan="4">
+                            <p:commandLink onclick="popupComercial.show();" 
+                                           styleClass="vinculoSinDiv"
+                                           style="width: 170px;" 
+                                           partialSubmit="true"
+                                           value="Obtener info de cuenta" 
+                                           immediate="true"
+                                           id="linkInfoCtaAten"/>
+                            <p:tooltip value="Obtiene la información de la cuenta del cliente" for="linkInfoCtaAten"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 1: Id Cuenta y Num Id del usuario propietario -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelSuscriptorIdCuenta}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputIdCuenta"
+                                         disabled="#{danoTercerosBean.deshabPanelDatosUsuario}"
+                                         requiredMessage="#{msg.danoTercerosSuscriptorIdCuentaRequerido}"
+                                         value="#{danoTercerosBean.pqrVerbalVO.idCuenta}">
+                                <!-- Componente AJAX que busca los datos de un usuario
+                               a partir de la cuenta del contrato -->
+                                <p:ajax event="change"
+                                        update="panelSuscriptor,panelCliente,@([id$=panelInfo],[id$=panelCampoIdBotones])"
+                                        listener="#{danoTercerosBean.actualizarDatosUsuarioMaestroPorCuenta}"/>
+                            </p:inputText>
+                            <p:messages for="inputIdCuenta"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelSuscriptorNumIdentificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroID" disabled="true"
+                                         value="#{danoTercerosBean.pqrVerbalVO.usuarioMaestro.identificacion}"
+                                         onkeypress="return validarSolorNumeros(event);">
+                                <!-- Componente AJAX que busca los datos de un usuario
+                                a partir de su cédula -->
+                                <p:ajax event="change" 
+                                        update="panelSuscriptor,panelCliente"
+                                        listener="#{danoTercerosBean.actualizarDatosUsuarioMaestro}"/>
+                            </p:inputText>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 2: Nombre y Dirección del usuario propietario -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelSuscriptorNombre}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroNombre"
+                                         disabled="true" size="50"
+                                         value="#{danoTercerosBean.pqrVerbalVO.usuarioMaestro.nombreCompleto}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelSuscriptorDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputUsuarioMaestroDireccion" 
+                                         size="50"
+                                         disabled="true"
+                                         value="#{danoTercerosBean.pqrVerbalVO.usuarioMaestro.direccion}"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Panel Cliente -->
+            <p:panel header="#{msg.danoTercerosPanelCliente}" 
+                     id="panelCliente" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClienteNumIdentificacion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteNumIdent"
+                                         disabled="#{danoTercerosBean.deshabPanelDatosUsuario}"
+                                         onkeypress="return validarSolorNumeros(event);"
+
+                                         requiredMessage="#{msg.danoTercerosClienteIdentificacionRequerido}"
+                                         value="#{danoTercerosBean.pqrVerbalVO.solicitante.identificacion}"/>
+                            <p:messages for="inputClienteNumIdent"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClienteNombre}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteNombre"
+                                         size="50"
+                                         disabled="#{danoTercerosBean.deshabPanelDatosUsuario}"
+
+                                         requiredMessage="#{msg.danoTercerosClienteNombreRequerido}"
+                                         value="#{danoTercerosBean.pqrVerbalVO.solicitante.nombreCompleto}"/>
+                            <p:messages for="inputClienteNombre"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 5: Teléfono y Dirección de quien reporta -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClienteTelefono}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteTelefono"
+
+                                         disabled="#{danoTercerosBean.deshabPanelDatosUsuario}"
+                                         requiredMessage="#{msg.danoTercerosClienteTelefonoRequerido}"
+                                         validatorMessage="#{msg.telefonoUsuarioReportaRequerido}"
+                                         onkeypress="return validarSolorNumeros(event);"
+                                         value="#{danoTercerosBean.pqrVerbalVO.solicitante.telefono}"/>
+                            <p:messages for="inputClienteTelefono"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClienteDireccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputClienteDireccion"
+                                         size="50"
+                                         disabled="#{danoTercerosBean.deshabPanelDatosUsuario}"
+
+                                         requiredMessage="#{msg.danoTercerosClienteDireccionRequerido}"
+                                         validatorMessage="#{msg.direccionUsuarioReportaRequerida}"
+                                         value="#{danoTercerosBean.pqrVerbalVO.solicitante.direccion}"/>
+                            <p:messages for="inputClienteDireccion"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClienteEmail}" />
+                        </p:column>
+                        <p:column colspan="3">
+                            <p:inputText id="inputEmailCliente"
+                                         size="50"
+                                         value="#{danoTercerosBean.pqrVerbalVO.solicitante.correoElectronico}"
+                                         validatorMessage="#{msg.emailNoValido}">
+                                <f:validateRegex
+                                    pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+                            </p:inputText>
+                            <p:message for="inputEmailCliente"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 6: Campo para el motivo de atención (antes pretensión) -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelClientePretensiones}"/> 
+                        </p:column>
+                        <p:column colspan="3">
+                            <p:inputTextarea id="inputClienteDescripcion"
+                                             style="width: 98%" autoResize="true"
+
+                                             disabled="#{danoTercerosBean.deshabPanelDatosUsuario}"
+                                             requiredMessage="#{msg.textoPretensionesRequerido}"
+                                             value="#{danoTercerosBean.pqrVerbalVO.pretension}"/>
+                            <p:messages for="inputClienteDescripcion"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+            
+            <!-- Pánel para la respuesta -->
+            <p:panel header="#{msg.danoTercerosPanelRespuesta}"
+                     id="panelRespuesta" style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR" style="width: 100%;">
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelRespuestaAreaTexto}"/>
+                        </p:column>
+                        <p:column style="width: 100%;">
+                            <p:inputTextarea id="inputRespuesta" 
+                                             autoResize="true"
+                                             style="width: 98%;"
+                                             cols="30"
+                                             value="#{danoTercerosBean.pqrVerbalVO.respuesta}">
+                                <p:ajax event="change"
+                                        update="panelRespuesta"
+                                        listener="#{danoTercerosBean.actualizarRespuestaTecnicoReceptor}"/>
+                            </p:inputTextarea>
+                            <p:messages for="inputRespuesta"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelRespuestaFecha}"/>
+                        </p:column>
+                        <p:column>
+                            <p:calendar id="inputFechaRespuesta" disabled="true"
+                                        showOn="button" locale="es"
+                                        pattern="#{msg.patternFechas}" size="10"
+                                        value="#{danoTercerosBean.pqrVerbalVO.fechaNoti}"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Panel Traslado a responsable -->
+            <p:panel header="#{msg.danoTercerosPanelResponsable}" 
+                     id="panelResponsable" rendered="#{danoTercerosBean.mostrarPanelTrasAResponsable}"
+                     style="border: none">
+                <p:panelGrid styleClass="cssPanelesPQR">
+                    <!-- Fila 1: Código del responsable, Fecha inicio y vencimiento -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelResponsableCodigo}"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputCodigoResponsable" disabled="true"
+                                         value="#{danoTercerosBean.pqrVerbalVO.responsable}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelResponsableFechaInicio}"/>
+                        </p:column>
+                        <p:column>
+                            <p:calendar id="inputFechaInicio" showOn="button" 
+                                        pattern="#{msg.patternFechas}" locale="es"
+                                        value="#{danoTercerosBean.pqrVerbalVO.fechaSolicitud}">
+                                <p:ajax event="change" 
+                                        update="@([id$=danoTercerosPanelContenedor])"
+                                        listener="#{danoTercerosBean.actualizarFechaInicioSolicitud}"/>
+                                <p:ajax event="dateSelect" 
+                                        update="@([id$=danoTercerosPanelContenedor])"
+                                        listener="#{danoTercerosBean.actualizarFechaInicioSolicitud}"/>
+                            </p:calendar>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelResponsableFechaVencimiento}"/>
+                        </p:column>
+                        <p:column>
+                            <p:calendar id="inputFechaVencimiento" showOn="button" pattern="#{msg.patternFechas}"
+                                        value="#{danoTercerosBean.pqrVerbalVO.fechaVencimiento}"
+                                        disabled="true"/>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 2: Estado del responsable, Selección de acción y Técnico de grupo -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelResponsableEstado}" 
+                                           style="text-align: center"/>
+                        </p:column>
+                        <p:column>
+                            <p:inputText id="inputEstado" disabled="true"
+                                         value="#{danoTercerosBean.pqrVerbalVO.nombreEstadoResponsable}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelResponsableAccion}" style="text-align: center"
+                                           rendered="#{danoTercerosBean.mostrarListasAccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="seleccionAccion" 
+                                             value="#{danoTercerosBean.codigoAccion}"
+                                             rendered="#{danoTercerosBean.mostrarListasAccion}"
+                                             valueChangeListener="#{danoTercerosBean.cambioAccionResponsable}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{danoTercerosBean.selectAccionesResponsable}"/>
+                                <p:ajax event="change"
+                                        update="panelResponsable"/>
+                            </p:selectOneMenu>
+                        </p:column>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelResponsableNombre}" style="text-align: center"
+                                           rendered="#{danoTercerosBean.mostrarListasAccion}"/>
+                        </p:column>
+                        <p:column>
+                            <p:selectOneMenu id="seleccionNombreTecnico"
+                                             value="#{danoTercerosBean.codigoTecnicoAccion}"
+                                             rendered="#{danoTercerosBean.mostrarListasAccion}"
+                                             valueChangeListener="#{danoTercerosBean.cambioTecnicoAccionResponsable}">
+                                <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                                <f:selectItems value="#{danoTercerosBean.selectTecnicosAccionResponsable}"/>
+                                <p:ajax event="change"
+                                        update="panelResponsable"/>
+                            </p:selectOneMenu>
+                        </p:column>
+                    </p:row>
+                    <!-- Fila 3: Observaciones para el responsable -->
+                    <p:row>
+                        <p:column>
+                            <h:outputLabel value="#{msg.danoTercerosPanelResponsableObservaciones}"/>
+                        </p:column>
+                        <p:column colspan="5">
+                            <p:inputTextarea id="inputObservaciones" 
+                                             autoResize="true" 
+                                             style="width: 98%"
+                                             cols="30"
+                                             value="#{danoTercerosBean.pqrVerbalVO.observaciones}"/>
+                            <p:watermark value="#{msg.danoTercerosPanelResponsableObservacionesMarcaAgua}" 
+                                         for="inputObservaciones" />
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+            </p:panel>
+
+            <!-- Botones parte inferior (Cancelar - Registrar) -->
+            <div class="boton_container" id="contenedorBotonesDanoTerceros">
+                <p:commandLink ajax="true" id="btnGuardar"
+                               value="#{msg.registrar}" process="@form"
+                               action="#{danoTercerosBean.guardarSolicitud}"
+                               update="danoTercerosPanelContenedor @([id$=popupErrorCreaSol]) mensajeSolicitudCreada"
+                               oncomplete="JsDescargaArchivoReporte.descargarArchivoReporte(xhr, status, args);">
+
+                </p:commandLink>
+
+                <p:commandLink id="btnCancelar" 
+                               value="#{msg.cancelar}" 
+                               action="#{danoTercerosBean.cancelar}"
+                               update="danoTercerosPanelContenedor"/>
+            </div>
+        </p:panel>
+    </h:form>
+
+
+</ui:composition>

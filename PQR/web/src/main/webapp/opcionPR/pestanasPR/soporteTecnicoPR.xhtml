@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui">
+
+    <h:form id="prSoporteTecnicoForm">
+        
+        <!-- Pánel Responsable -->
+        <p:panel header="#{msg.prPanelResponsable}" 
+                 id="panelResponsableST" style="border: none">
+            <p:panelGrid styleClass="cssPanelesPQR">
+                <!-- Fila 1: Código del responsable, Fecha inicio y vencimiento -->
+                <p:row>
+                    <p:column>
+                        <h:outputLabel value="#{msg.prPanelResponsableCodigo}"/>
+                    </p:column>
+                    <p:column>
+                        <p:inputText id="inputResponsableST" disabled="true"
+                                     value="#{prBean.pqrVerbalVO.responsable}"/>
+                    </p:column>
+                    <p:column>
+                        <h:outputLabel value="#{msg.prPanelResponsableFechaInicio}"/>
+                    </p:column>
+                    <p:column>
+                        <p:calendar id="inputFechaIniRespST" showOn="button" 
+                                    pattern="#{msg.patternFechas}" locale="es"
+                                    value="#{prBean.pqrVerbalVO.fechaSolicitud}">
+                            <p:ajax event="change" 
+                                    update="panelResponsableST,@([id$=panelPqr])"
+                                    listener="#{prBean.actualizarFechaInicioSolicitud}"/>
+                            <p:ajax event="dateSelect" 
+                                    update="panelResponsableST,@([id$=panelPqr])"
+                                    listener="#{prBean.actualizarFechaInicioSolicitud}"/>
+                        </p:calendar>
+                    </p:column>
+                    <p:column>
+                        <h:outputLabel value="#{msg.prPanelResponsableFechaVencimiento}"/>
+                    </p:column>
+                    <p:column>
+                        <p:calendar id="inputFechaVenResponsST" showOn="button" pattern="#{msg.patternFechas}"
+                                    value="#{prBean.pqrVerbalVO.fechaVencimiento}"
+                                    disabled="true"/>
+                    </p:column>
+                </p:row>
+                <!-- Fila 2: Estado del responsable, Selección de acción y Técnico de grupo -->
+                <p:row>
+                    <p:column>
+                        <h:outputLabel value="#{msg.prPanelResponsableEstado}" style="text-align: center"/>
+                    </p:column>
+                    <p:column>
+                        <p:inputText id="inputEstadoRespST" disabled="true"
+                                     value="#{prBean.pqrVerbalVO.nombreEstadoResponsable}"/>
+                    </p:column>
+                    <p:column>
+                        <h:outputLabel value="#{msg.prPanelResponsableAccion}" style="text-align: center"
+                                        rendered="#{prBean.mostrarListasAccion}"/>
+                    </p:column>
+                    <p:column>
+                        <p:selectOneMenu id="seleccionAccionResponsableST" 
+                                        value="#{prBean.codigoAccion}"
+                                        rendered="#{prBean.mostrarListasAccion}"
+                                        valueChangeListener="#{prBean.cambioAccionResponsable}">
+                           <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                           <f:selectItems value="#{prBean.selectAccionesResponsable}"/>
+                           <p:ajax event="change"
+                                   update="panelResponsableST"/>
+                       </p:selectOneMenu>
+                    </p:column>
+                    <p:column>
+                        <h:outputLabel value="#{msg.prPanelResponsableNombre}" style="text-align: center"
+                                        rendered="#{prBean.mostrarListasAccion}"/>
+                    </p:column>
+                    <p:column>
+                        <p:selectOneMenu id="seleccionTecnicoAccionResponsableST"
+                                        value="#{prBean.codigoTecnicoAccion}"
+                                        rendered="#{prBean.mostrarListasAccion}"
+                                        valueChangeListener="#{prBean.cambioTecnicoAccionResponsable}">
+                           <f:selectItem itemValue="-1" itemLabel="Seleccione" />
+                           <f:selectItems value="#{prBean.selectTecnicosAccionResponsable}"/>
+                           <p:ajax event="change"
+                                   update="panelResponsableST"/>
+                       </p:selectOneMenu>
+                    </p:column>
+                </p:row>
+                <!-- Fila 3: Observaciones para el responsable -->
+                <p:row>
+                    <p:column>
+                        <h:outputLabel value="#{msg.prPanelResponsableObservaciones}"/>
+                    </p:column>
+                    <p:column colspan="5">
+                        <p:inputTextarea id="inputObservacionesResponsableST" 
+                                            autoResize="true" 
+                                            style="width: 98%"
+                                            cols="30"
+                                            value="#{prBean.pqrVerbalVO.observaciones}"/>
+                           <p:watermark value="#{msg.prPanelResponsableObservacionesMarcaAgua}" 
+                                        for="inputObservacionesResponsableST" />
+                    </p:column>
+                </p:row>
+            </p:panelGrid>
+        </p:panel>
+        
+        <!-- Pánel Técnicos -->
+        <p:panel id="panelST" header="#{msg.prSTPanelSoporteTecnico}" 
+                 rendered="#{prBean.mostrarPanelPopupST}">
+            <center>
+                <p:commandButton value="#{msg.prSTBotonCrearRequerimientoTecnico}" 
+                                 onclick="wvPopupCrearRequerimientoTecnico.show();"
+                                 partialSubmit="true" immediate="true"/>
+            </center>
+            <p:dataTable id="tablaPQRVebalSoporteTecnico"
+                         var="pqrSoporte"
+                         value="#{detalleSolicitudSoportesBean.lstpQRSoporteTecnicoVO}"
+                         rendered="#{detalleSolicitudSoportesBean.mostrarTablaTecnicosST}"
+                         
+                         tableStyle="table-layout: fixed"
+                         
+                         paginator="true" rows="5" paginatorAlwaysVisible="false"
+                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         rowsPerPageTemplate="5,10,15"
+                         >
+                <p:column headerText="#{msg.prSTColumnaNumeroRequerimiento}" style="width: 6%">
+                    <h:outputText value="#{pqrSoporte.nroRequerimiento}"/>
+                </p:column>
+                <p:column headerText="#{msg.prSTColumnaDescripcion}" style="white-space: pre-wrap; width: 40%;">
+                    <h:outputText value="#{pqrSoporte.descripcion}"/>
+                </p:column>
+                <p:column headerText="#{msg.prSTColumnaFechaCreacion}" style="white-space: pre-wrap; width: 10%;">
+                    <h:outputText value="#{pqrSoporte.fechaCreacion}">
+                        <f:convertDateTime pattern="dd/MM/yyyy"/>
+                    </h:outputText>
+                </p:column>
+                <p:column headerText="#{msg.prSTColumnaFechaLimite}" style="white-space: pre-wrap; width: 10%;">
+                    <h:outputText value="#{pqrSoporte.fechaLimite}">
+                        <f:convertDateTime pattern="dd/MM/yyyy"/>
+                    </h:outputText>
+                </p:column>
+                <p:column headerText="#{msg.prSTColumnaTecnicoAsignado}" style="white-space: pre-wrap; width: 20%;">
+                    <h:outputText value="#{pqrSoporte.tecnicoAsignado}"/>
+                </p:column>              
+                <p:column style="width:7%">  
+                    <p:commandButton onclick="popUpInformacionDetalladaTecnico.show();" 
+                                     value="#{msg.prSTColumnaVer}" partialSubmit="true" immediate="true"/>
+                </p:column>
+                <p:column style="width:8%">
+                    <p:commandButton value="#{msg.prSTColumnaEditar}" onclick="popUpEditarRequerimentoTecnico.show();" 
+                                     partialSubmit="true" immediate="true"/>
+                </p:column>
+            </p:dataTable>
+        </p:panel>
+        
+        <!-- Botones parte inferior (Cancelar - Registrar) -->
+        <div class="boton_container" id="contenedorBotonesPQRVerbalST">
+            <p:commandLink ajax="true" id="btnGuardarST"
+                           value="#{msg.registrar}" process="@form"
+                           action="#{prBean.guardarPqrVerbal}"
+                           update="@([id$=tabPR])"/>
+
+            <p:commandLink id="btnCancelarST" 
+                           value="#{msg.cancelar}" 
+                           action="#{prBean.cancelar}"  
+                           />
+        </div>
+        
+    </h:form>
+    <ui:include src="popupSoporteTecnicoPR/DetalleSoporteTecnicoPopUp.xhtml"/>
+    <ui:include src="popupSoporteTecnicoPR/EditarRequerimientoSoporteTecnico.xhtml"/>
+    <ui:include src="popupSoporteTecnicoPR/crearRequerimientoSoporteTecnico.xhtml" parent="this" transient="true"/>
+</ui:composition>

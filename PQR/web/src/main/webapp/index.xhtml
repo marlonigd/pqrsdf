@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla_login.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html">
+
+    <ui:define name="content">
+        <h:form id="formLogin">
+            <center>
+                <p:panel id="panelLoginCarga" style="border: none">
+                    <h:panelGrid>
+                        <p:ajaxStatus style="width:16px;height:16px;" id="ajaxStatusPanel">  
+                            <f:facet name="start">
+                                <h:graphicImage value="/resources/images/ajaxLoad.gif" />  
+                            </f:facet>
+                            <f:facet name="complete">  
+                                <h:outputText value="" />  
+                            </f:facet>  
+                        </p:ajaxStatus>
+                    </h:panelGrid>
+                </p:panel>
+                <p:separator  style="height: 10px; border: none; background: none;"/>
+                <p:panel id="panelLoginUsuario" style="border: none">
+                    <p:panelGrid style="border: none" styleClass="cssPanelesPQR">
+                        <p:row>
+                            <p:column colspan="2">
+                                <p:messages id="error" for="error" showDetail="true"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column>
+                                <p:outputLabel value="#{msg.nombreDeUsuario}"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputText id="inputUsuario" value="#{loginBean.usuarioVO.codigoUsuario}"
+                                             required="true" size="5" 
+                                             requiredMessage="#{msg.usuarioRequerido}" 
+                                             maxlength="2"/>
+                                <p:message for="inputUsuario"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column>
+                                <p:outputLabel value="#{msg.contrasenaDeUsuario}"/>
+                            </p:column>
+                            <p:column>
+                                <p:password id="inputPassword"
+                                            value="#{loginBean.usuarioVO.contrasenaUsuario}" 
+                                            required="true" maxlength="4" size="5"
+                                            requiredMessage="#{msg.contrasenaRequerida}"/>
+                                <p:message for="inputPassword"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column colspan="2">
+                                <center>
+                                    <p:commandLink id="btnLogin" value="#{msg.ingresar}" 
+                                                   styleClass="vinculoSinDivLogin"
+                                                   action="#{loginBean.validarUsuario}" 
+                                                   update="panelLoginUsuario"/>
+                                </center>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column colspan="2">
+                                <p:commandLink value="#{msg.olvidoContrasena}"
+                                               style="float: left"
+                                               onclick="dialogCorreo.show();" />
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                </p:panel>
+            </center>
+            <p:defaultCommand target="#{loginBean.btnLogin}"/>
+        </h:form>
+        <ui:include src="popUpRecuperarContrasena.xhtml"></ui:include>
+    </ui:define>
+</ui:composition>

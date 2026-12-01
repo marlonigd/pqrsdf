@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core">
+    <ui:define name="content">
+        <h:form id="formSolicitudesGT">
+            <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+            <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                      style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                      draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+                <p:graphicImage value="/resources/images/ajaxLoad.gif"/>
+            </p:dialog>
+
+            <p:messages for="panelContenedorSolicitudesGT"/>
+
+            <p:panel id="panelContenedorSolicitudesGT">
+                <p:panelGrid style="width: 100%;">
+                    <p:row>
+                        <p:column>
+                            <p:dataTable id="tablaListaSolicitudesGT" var="grupoSolicitudes" 
+                                         value="#{solicitudesGrupoTecnicoBean.listaGruposSolicitudes}"
+                                         style="width: 100%;">
+
+                                <p:ajax event="rowToggle"
+                                        listener="#{solicitudesGrupoTecnicoBean.cambioFilaSeleccionada}" 
+                                        update="tablaListaSolicitudesGT" process="@this" />
+
+                                <p:column style="width:2%;vertical-align: middle;">
+                                    <p:rowToggler />
+                                </p:column>
+                                <p:column style="width:49%;vertical-align: middle;">
+                                    <h:outputText value="#{grupoSolicitudes.tituloTipo}" />
+                                </p:column>
+                                <p:column style="width:49%;vertical-align: middle;">
+                                    <h:outputText value="#{grupoSolicitudes.cantidad}" />
+                                </p:column>
+                                <p:column style="width: 10%;vertical-align: middle;">
+                                    <p:graphicImage value="/resources/images/icons/#{grupoSolicitudes.nombreImagen}.png"/>
+                                </p:column>
+                                <p:rowExpansion>
+                                    <p:dataTable id="tablaSolicitudes" 
+                                                 var="solicitudesNivelSeleccionado" 
+                                                 value="#{solicitudesGrupoTecnicoBean.listaSolicitudesActual}"
+                                                 emptyMessage="#{msg.solicitudesGrupoTecnicoMensajeNoAlertas}">
+                                        <p:column headerText="#{msg.solicitudesGrupoTecnicoColIdProceso}"
+                                                  style="white-space: pre-wrap;">
+                                            <h:outputText value="#{solicitudesNivelSeleccionado.versionSolicitud.idproceso}"/>
+                                        </p:column>
+                                        <p:column headerText="#{msg.solicitudesGrupoTecnicoColFechaFin}">
+                                            <h:outputText value="#{solicitudesNivelSeleccionado.versionSolicitud.fechaFinalVerpqr}"/>
+                                        </p:column>
+                                        <!-- <p:column headerText="#{msg.solicitudesGrupoTecnicoColDiasFaltantes}"
+                                                  style="white-space: pre-wrap;">
+                                            <h:outputText value="#{solicitudesNivelSeleccionado.alertaSolicitud.diasFaltantes}"/>
+                                        </p:column> -->
+                                        <p:column headerText="#{msg.solicitudesGrupoTecnicoColCodTecnico}"
+                                                  style="white-space: pre-wrap;">
+                                            <h:outputText value="#{solicitudesNivelSeleccionado.datosTecnicoSolicitud.codigoUsuario}"/>
+                                        </p:column>
+                                        <p:column headerText="#{msg.solicitudesGrupoTecnicoColNomTecnico}"
+                                                  style="white-space: pre-wrap;">
+                                            <h:outputText value="#{solicitudesNivelSeleccionado.datosTecnicoSolicitud.nombreUsuario}"/>
+                                        </p:column>
+                                        <p:column headerText="#{msg.solicitudesGrupoTecnicoColIncapacitado}"
+                                                  style="white-space: pre-wrap;"
+                                                  rendered="#{solicitudesNivelSeleccionado.datosTecnicoSolicitud.incapacitado}">
+                                            <p:selectBooleanCheckbox value="#{solicitudesNivelSeleccionado.datosTecnicoSolicitud.incapacitado}" disabled="true"/>
+                                        </p:column>
+                                        <p:column headerText="#{msg.solicitudesGrupoTecnicoColVacaciones}"
+                                                  style="white-space: pre-wrap;"
+                                                  rendered="#{solicitudesNivelSeleccionado.datosTecnicoSolicitud.vacaciones}">
+                                            <p:selectBooleanCheckbox value="#{solicitudesNivelSeleccionado.datosTecnicoSolicitud.vacaciones}" disabled="true"/>
+                                        </p:column>
+                                        <p:column headerText="#{msg.solicitudesGrupoTecnicoColActivo}"
+                                                  style="white-space: pre-wrap;">
+                                            <p:selectBooleanCheckbox value="#{solicitudesNivelSeleccionado.datosTecnicoSolicitud.activo}" disabled="true"/>
+                                        </p:column>
+                                        <p:column headerText="#{msg.solicitudesGrupoTecnicoColRol}"
+                                                  style="white-space: pre-wrap;">
+                                            <h:outputText value="#{solicitudesNivelSeleccionado.datosTecnicoSolicitud.nombreRol}"/>
+                                        </p:column>
+                                        <p:column>
+                                            <p:commandButton value="Detalle" process="@form"
+                                                             action="#{solicitudesGrupoTecnicoBean.clicEnBotonDetalle}"
+                                                             update=":formSolicitudesGT">
+                                                <f:setPropertyActionListener value="#{solicitudesNivelSeleccionado.versionSolicitud.idproceso}"
+                                                                             target="#{solicitudesGrupoTecnicoBean.idSolicitudAEditar}" />
+                                            </p:commandButton>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:rowExpansion>
+                            </p:dataTable>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+
+
+            </p:panel>
+
+        </h:form>
+    </ui:define>
+</ui:composition>
+

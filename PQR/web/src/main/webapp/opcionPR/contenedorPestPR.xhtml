@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./../plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns="http://www.w3.org/1999/xhtml">
+
+    <ui:define name="content">
+        <p:growl id="requerido" showDetail="false" sticky="false" />
+        <!--Componente que muestra un gif mientras se procesa una llamada AJAX-->
+        <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+        <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                  style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                  draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+            <p:graphicImage value="../../resources/images/ajaxLoad.gif" />  
+        </p:dialog>
+        
+        <h:form id="prContenedorPestanas">
+            <p:commandButton style="display:none" ajax="false"
+                             styleClass="botonDescargaReporte">
+                <p:fileDownload value="#{prBean.archivoTicket}"
+                                contentDisposition="inline"/>
+            </p:commandButton>
+            <p:tabView id="tabPR" activeIndex="#{prBean.pestanaInicial}"
+                       rendered="#{!prBean.errorObtenerSolicitud}">
+                <p:tab  title="#{msg.prPestPrincipal}" id="prPestPrincipal">
+                    <ui:include src="pestanasPR/principalPR.xhtml"/>
+                </p:tab>
+                <p:tab  title="#{msg.prPestSoporteTecnico}" id="prPestST"
+                        rendered="#{prBean.mostrarPestST}">
+                    <ui:include src="pestanasPR/soporteTecnicoPR.xhtml"/>
+                </p:tab>
+                <p:tab  title="#{msg.prPestRespuesta}" id="prPestRespuesta"
+                        rendered="#{prBean.mostrarPestResp}">
+                    <ui:include src="pestanasPR/respuestaPR.xhtml"/>
+                </p:tab>
+            </p:tabView>
+            
+            <p:panel id="errorConsultaSolicitud" rendered="#{prBean.errorObtenerSolicitud}">
+                <p:messages for="botonVolverAAlertas"/>
+                <div class="boton_container" id="contenedorBotonVolverAAlertas">
+                    <p:commandLink id="botonVolverAAlertas" value="#{msg.prBotonVolverAAlertas}"
+                                   action="#{prBean.volverAAlertas}" style="width: 190px;"/>
+                </div>
+            </p:panel>
+            
+        </h:form>
+         <ui:include src="pestanasPR/popupPrincipalPR/obtenerInfoComercialPopUp.xhtml"/>
+        
+    </ui:define>
+
+</ui:composition>

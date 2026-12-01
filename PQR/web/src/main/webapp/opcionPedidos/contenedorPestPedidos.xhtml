@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./../plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns="http://www.w3.org/1999/xhtml">
+
+    <ui:define  name="content">
+
+        <!--Componente que muestra un gif mientras se procesa una llamada AJAX-->
+        <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+        <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                  style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                  draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+            <p:graphicImage value="../../resources/images/ajaxLoad.gif" />  
+        </p:dialog>
+
+        <h:form id="pedidosContenedorPestanas">
+            <p:commandButton style="display:none" ajax="false"
+                             styleClass="botonDescargaReporte">
+                <p:fileDownload value="#{pedidosBean.archivoTicket}"
+                                contentDisposition="inline"/>
+            </p:commandButton>
+            <p:tabView id="tabPedidos">
+                <p:tab  title="#{msg.pedidosPestPrincipal}" id="pedidosPestPrincipal">
+                    <ui:include src="pestanasPedidos/principalPedidos.xhtml"/>
+                </p:tab>
+                <p:tab  title="#{msg.pedidosPestRespuesta}" id="pedidosPestRespuesta"
+                        rendered="#{pedidosBean.mostrarPestResp}">
+                    <ui:include src="pestanasPedidos/respuestaPedidos.xhtml"/>
+                </p:tab>
+            </p:tabView>
+        </h:form>
+
+        <ui:include src="pestanasPedidos/popupPrincipalPedidos/obtenerInfoComercialPopUp.xhtml"/>
+
+    </ui:define>
+
+</ui:composition>
+

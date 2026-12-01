@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+    <body>
+        <h:form id="obInfoComercialform">
+            <p:dialog header="Obtener Info. Comercial" id="idpopupComercial" 
+                      modal="true" 
+                      widgetVar="popupComercial" 
+                      resizable="false" closable="false"
+                      width="850">
+
+                <p:panel style="border: none" id="panelCampoIdBotones">
+                    <p:outputLabel value="ID cuenta"/>&nbsp;&nbsp;
+                    <p:inputText id="idCuenta" label="idCuenta" size="7"
+                                 disabled="true"
+                                 requiredMessage="ingrese la cuenta"
+                                 validatorMessage="cuenta no existe o no valida"
+                                 value="#{obtenerInfoComercialBean.idCuenta}"
+                                 onkeypress="return validarSolorNumeros(event);"
+                                 maxlength="6">
+                    </p:inputText>
+                    <p:watermark for="idCuenta" value="ID cuenta" />
+
+                    <!--Pánel para poner los botones-->
+                    <div class="boton_container">
+                        <p:commandLink id="btnEnviarCuenta" value="#{msg.enviar}"  
+                                       action="#{obtenerInfoComercialBean.obtenerDatosCuenta}" update="panelInfo,panelCampoIdBotones,mensajeId"
+                                       oncomplete="asignarIdCuentaAVerbalBean();"
+                                       style="float: left !important;">
+                        </p:commandLink>
+
+                        <!-- 
+                        Con p:remoteCommand se puede simular un método javascript que llame a un método
+                        de cualquier Bean. En el oncomplete de p:commandLink se hace un llamado a un función
+                        javascript. El nombre de esa función debe ser el mismo de la propiedad name de p:remoteCommand.
+                        -->
+                        <p:remoteCommand name="asignarIdCuentaAVerbalBean" action="#{detalleSolicitudBean.actualizarIdCuentaEnForm}" 
+                                         update="@([id$=panelSuscriptor],[id$=panelCliente])">
+                            <f:setPropertyActionListener value="#{obtenerInfoComercialBean.idCuenta}"   
+                                                         target="#{detalleSolicitudBean.idCuenta}" />
+                        </p:remoteCommand>
+
+                        <p:commandLink id="btnCerrar" value="Cerrar"  
+                                       action="#{obtenerInfoComercialBean.cerrarPopup}"
+                                       update="mensajeId"
+                                       oncomplete="popupComercial.hide();"
+                                       style="float: left !important;">
+                        </p:commandLink>
+                    </div>
+                </p:panel>
+                <!-- Componente para mostrar los mensajes de error producidos al interior del PopUp -->
+                <p:messages id="mensajeId" closable="false"/>
+
+                <p:outputPanel id="panelInfo">
+                    <p:panel rendered="#{obtenerInfoComercialBean.mostrarPanelInfo}" style="border: none">
+                        <p:panelGrid style="margin-top:20px; border: none">
+                            <f:facet name="header">  
+                                <p:row>  
+                                    <p:column colspan="7">Datos de la cuenta</p:column>  
+                                </p:row>  
+                                <p:row>  
+                                    <p:column>Num de Cuenta</p:column>  
+                                    <p:column>Nombre</p:column>  
+                                    <p:column>Direccion</p:column>  
+                                    <p:column>Uso</p:column>  
+                                    <p:column>Estrato</p:column>  
+                                    <p:column>Ruta</p:column>  
+                                    <p:column>Ciclo</p:column>  
+                                </p:row>  
+                            </f:facet>  
+                            <p:row>  
+                                <p:column >#{obtenerInfoComercialBean.datosCuentaVO.numeroCuenta}</p:column>  
+                                <p:column >#{obtenerInfoComercialBean.datosCuentaVO.nombre}</p:column>  
+                                <p:column >#{obtenerInfoComercialBean.datosCuentaVO.direccion}</p:column>  
+                                <p:column>#{obtenerInfoComercialBean.datosCuentaVO.uso}</p:column>  
+                                <p:column>#{obtenerInfoComercialBean.datosCuentaVO.estrato}</p:column>  
+                                <p:column>#{obtenerInfoComercialBean.datosCuentaVO.ruta}</p:column>  
+                                <p:column>#{obtenerInfoComercialBean.datosCuentaVO.ciclo}</p:column>  
+                            </p:row>  
+
+                        </p:panelGrid>
+                        <p:panelGrid style="margin-top:20px;border: none">
+                            <f:facet name="header">  
+                                <p:row>  
+                                    <p:column colspan="7">información de facturación</p:column>  
+                                </p:row>  
+                                <p:row>  
+                                    <p:column>Mes 1</p:column>  
+                                    <p:column>Mes 2</p:column>  
+                                    <p:column>Mes 3</p:column>  
+                                    <p:column>Mes 4</p:column>  
+                                    <p:column>Mes 5</p:column>  
+                                    <p:column>Mes 6</p:column>  
+                                    <p:column>Promedio</p:column>  
+                                </p:row>  
+                            </f:facet>  
+                            <p:row>  
+                                <p:column >#{obtenerInfoComercialBean.datosCuentaVO.mes1}</p:column>  
+                                <p:column >#{obtenerInfoComercialBean.datosCuentaVO.mes2}</p:column>  
+                                <p:column >#{obtenerInfoComercialBean.datosCuentaVO.mes3}</p:column>  
+                                <p:column>#{obtenerInfoComercialBean.datosCuentaVO.mes4}</p:column>  
+                                <p:column>#{obtenerInfoComercialBean.datosCuentaVO.mes5}</p:column>  
+                                <p:column>#{obtenerInfoComercialBean.datosCuentaVO.mes6}</p:column>  
+                                <p:column>#{obtenerInfoComercialBean.datosCuentaVO.promedio}</p:column>  
+                            </p:row>  
+
+                        </p:panelGrid>
+                    </p:panel>
+                </p:outputPanel>
+            </p:dialog>
+        </h:form>
+    </body>
+</html>
+

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="content">
+        <h:form id="formSolicitudes">
+            <p:panel id="panelSolicitudes"
+                     header="#{msg.camEstSoliTitulo}">
+                <p:dataTable id="tablaSolicitudes"
+                             tableStyle="table-layout: fixed"
+                             paginator="true" rows="8" paginatorAlwaysVisible="false"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15"
+                             var="cambEstadoSolicitud"
+                             value="#{cambiarEstadoSolicitudBean.listaSolicitudes}">
+                    <p:column headerText="#{msg.camEstSoliNroRad}">
+                        <h:outputText value="#{cambEstadoSolicitud.nroRadicado}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.camEstSoliDescr}">
+                        <h:outputText value="#{cambEstadoSolicitud.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.camEstSoliFechCreacion}">
+                        <h:outputText value="#{cambEstadoSolicitud.fechaCreacion}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.camEstSoliFechaLimite}">
+                        <h:outputText value="#{cambEstadoSolicitud.fechaLimite}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.camEstSoliNroCtaContrato}">
+                        <h:outputText value="#{cambEstadoSolicitud.nroCtaContrato}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.camEstSoliNombreCliente}">
+                        <h:outputText value="#{cambEstadoSolicitud.nombreCliente}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.camEstSoliCedCliente}">
+                        <h:outputText value="#{cambEstadoSolicitud.cedCliente}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.camEstSoliEstado}">
+                        <p:selectOneMenu id="selectEstadoSolicitud" 
+                                     required="true" 
+                                     >
+                        <f:selectItem itemValue="-1" itemLabel="Seleccione"/>
+                        <f:selectItems value="#{cambiarEstadoSolicitudBean.selectEstadosSolicitud}"/>                       
+                    </p:selectOneMenu>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

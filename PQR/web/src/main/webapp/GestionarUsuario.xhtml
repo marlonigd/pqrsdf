@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="content">
+        <h:form id="formularioGestionarUsuario">
+            <!-- Componente para mostrar los mensajes de campos growlRequeridoSTs -->
+            <p:messages id="erroresGestionarUsuario" closable="true"/>
+            <p:panel id="panelGestionarUsuario"
+                     header="#{msg.gestionarUsuarioTitulo}">
+                <p:dataTable id="tablaGU" editable="true"
+                             var="usuarioG" value="#{gestionarUsuarioBean.listaUsuarios}"
+
+                             rowKey="#{usuarioG.docIdentidad}"
+                             selection="#{gestionarUsuarioBean.usuarioSeleccionado}"
+
+                             paginator="true" rows="5"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15"
+                             >
+
+                    <p:ajax event="rowEdit" process="@form" update=":formularioGestionarUsuario:erroresGestionarUsuario,tablaGU"
+                            listener="#{gestionarUsuarioBean.usuarioModificado}"/>
+                    
+                    <p:ajax event="rowSelect" process="@form" update=":formularioGestionarUsuario:erroresGestionarUsuario,tablaGU"
+                            listener="#{gestionarUsuarioBean.filaTecnicosSeleccionada}"/>
+
+                    <p:column headerText="#{msg.codigoUsuarioGU}" >
+                        <h:outputText value="#{usuarioG.codigo}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.docIdentidad}" >
+                        <h:outputText value="#{usuarioG.docIdentidad}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.nombreCopletoUsuarioGU}">
+                        <h:outputText value="#{usuarioG.nombreCompleto}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.estadoActual}" >
+                        <h:outputText value="#{usuarioG.descEstadoActual}"/>
+                    </p:column>
+
+                    <p:column headerText="#{msg.nuevoEstado}" style="width:24%">  
+                        <p:cellEditor>
+                            <f:facet name="output">  
+                                <h:outputText value="#{usuarioG.descNuevoEstado}" />
+                            </f:facet>
+                            <f:facet name="input">  
+                                <h:selectOneMenu id="selecEstadoUsuario" 
+                                                 value="#{gestionarUsuarioBean.codigoNuevoEstadoSeleccionado}"
+                                                 valueChangeListener="#{gestionarUsuarioBean.cambioEstado}">
+                                    <f:selectItems value="#{gestionarUsuarioBean.selectEstadosUsuario}"/>
+                                    <p:ajax event="change" process="@this"/>
+                                </h:selectOneMenu>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>  
+                    <p:column headerText="#{msg.editar}" style="width:6%">
+                            <p:rowEditor>
+                            </p:rowEditor>
+                    </p:column>
+                </p:dataTable>                
+            </p:panel>
+            <!--Componente que muestra un gif mientras se procesa una llamada AJAX-->
+            <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+            <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                      style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                      draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+                <p:graphicImage value="/resources/images/ajaxLoad.gif" />
+            </p:dialog>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

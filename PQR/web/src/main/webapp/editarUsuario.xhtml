@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns="http://www.w3.org/1999/xhtml"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core">
+
+    <ui:define name="content">
+        <!--Componente que muestra un gif mientras se procesa una llamada AJAX-->
+        <p:ajaxStatus onstart="statusDialog.show();" onsuccess="statusDialog.hide();"/>              
+        <p:dialog modal="true" widgetVar="statusDialog" header="Procesando..."
+                  style="background: none !important; box-shadow: none  !important; border: none  !important;"
+                  draggable="false" closable="false" maximizable="false" resizable="false" showHeader="false">  
+            <p:graphicImage value="/resources/images/ajaxLoad.gif" />
+        </p:dialog>
+        <h:form id="formularioEditarUsuario">
+            <!-- Se incluye el popup con los campos para editar al usuario -->
+            <ui:include src="editarUsuarioPopup.xhtml" parent="this" transient="true" id="contenedorPopupEditarUsuario"/>
+            <p:panel id="panelEditarUsuario"
+                     header="#{msg.editarUsuarioTitulo}">
+                <!-- Componente para mostrar los mensajes de campos growlRequeridoSTs -->
+                <p:messages id="erroresEditarUsuario" closable="true"/>
+                <p:dataTable id="tablaEditarUsuario"
+                             var="usuarioEditarUsuario" value="#{editarUsuarioBean.listaUsuarios}"
+
+                             rowKey="#{usuarioEditarUsuario.codigoUsuario}"
+                             selection="#{editarUsuarioBean.usuarioSeleccionado}"
+                             selectionMode="single"
+                             styleClass="cssTablaEditarUsuario"
+
+                             paginator="true" rows="10"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15"
+                             >
+
+                    <p:ajax event="rowSelect" process="@this"
+                            update="@([id$=panelEditarUsuarioPopup]) :formularioEditarUsuario:btnEditarEditarUsuario"
+                            listener="#{editarUsuarioBean.filaUsuariosSeleccionada}"/>
+
+                    <p:column headerText="#{msg.editarUsuarioColumnaCodigo}" style="width: 10%">
+                        <h:outputText value="#{usuarioEditarUsuario.codigoUsuario}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaCedula}" style="width: 15%">
+                        <h:outputText value="#{usuarioEditarUsuario.cedula}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaNombreCompleto}" style="width: 40%">
+                        <h:outputText value="#{usuarioEditarUsuario.nombres}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaDireccion}" style="width: 40%">
+                        <h:outputText value="#{usuarioEditarUsuario.direccion}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaTelefono}" style="width: 40%">
+                        <h:outputText value="#{usuarioEditarUsuario.telefono}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaCelular}" style="width: 40%">
+                        <h:outputText value="#{usuarioEditarUsuario.celular}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaEmail}" style="width: 40%">
+                        <h:outputText value="#{usuarioEditarUsuario.email}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaRol}" style="width: 40%">
+                        <h:outputText value="#{usuarioEditarUsuario.nombreRol}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaVacaciones}" style="width: 15%">
+                        <p:selectBooleanCheckbox value="#{usuarioEditarUsuario.vacaciones}" disabled="true"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaIncapacitado}" style="width: 15%">
+                        <p:selectBooleanCheckbox value="#{usuarioEditarUsuario.incapacitado}" disabled="true"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaActivo}" style="width: 15%">
+                        <p:selectBooleanCheckbox value="#{usuarioEditarUsuario.activo}" disabled="true"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaGrupoTecnico}" 
+                              style="width: 40%">
+                        <h:outputText value="#{usuarioEditarUsuario.nombreGrupoTecnico}"/>
+                    </p:column>
+                    <p:column headerText="#{msg.editarUsuarioColumnaCanalAtencion}" 
+                              style="width: 40%">
+                        <h:outputText value="#{usuarioEditarUsuario.nombreCanal}"/>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+            <p:commandButton id="btnEditarEditarUsuario" value="#{msg.editarUsuarioBotonEditar}"
+                             disabled="#{editarUsuarioBean.deshabilitadoBotonEditar}"
+                             onclick="wvPopupEditarUsuarioPopup.show();"
+                             partialSubmit="true" immediate="true">
+                <p:tooltip value="Puede modificar la información del usuario seleccionado" for="btnEditarEditarUsuario"/>
+            </p:commandButton>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

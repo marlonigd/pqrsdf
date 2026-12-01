@@ -1,0 +1,449 @@
+@charset "utf-8";
+/* CSS Document */
+
+body{
+	background-image:url(../images/back_cienaga.jpg);
+	background-position:center -350px;
+	background-color:#1d3c51;
+	font-family:Arial, Helvetica, sans-serif;
+	}
+#no_back{
+	background-image:url(../images/bd-bg.jpg);
+	background-color:#FFF;
+	}
+.top_shadow {
+	width:960px;
+	height:16px;
+	background-image:url(../images/top_shadow.png);
+	margin:40px auto 0;
+}
+.bottom_shadow {
+	width:960px;
+	height:8px;
+	background-image:url(../images/bottom_shadow.png);
+	margin:auto;
+}
+
+h3{
+	color:#039;
+	font-size:22px;
+	margin-bottom:10px;
+        /*Adición de Iván Camacho*/
+        text-align: left;
+	}
+.naranja_superior {
+	width:920px;
+	height:19px;
+	margin:0 auto;
+	background-color:#f7913f;
+	background-image:url(../images/flecha_naranja.gif);
+	background-repeat:no-repeat;
+	padding:10px 20px;
+	color:#FFF;
+	font-family: Verdana, Geneva, sans-serif;
+	font-size:16px;
+	text-shadow:1px 2px 3px #333;
+}
+p#text_izq {
+	width:auto;
+	float:right;
+	margin-top:0;
+}
+p#text_der {
+	width:auto;
+	float:left;
+	margin-top:0;
+}
+
+.container_1 {
+	width:960px;
+	height:auto;
+	margin:0 auto;
+}
+.transp_container {
+	height:406px;
+	width:100%;
+	background-image:url(../images/transp_white.png);
+}
+.transp_container .logo_container {
+	width:960px;
+	height:125px;
+	margin:0 auto;
+	background-image:url(../images/logo-Aguas-de-Barrancabermeja.png);
+	background-repeat:no-repeat;
+	background-position:30px 20px;
+	padding-top:55px;
+	padding-left:205px;
+}
+.titulo_sup{
+	font-family: 'Fjalla One', sans-serif;
+	font-size:28px;
+	color:#078DFF;
+}
+.logo_container #titulo_color {
+	color:#005BA6;
+	margin-top:5px;
+}
+.transp_container .login {
+	width:500px;
+	height:auto;
+	margin:28px auto 0;
+}
+.boton_info {
+	text-align:left;
+	width:150px;
+	height:24px;
+	background-color:#eee;
+	color:#333;
+	padding:9px 0 5px;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:18px;
+	border-radius:5px;
+	-moz-border-radius:5px;
+    -webkit-border-radius:5px;
+	border:1px solid #999;
+	margin:3px;
+	/*gradient*/
+	background: #f2f6f8; /* Old browsers */
+	background: -moz-linear-gradient(top,  #f2f6f8 0%, #d8e1e7 50%, #b5c6d0 51%, #e0eff9 100%); /* FF3.6+ */
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f2f6f8), color-stop(50%,#d8e1e7), color-stop(51%,#b5c6d0), color-stop(100%,#e0eff9)); /* Chrome,Safari4+ */
+	background: -webkit-linear-gradient(top,  #f2f6f8 0%,#d8e1e7 50%,#b5c6d0 51%,#e0eff9 100%); /* Chrome10+,Safari5.1+ */
+	background: -o-linear-gradient(top,  #f2f6f8 0%,#d8e1e7 50%,#b5c6d0 51%,#e0eff9 100%); /* Opera 11.10+ */
+	background: -ms-linear-gradient(top,  #f2f6f8 0%,#d8e1e7 50%,#b5c6d0 51%,#e0eff9 100%); /* IE10+ */
+	background: linear-gradient(to bottom,  #f2f6f8 0%,#d8e1e7 50%,#b5c6d0 51%,#e0eff9 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f2f6f8', endColorstr='#e0eff9',GradientType=0 ); /* IE6-9 */
+}
+
+.usuariopass {
+	width:200px;
+	height:24px;
+	margin:3px;
+	border-radius:5px;
+	-moz-border-radius:5px;
+    -webkit-border-radius:5px;
+	font-size:16px;
+	background-image:url(../images/gray_arrow.png);
+	background-repeat:no-repeat;
+	background-color:#FFF;
+	padding-left:17px;
+}
+
+.userpassrequired {
+    width:150px;
+    text-align: right;
+}
+
+.userpassminhorspace {
+    width:30px;
+    text-align: right;
+}
+
+.userpassminverspace {
+    height:10px;
+    text-align: right;
+}
+
+.boton_container {
+	width:auto;
+	height:30px;
+	margin:10px 0;
+}
+.boton_container a {
+	display:block;
+	float:right;
+	width:auto;
+	margin-left:7px;
+	text-decoration:none;
+	text-align:center;
+	width:120px;
+	height:18px;
+	background-color:#eee;
+	color:#333;
+	padding:5px 0 5px;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:15px;
+	border-radius:5px;
+	-moz-border-radius:5px;
+    -webkit-border-radius:5px;
+	border:1px solid #999;
+	background-image:url(../images/gray_arrow.png);
+	background-position:-2px -3px;
+	background-repeat:no-repeat;
+	box-shadow:0 3px 5px #333;
+	-moz-box-shadow:0 3px 5px #333;
+	-webkit-box-shadow:0 3px 5px #333;
+}
+.boton_container a:hover{
+	background-image:url(../images/flecha_naranja.gif);
+	background-repeat:no-repeat;
+	background-position:-3px -4px;
+	background-color:#f7913f;
+	color:#FFF;
+	border-color:#F60;
+	}
+.barra_naranja {
+	width:960px;
+	background-color:#f7913f;
+	height:7px;
+	margin:auto;
+}
+.footer {
+	width:960px;
+	margin:5px auto;
+	height:80px;
+	background-image:url(../images/microshif-logo_tr.png);
+	background-repeat:no-repeat;
+	background-position:right top;
+}
+.footer p.derechos {
+	display:block;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	color:#FFF;
+}
+.header_top {
+	width:100%;
+	padding:5px 0;
+	background-image:url(../images/bd-bg.jpg);
+}
+.header_top_data {
+	width:100%;
+        height:14px;
+	padding:5px 0;
+        font-family: sans-serif;
+        font-size: 9pt;
+        color:#000000;
+}
+#text_der .mayuscula {
+	text-transform: uppercase;
+}
+#white{
+	color:#FFF;
+	margin-bottom:5px;
+	}
+#gray{
+	color:#333;
+	}
+.header_agua_container {
+	height:128px;
+	background-image:url(../images/back_cienaga_header.jpg);
+	background-position:center top;
+}
+.contenedor_header {
+	width:770px;
+	margin:auto;
+	height:93px;
+	padding-top:35px;
+	padding-left:190px;
+	background-image:url(../images/logo-Aguas-de-Barrancabermeja.png);
+	background-size:100px 100px;
+	background-repeat:no-repeat;
+	background-position:75px 15px;
+}
+
+.central_body {
+	width:960px;
+	margin:5px auto;
+} 
+.central_body .menu_1 {
+	background-color:#f7913f;
+	height:38px;
+	margin-bottom:10px;
+	background-image:url(../images/dark_gray_arrow.png);
+	background-repeat:no-repeat;
+	padding-left:20px;
+}
+/*Menu 1*/
+.menu_1 ul{
+	padding-top:7px;}
+
+.menu_1 ul li a {
+	display:block;
+	text-decoration:none;
+	color:#333;
+	float:left;
+	margin-right:5px;
+	padding:5px 9px 4px 4px;
+	font-size:12px;
+	border-right:1px solid #333;
+}
+
+.menu_1 ul li a:hover{
+	color:#FFF;
+	}
+ul li #no_border {
+	border:none;
+}
+.central_body .tabla_container {
+	padding:20px;
+	background-color:#FFF;
+	width:auto;
+	margin-bottom:20px;
+	box-shadow:0 3px 4px #333;
+	-moz-box-shadow:0 3px 4px #333;
+	-webkit-box-shadow:0 3px 4px #333;
+}
+.tabla_container {
+	padding:10px;
+	background-color:#FFF;
+	width:auto;
+	margin-bottom:10px;
+	box-shadow:0 3px 4px #333;
+	-moz-box-shadow:0 3px 4px #333;
+	-webkit-box-shadow:0 3px 4px #333;
+}
+.central_body .menu_2 {
+	height:38px;
+	background-image:url(../images/bg_bk.png);
+	color:#FFF;
+}
+.central_body .menu_2 a {
+	text-decoration:none;
+	color:#FFF;
+	display:block;
+	float:left;
+	width:75px;
+	height:26px;
+	font-size:14px;
+	padding-left:36px;
+	padding-top:12px;
+	background-image:url(../images/flecha_back.png);
+	background-repeat:no-repeat;
+	background-position:10px 10px;
+	border-right:1px solid #FFF;
+}
+
+.central_body .menu_2 a:hover{
+	color:#F60;}
+
+.menu_2 .salir {
+	float:right;
+	height:38px;
+ 	padding-right:10px;
+ 	width:260px;
+}
+.menu_2 .salir ul li a {
+	text-decoration:none;
+	color:#FFF;
+	height:25px;
+	font-size:13px;
+	padding:12px 2px 0;
+	background-image:none;
+	border:none;
+	float:right;
+	text-align:center;
+	}
+.menu_2 .salir ul li #inicio {
+	background-image:url(../images/home.png);
+	background-repeat:no-repeat;
+	background-position:0 10px;
+	border-right:1px solid #FFF;
+        cursor:hand;
+}
+
+.menu_2_inicio {
+	background-image:url(../images/home.png);
+	background-repeat:no-repeat;
+        border:none;
+        cursor:hand;
+}
+.tabla_container #crumbs {
+	font-size:12px;
+	color:#333;
+	display:block;
+	width:auto;
+	margin-bottom:10px;
+}
+
+.tabla_container #crumbs a{
+	color:#333;
+	}
+.tabla_container #crumbs a:hover{
+	color:#039;
+	}
+.tabla_container #texto_general {
+	display:block;
+	font-size: 12px;
+	color: #000;
+	margin-bottom:10px;
+        /*Adición de Iván Camacho*/
+        text-align: left;
+}
+table tr td #texto_celda {
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:13px;
+	text-align:left;
+	font-weight:bold;
+	color:#333;
+	display:block;
+	margin:8px 7px;
+}
+/* Inicia Adecuación por Iván Camacho */
+.texto_celda {
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:13px;
+	text-align:left;
+	font-weight:bold;
+	color:#333;
+	display:block;
+	margin:8px 7px;
+}
+/* Termina Adecuación por Iván Camacho */
+
+.tabla_container_interior {
+	padding:10px;
+	background-color:#fdf3ea;
+}
+.tabla_container_interior table tr {
+	display:block;
+}
+.menu_2 .iconos_gral_container {
+	float:left;
+	width:auto;
+	height:38px;
+	border-right:#FFF 1px solid;
+}
+.menu_2 .iconos_gral_container .icon {
+	background:none;
+	padding:0;
+	height:38px;
+	width:auto;
+	margin:0;
+	border:none;
+	float:left;
+}
+
+.iconos_gral_container {
+	float:left;
+	width:auto;
+	height:38px;
+	border-right:#FFF 1px solid;
+}
+
+.icon {
+	background:none;
+	padding:0;
+	height:38px;
+	width:auto;
+	margin:0;
+	border:none;
+	float:left;
+}
+
+
+.asterisco {/*valores del asterisco*/
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:17px;
+	font-weight:bold;                        
+	color:#c50806;
+	padding-left:3px; 
+}
+
+.asterisco_text {/*valores del texto de obligatoriedad del asterisco*/
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:11px;                       
+	color:#c50806;
+	padding-right:40px;
+	text-align:right;
+	}
+

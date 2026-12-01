@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <f:loadBundle basename="co.com.microshif.mensajes.mensajes"  var="msg" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <link rel="stylesheet"  href="#{facesContext.externalContext.requestContextPath}/resources/css/reset.css"  type="text/css" />
+        <link rel="stylesheet"  href="#{facesContext.externalContext.requestContextPath}/resources/css/stylesheet.css"  type="text/css" />
+        <link rel="stylesheet"  href="#{facesContext.externalContext.requestContextPath}/resources/css/estilosPQR/cssPQR.css"  type="text/css" />
+        <link rel="stylesheet" type="text/css" href="./xmlhttp/css/rime/rime.css"/>
+        <link rel="shortcut icon" href="#{facesContext.externalContext.requestContextPath}/resources/icons/favicon.png"/> 
+        <script type="text/javascript" src="#{facesContext.externalContext.requestContextPath}/resources/js/mainScripts.js" />
+        <script type="text/javascript" src="#{facesContext.externalContext.requestContextPath}/resources/js/escaner.js" />
+        <style type="text/css"> .ui-widget,.ui-widget .ui-widget {font-size: 95% !important;}</style>
+        <title>Bienvenido al sistema de información de PQR</title>
+
+    </h:head>
+
+
+
+    <h:body id="no_back" styleClass="no_back">
+        <div id="content" class="center_content">
+            <div class="central_body">
+                <ui:include src="menu.xhtml" />
+                <div class="menu_2">
+                    <ui:include src="barra.xhtml"/>
+                </div>
+                <div class="tabla_container">
+                    <ui:insert name="content">Content</ui:insert>
+                </div>
+            </div>   
+        </div>
+
+        <div id="bottom">
+            <ui:include src="footer.xhtml" />
+        </div>
+
+    </h:body>
+
+
+
+</html>

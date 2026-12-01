@@ -1,0 +1,30 @@
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.menasoft.sesion;
+
+import com.menasoft.entidades.PqrDocumento;
+import javax.ejb.Stateless;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+
+/**
+ *
+ * @author USUARIO
+ */
+@Stateless
+public class PqrDocumentoFacade extends AbstractFacade<PqrDocumento> implements PqrDocumentoFacadeLocal {
+    @PersistenceContext(unitName = "ComercialesEJBPU")
+    private EntityManager em;
+
+    @Override
+    protected EntityManager getEntityManager() {
+        return em;
+    }
+
+    public PqrDocumentoFacade() {
+        super(PqrDocumento.class);
+    }
+    
+}

@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:p="http://primefaces.org/ui">
+    <body>
+        <p:dialog id="dialogProcesarInformacionCampoAnexos"
+                  header="Anexos"
+                  modal="true" 
+                  widgetVar="popupProcesarInfoCampoCargarAnexos" 
+                  resizable="false" closable="true"
+                  width="850">
+            <p:panel id="panelProcInfCampAnexos">
+                <p:dataTable id="tablaAnexos" 
+                             value="#{procesarInformacionCampoAnexosBean.listaProcesarInformacionCampoAnexosVO}"
+                             var="procInfoAnexo">
+                    <p:column headerText="#{msg.picaNomArch}">
+                        <p:outputLabel value="#{procInfoAnexo.nombreArchivo}"/>                    
+                    </p:column>
+
+                    <p:column headerText="#{msg.picaFechArch}">
+                        <p:outputLabel value="#{procInfoAnexo.fechaArchivo}"/>                    
+                    </p:column>
+
+                    <p:column>
+                        <p:commandButton value="#{msg.picaBtnVer}"
+                                         id="verAnexo">
+                            <p:tooltip value="Podrá ver el documento anexo." for="verAnexo"/>
+                        </p:commandButton>
+                    </p:column>
+
+                    <p:column>
+                        <p:commandButton value="#{msg.picaBtnBorrar}"
+                                         id="borraAnexo">
+                            <p:tooltip value="Podrá eliminar el documento anexo" for="borraAnexo"/>
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+            </p:panel>>
+        </p:dialog>
+    </body>
+</html>

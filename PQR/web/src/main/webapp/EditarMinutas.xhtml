@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html">
+
+    <ui:define name="content">
+        <h:form id="formMinutas">
+       
+	   
+            <p:message for="selectClase"  id="mensajeError" />
+             <p:messages   id="mensajeGeneral" />
+         
+            <p:tooltip for="selectClase" value="seleccione la clase de la minuta"/>
+            <p:panelGrid id="panelSelects" columns="4" styleClass="panelGridSinBorde" >
+                <p:outputLabel value="#{msg.clase}"/> 
+                <p:selectOneMenu  id="selectClase"
+                                  value="#{editarMinutaBean.codigoClaseSel}"
+                                  valueChangeListener="#{editarMinutaBean.cambioClase}"
+                                  required="true"
+                                  requiredMessage="#{msg.claseRequerida}" >
+                    <f:selectItem itemLabel="#{msg.seleccione}" itemValue="-1" noSelectionOption="true" />
+                    <f:selectItems value="#{editarMinutaBean.selectClases}"/>
+                    <p:ajax process="@this" update="selectClase"/>
+                </p:selectOneMenu>
+
+            </p:panelGrid>
+
+            <div class="boton_container" align="right">
+                <h:panelGrid columns="2">
+                    <p:commandLink id="btnNuevaMinuta" 
+                                   value="#{msg.nueva}" 
+                                   action="#{editarMinutaBean.accionNuevaMinuta}" 
+                                   update="mensajeError,panelNuevaMinuta,panelEditor"
+                                   process="@form"/>
+                    <p:commandLink id="btnBuscar" 
+                                   value="#{msg.buscar}" 
+                                   update="mensajeError,panelEditor,selectMinutas"
+                                   action="#{editarMinutaBean.buscarMinutas}"/>
+                </h:panelGrid>
+            </div>
+            <h:panelGroup id="panelEditor"  >
+                <p:panelGrid columns="2" styleClass="panelGridSinBorde" rendered="#{editarMinutaBean.mostrarPanelOpcionMinutas}">
+                    <h:panelGroup id="panelNuevaMinuta" >
+                        <p:panelGrid columns="2" styleClass="panelGridSinBorde" >
+                            <p:outputLabel value="#{msg.tipoMinuta}" rendered="#{editarMinutaBean.mostrarPanelOpcionMinutas}"/> 
+                            <p:selectOneMenu  id="tipoMinutas" rendered="#{editarMinutaBean.mostrarPanelOpcionMinutas}"
+                                              value="#{editarMinutaBean.codigoTipoMinuta}">
+                                <f:selectItem itemLabel="#{msg.seleccione}" itemValue="-1" noSelectionOption="true"/>
+                                <f:selectItems value="#{editarMinutaBean.selectTipoMinuta}"/>
+                                <p:ajax process="@this" update="tipoMinutas"/>
+                            </p:selectOneMenu>
+
+                        </p:panelGrid>
+                    </h:panelGroup> 
+                    <h:panelGroup>
+                        <p:outputLabel value="#{msg.minutas}" rendered="#{editarMinutaBean.hayMinutasParaMostrar}"/>
+                    </h:panelGroup>
+
+                    <h:panelGroup >   
+                        <p:editor id="editor" value="#{editarMinutaBean.cadenaMinuta}" width="650"/>  
+                    </h:panelGroup> 
+                    <p:selectOneListbox  id="selectMinutas" rendered="#{editarMinutaBean.hayMinutasParaMostrar}"
+                                         value="#{editarMinutaBean.codigoMinuta}"
+                                         valueChangeListener="#{editarMinutaBean.cambioMinuta}">
+                        <f:selectItems value="#{editarMinutaBean.selectMinutas}"/>
+                        <p:ajax process="@this" update="mensajeErrorSelectMin,selectMinutas,panelNuevaMinuta"/>
+                    </p:selectOneListbox>
+            </p:panelGrid>
+
+              
+                    <p:panelGrid columns="2" styleClass="panelGridSinBorde" rendered="#{editarMinutaBean.mostrarPanelOpcionMinutas}">
+                        <p:outputLabel value="#{msg.observaciones}"/>
+                        <p:inputTextarea  rows="4" cols="65" id="inputObservaciones" value="#{editarMinutaBean.observaciones}"/>
+                    </p:panelGrid>
+               
+
+            </h:panelGroup>
+            <div class="boton_container">
+                <h:panelGrid columns="2">
+                    <p:commandLink id="btnSiguiente" 
+                                   value="#{msg.pic1btnGuardar}" 
+                                   action="#{editarMinutaBean.guardar}" 
+                                   update="@([id$=panelCrearUsuario])"/>
+                    <p:commandLink id="btnCancelar" 
+                                   value="#{msg.pic1btnCancelar}" 
+                                   immediate="true"
+                                   action="#{editarMinutaBean.cancelar}"/>
+                </h:panelGrid>
+            </div>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

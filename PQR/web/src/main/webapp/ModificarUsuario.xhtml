@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                template="./plantilla/plantilla.xhtml"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html">
+
+    <ui:define name="content">
+
+        <h:form id="formCrearUsuario">
+
+            <p:growl id="informacionRequerida" showDetail="false" sticky="false" /> 
+            <p:panel id="panelCrearUsuario">
+                <p:panelGrid columns="4">
+                    <p:outputLabel value="#{msg.nombresUsuario}"/>
+                    <p:inputText id="inputNombres" 
+                                 value="#{crearUsuarioBean.usuarioVO.nombres}"
+                                 required="true"
+                                 requiredMessage="#{msg.nombresRequeridos}"/>
+                    <p:outputLabel value="#{msg.apellidosUsuario}"/>
+                    <p:inputText id="inputApellidos" 
+                                 value="#{crearUsuarioBean.usuarioVO.apellidos}"
+                                 required="true"
+                                 requiredMessage="#{msg.apellidosRequeridos}"/>
+                    <p:outputLabel value="#{msg.cedulaUsuario}"/>
+                    <p:inputText id="inputCedula" 
+                                 value="#{crearUsuarioBean.usuarioVO.cedula}"
+                                 required="true"
+                                 requiredMessage="#{msg.cedulaRequerida}"
+                                 onkeypress="return validarSolorNumeros(event);"/>
+                    <p:outputLabel value="#{msg.direccionUsuairo}"/>
+                    <p:inputText id="inputDireccion" 
+                                 value="#{crearUsuarioBean.usuarioVO.direccion}"
+                                 required="true"
+                                 requiredMessage="#{msg.direcciónRequerida}"/>
+                    <p:outputLabel value="#{msg.telefonoUsuario}"/>
+                    <p:inputText id="inputTelefono" 
+                                 value="#{crearUsuarioBean.usuarioVO.telefono}"
+                                 required="false"
+                                 onkeypress="return validarSolorNumeros(event);"/>
+                    <p:outputLabel value="#{msg.celularUsuario}"/>
+                    <p:inputText id="inputCelular" 
+                                 value="#{crearUsuarioBean.usuarioVO.celular}"
+                                 required="false"
+                                 onkeypress="return validarSolorNumeros(event);"/>
+                    <p:outputLabel value="#{msg.email}"/>
+                    <p:inputText id="inputEmail" 
+                                 value="#{crearUsuarioBean.usuarioVO.email}"
+                                 required="false"
+                                 onkeypress="return validarSolorNumeros(event);">
+                        <f:validateRegex
+                            pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+                    </p:inputText>
+                </p:panelGrid>
+                <p:panelGrid columns="4">
+                    <p:outputLabel value="#{msg.nombreDeUsuario}"/>
+                    <p:inputText id="inputNombreUsuario" 
+                                 value="#{crearUsuarioBean.usuarioVO.nombreUsuario}"
+                                 required="true"
+                                 requiredMessage="#{msg.usuarioRequerido}"/>
+                    <p:outputLabel value="#{msg.contrasenaDeUsuario}"/>
+                    <p:password id="inputContraseñaUsuario" 
+                                value="#{crearUsuarioBean.usuarioVO.contrasenaUsuario}"
+                                required="true"
+                                requiredMessage="#{msg.contrasenaRequerida}"/>
+                    <p:outputLabel value="#{msg.rolUsuario}"/>
+                    <p:selectOneMenu id="inputRol" 
+                                     value="#{crearUsuarioBean.usuarioVO.rol}"
+                                     required="true"
+                                     requiredMessage="#{msg.rolRequerido}"
+                                     >
+                        <f:selectItems value="#{crearUsuarioBean.selectRoles}"/>
+                    </p:selectOneMenu>
+                    <p:outputLabel value="Canal de Atención"/>
+                    <p:selectOneMenu id="selectModificarUsuarioCanal" 
+                                     value="#{crearUsuarioBean.usuarioVO.canal}"
+                                     required="true">
+                        <f:selectItem itemValue="#{null}" itemLabel="Seleccione"/>
+                        <f:selectItems value="#{crearUsuarioBean.selectCanal}"/>
+                    </p:selectOneMenu>
+                    <p:outputLabel value="#{msg.editarUsuarioPopupCampoGrupoTecnico}"/>
+                    <p:selectOneMenu id="selectModificarUsuarioGrupoTecnico"
+                                     value="#{editarUsuarioBean.usuarioSeleccionado.grupoTecnicos}">  
+                        <f:selectItem itemValue="-1" itemLabel="Seleccione" noSelectionOption="true"/>
+                        <f:selectItems value="#{editarUsuarioBean.selectGruposTecnicos}"/>
+                    </p:selectOneMenu>
+                </p:panelGrid>
+                <p:panelGrid columns="4" >
+                    <p:outputLabel value="#{msg.vacacionesUsuario}"/>
+                    <p:selectBooleanCheckbox id="selectVacaciones" 
+                                             value="#{crearUsuarioBean.usuarioVO.vacaciones}"
+                                             required="false"/>
+                    <p:outputLabel value="#{msg.usuarioIncapacitado}"/>
+                    <p:selectBooleanCheckbox id="selectIncapacitado" 
+                                             value="#{crearUsuarioBean.usuarioVO.incapacitado}"
+                                             required="false"/>
+                    <p:selectOneRadio id="opciones">
+                        <f:selectItem itemLabel="#{msg.usuarioActivo}" itemValue="1" />
+                        <f:selectItem itemLabel="#{msg.usuarioInctivo}" itemValue="2" />
+                    </p:selectOneRadio>
+                </p:panelGrid>                
+                <div class="boton_container">
+                    <h:panelGrid columns="2">
+                        <p:commandLink id="btnSiguiente" 
+                                       value="#{msg.Guardar}" 
+                                       action="#{crearUsuarioBean.crearUsuario()}" 
+                                       update=":formCrearUsuario:informacionRequerida"/>
+                        <p:commandLink id="btnCancelar" 
+                                       value="#{msg.cancelar}" 
+                                       action="#{crearUsuarioBean.cancelar}" 
+                                       update=":formCrearUsuario:informacionRequerida"/>
+
+                    </h:panelGrid>
+                </div>
+            </p:panel>               
+
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <body>
+        <h:body>
+            <h:form id="EditarRequerimientoTecnicoPopUp">
+                <p:dialog header="Editar Requerimiento" id="idpopupeditarrequerimientoTecnico" 
+                          modal="true" 
+                          widgetVar="popUpEditarRequerimentoTecnico"  
+                          resizable="false">
+
+                    <p:panelGrid columns="1" >
+                        <p:outputLabel value="Editar Requerimiento"/>
+                        <p:inputTextarea id="nroReqTec" 
+                                         required="true" 
+                                         value=""
+                                         style="width: 500px; height: 200px"/>                        
+                        <p:outputLabel value="Fecha Creación"/>
+                        <p:calendar id="calendarFechaCreacion"
+                                    showOn="button" locale="es" />
+                        <p:outputLabel value="Fecha Límite"/>
+                        <p:calendar id="calendarFechaLimiteTecnico"
+                                    showOn="button" locale="es" />
+                        <p:outputLabel value="Técnico Asignado"/>
+                        <p:inputText id="inputTecnicoAsignadoEditarTecnico"/>
+                        &nbsp;
+                    </p:panelGrid>
+                    <p:panelGrid columns="6" >
+                        <p:commandButton value="Actualizar"/>
+                        &nbsp;
+                        <p:commandButton value="Eliminar"/>
+                        &nbsp;    
+                        <p:commandButton value="Volver"/>
+                    </p:panelGrid>
+
+                </p:dialog>
+            </h:form>
+        </h:body>
+    </body>
+</html>
